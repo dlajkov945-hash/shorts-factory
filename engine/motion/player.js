@@ -1261,6 +1261,79 @@ V.jeans = (e, lt, t) => { // front of blue jeans: 5 pockets, copper rivets. hl: 
     rr(-345 - 26 - 10 * pu, -350 - 26 - 10 * pu, 167 + 20 * pu, 152 + 20 * pu, 30); ctx.globalAlpha *= hk; ctx.stroke(); ctx.globalAlpha /= hk || 1; noGlow();
   }
 };
+V.shirt = (e, lt, t) => { // back of a button-down shirt with the locker loop below the collar. cut: local y to crop the bottom (close-up: s 1.3, y .5, cut 200), hl: true + hlAt / hlAt_on (loop glows), hook: true (hangs on a wall hook by the loop, swings),
+  // rip: sec (or rip_on word) the loop is torn off and flies away (hand pinches it before), noloop: true (only frayed threads), heart: true (pink heart pops on rip), color
+  const col = e.color || '#9cc3ee', dk = '#6f98c8', sw = e.hook ? Math.sin(t * 1.8) * .03 : 0, LY = -330;
+  const ripAt = e.rip, ripped = e.noloop || (ripAt !== undefined && lt >= ripAt), rk = ripAt !== undefined ? clamp((lt - ripAt) / .9) : 0;
+  ctx.save(); ctx.lineJoin = 'round';
+  if (e.cut !== undefined) { ctx.beginPath(); ctx.rect(-2000, -2000, 4000, 2000 + e.cut); ctx.clip(); } // crop the bottom (close-ups keep the caption zone clear)
+  ctx.translate(0, LY); ctx.rotate(sw); ctx.translate(0, -LY);
+  const body = () => { ctx.beginPath(); ctx.moveTo(-150, -410); ctx.lineTo(150, -410); ctx.lineTo(330, -350); ctx.lineTo(470, 60); ctx.lineTo(380, 100); ctx.lineTo(300, -120); ctx.lineTo(300, 470); ctx.quadraticCurveTo(0, 430, -300, 470); ctx.lineTo(-300, -120); ctx.lineTo(-380, 100); ctx.lineTo(-470, 60); ctx.lineTo(-330, -350); ctx.closePath(); };
+  ctx.save(); ctx.shadowColor = 'rgba(30,40,80,0.28)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20; const g = ctx.createLinearGradient(0, -410, 0, 470); g.addColorStop(0, col); g.addColorStop(1, dk); ctx.fillStyle = g; body(); ctx.fill(); ctx.restore();
+  ctx.save(); body(); ctx.clip(); ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.lineWidth = 6; ctx.beginPath(); for (let k = -500; k < 500; k += 26) { ctx.moveTo(k, -420); ctx.lineTo(k, 480); } ctx.stroke(); ctx.restore();
+  ctx.strokeStyle = 'rgba(40,60,100,0.45)'; ctx.lineWidth = 5; ctx.setLineDash([12, 9]);
+  ctx.beginPath(); ctx.moveTo(-322, -300); ctx.quadraticCurveTo(0, -270, 322, -300); ctx.stroke(); // yoke seam
+  ctx.beginPath(); ctx.moveTo(-300, -120); ctx.lineTo(-330, -350); ctx.moveTo(300, -120); ctx.lineTo(330, -350); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle = 'rgba(40,60,100,0.35)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-26, -282); ctx.lineTo(-30, 440); ctx.moveTo(26, -282); ctx.lineTo(30, 440); ctx.stroke(); // box pleat
+  ctx.fillStyle = '#8fb6e2'; ctx.beginPath(); ctx.moveTo(-160, -412); ctx.quadraticCurveTo(0, -470, 160, -412); ctx.lineTo(150, -372); ctx.quadraticCurveTo(0, -420, -150, -372); ctx.closePath(); ctx.fill(); // collar
+  ctx.strokeStyle = 'rgba(40,60,100,0.5)'; ctx.lineWidth = 5; ctx.stroke();
+  for (const sx of [-1, 1]) { ctx.fillStyle = '#88aedb'; rr(sx > 0 ? 372 : -470, 40, 100, 60, 10); ctx.fill(); } // cuffs
+  // the loop
+  const loopDraw = (k) => { ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-34, 0); ctx.quadraticCurveTo(-40, 92 * k, 0, 98 * k); ctx.quadraticCurveTo(40, 92 * k, 34, 0);
+    ctx.strokeStyle = '#2f5d96'; ctx.lineWidth = 30; ctx.stroke(); ctx.strokeStyle = '#7fa8dc'; ctx.lineWidth = 20; ctx.stroke(); ctx.lineCap = 'butt'; };
+  if (!ripped) { ctx.save(); ctx.translate(0, LY); let pull = 1; if (ripAt !== undefined && lt > ripAt - .7) pull = 1 + .6 * clamp((lt - ripAt + .7) / .7); loopDraw(pull); ctx.restore(); }
+  else { ctx.strokeStyle = '#e9e2d6'; ctx.lineWidth = 3; const r = rng(5); ctx.beginPath(); for (let i = 0; i < 9; i++) { const x = -30 + i * 7.5; ctx.moveTo(x, LY); ctx.lineTo(x + (r() - .5) * 14, LY + 10 + r() * 16); } ctx.stroke(); }
+  if (ripAt !== undefined && rk > 0 && rk < 1) { ctx.save(); ctx.translate(lerp(0, 330, easeOut(rk)), LY + lerp(0, -420, easeOut(rk)) + 240 * rk * rk); ctx.rotate(rk * 7); ctx.globalAlpha *= 1 - rk * rk; loopDraw(1.4); ctx.restore(); }
+  if (e.hook) { // wall hook goes through the loop
+    ctx.save(); ctx.translate(0, LY); ctx.rotate(-sw); ctx.translate(0, -LY);
+    ctx.fillStyle = '#b9ab95'; ctx.strokeStyle = '#6e6352'; ctx.lineWidth = 6; rr(-80, LY - 250, 160, 56, 14); ctx.fill(); ctx.stroke();
+    ctx.lineCap = 'round'; ctx.strokeStyle = '#6e6352'; ctx.lineWidth = 26; ctx.beginPath(); ctx.moveTo(0, LY - 200); ctx.lineTo(0, LY + 50); ctx.quadraticCurveTo(0, LY + 110, 60, LY + 60); ctx.stroke();
+    ctx.strokeStyle = '#a3967f'; ctx.lineWidth = 12; ctx.stroke(); ctx.lineCap = 'butt'; ctx.restore();
+    ctx.save(); ctx.translate(0, LY); ctx.beginPath(); ctx.moveTo(-34, 0); ctx.quadraticCurveTo(-40, 92, 0, 98); ctx.strokeStyle = '#2f5d96'; ctx.lineWidth = 30; ctx.lineCap = 'round'; ctx.stroke(); ctx.strokeStyle = '#7fa8dc'; ctx.lineWidth = 20; ctx.stroke(); ctx.restore(); ctx.lineCap = 'butt';
+  }
+  // hand pinching the loop before the rip
+  if (ripAt !== undefined && lt > ripAt - 1 && rk < 1) { const hk = clamp((lt - ripAt + 1) / .3), hx = rk > 0 ? lerp(10, 330, easeOut(rk)) : 10, hy = rk > 0 ? LY + 120 + lerp(0, -420, easeOut(rk)) + 240 * rk * rk : LY + lerp(260, 110, easeOut(hk)) + (lt > ripAt - .7 ? 40 * clamp((lt - ripAt + .7) / .7) : 0);
+    ctx.save(); ctx.globalAlpha *= hk * (1 - rk); ctx.translate(hx, hy); ctx.fillStyle = '#f2c4a8'; ctx.strokeStyle = '#c98f73'; ctx.lineWidth = 5; rr(-46, 0, 92, 130, 40); ctx.fill(); ctx.stroke(); rr(-62, 10, 34, 70, 17); ctx.fill(); ctx.stroke(); rr(-24, -40, 30, 70, 15); ctx.fill(); ctx.stroke(); ctx.restore(); }
+  const hAt = ripAt ?? e.heartAt; if (hAt !== undefined && e.heart && lt > hAt) { const hk = spring(lt - hAt - .1), x = e.hx ?? 230, y = (e.hy ?? -500) - 40 * clamp(lt - hAt) + Math.sin(t * 3) * 8; ctx.save(); ctx.translate(x, y); ctx.scale(hk * 1.4, hk * 1.4); glow('rgba(255,90,150,0.8)', 40); ctx.fillStyle = '#ff5c93'; ctx.beginPath(); ctx.moveTo(0, 30); ctx.bezierCurveTo(-60, -10, -40, -60, 0, -32); ctx.bezierCurveTo(40, -60, 60, -10, 0, 30); ctx.fill(); noGlow(); ctx.restore(); }
+  if (e.hl && !ripped && lt >= (e.hlAt || 0)) { const pu = .5 + .5 * Math.sin((lt - (e.hlAt || 0)) * 6), hk = clamp((lt - (e.hlAt || 0)) / .4); ctx.save(); ctx.globalAlpha *= hk; ctx.strokeStyle = alphaCol(T.acc, .55 + .45 * pu); ctx.lineWidth = 12; glow(alphaCol(T.acc, .8), 30); ctx.beginPath(); ctx.arc(0, LY + 48, 96 + 10 * pu, 0, 7); ctx.stroke(); noGlow(); ctx.restore(); }
+  ctx.restore();
+};
+V.bed = (e, lt, t) => { // doodle bed, side view: stick figure sleeps under a blanket, nightstand with a digital alarm clock.
+  // clock: "04:00" text, mood: sleep|tired|happy|wake (or [[sec, mood]]), ring: true (alarm rings, clock shakes) + ringAt, zzz: false, night: true (moon in a window), bags (dark circles)
+  const sd2 = hash(e.id || 'bed'); let mood = e.mood || 'sleep'; if (Array.isArray(mood)) { let m = mood[0][1]; for (const [ts, v] of mood) if (lt >= ts) m = v; mood = m; }
+  const ringing = e.ring && lt >= (e.ringAt || 0);
+  ctx.save(); ctx.strokeStyle = T.line; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 10;
+  if (e.night) { ctx.fillStyle = '#2b3550'; rr(-120, -460, 260, 220, 14); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#f5e7a8'; ctx.beginPath(); ctx.arc(30, -370, 44, 0, 7); ctx.fill(); ctx.fillStyle = '#2b3550'; ctx.beginPath(); ctx.arc(52, -386, 40, 0, 7); ctx.fill();
+    ctx.fillStyle = '#f5e7a8'; for (const [x, y] of [[-70, -420], [-40, -300], [100, -290]]) { ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill(); } ctx.beginPath(); ctx.moveTo(10, -460); ctx.lineTo(10, -240); ctx.moveTo(-120, -350); ctx.lineTo(140, -350); ctx.stroke(); }
+  // floor
+  wobbleLine([[-480, 150], [480, 150]], sd2 + 'fl', t); ctx.stroke();
+  // bed frame: headboard left, footboard right
+  ctx.fillStyle = '#c98e5a'; ctx.beginPath(); ctx.rect(-430, -170, 40, 320); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.rect(250, -40, 34, 190); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#ddb07f'; ctx.beginPath(); ctx.rect(-390, 40, 640, 50); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = T.panel; ctx.beginPath(); ctx.rect(-390, -10, 640, 50); ctx.fill(); ctx.stroke(); // mattress
+  ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(-300, -42, 85, 36, 0, 0, 7); ctx.fill(); ctx.stroke(); // pillow
+  // head
+  const sh = mood === 'wake' ? Math.sin(t * 40) * 4 : 0, hx = -285 + sh, hy = -112, br = mood === 'sleep' ? Math.sin(t * 1.6) * 6 : 0;
+  const b = Math.floor(t * 8), r2 = rng(sd2 + b); ctx.beginPath(); ctx.ellipse(hx + r2() * 3, hy, 52 + r2() * 3, 56, 0, 0, 7); ctx.fillStyle = T.bg0; ctx.fill(); ctx.stroke();
+  ctx.fillStyle = T.line; ctx.lineWidth = 7;
+  if (mood === 'sleep') { ctx.beginPath(); ctx.arc(hx - 2, hy - 6, 12, .3, Math.PI - .3); ctx.moveTo(hx + 40, hy - 6); ctx.arc(hx + 28, hy - 6, 12, .3, Math.PI - .3); ctx.stroke(); ctx.beginPath(); ctx.arc(hx + 14, hy + 24, 9, 0, 7); ctx.stroke(); }
+  else if (mood === 'tired') { ctx.beginPath(); ctx.moveTo(hx - 16, hy - 8); ctx.lineTo(hx + 10, hy - 8); ctx.moveTo(hx + 18, hy - 8); ctx.lineTo(hx + 44, hy - 8); ctx.stroke(); ctx.beginPath(); ctx.arc(hx - 3, hy - 4, 6, 0, Math.PI); ctx.arc(hx + 31, hy - 4, 6, 0, Math.PI); ctx.fill(); ctx.beginPath(); ctx.moveTo(hx, hy + 26); ctx.lineTo(hx + 30, hy + 22); ctx.stroke(); }
+  else if (mood === 'wake') { ctx.lineWidth = 5; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(hx - 2, hy - 10, 15, 0, 7); ctx.arc(hx + 32, hy - 10, 15, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = T.line; ctx.beginPath(); ctx.arc(hx - 2, hy - 10, 6, 0, 7); ctx.arc(hx + 32, hy - 10, 6, 0, 7); ctx.fill(); ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(hx + 15, hy + 28, 12, 15, 0, 0, 7); ctx.fillStyle = '#5a2620'; ctx.fill(); ctx.stroke(); }
+  else { ctx.beginPath(); ctx.arc(hx - 2, hy - 8, 7, 0, 7); ctx.arc(hx + 32, hy - 8, 7, 0, 7); ctx.fill(); ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(hx + 15, hy + 12, 20, .25, Math.PI - .25); ctx.stroke(); }
+  if (e.bags || mood === 'tired') { ctx.strokeStyle = alphaCol('#6b4aa0', .7); ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(hx - 3, hy + 4, 14, .3, Math.PI - .3); ctx.moveTo(hx + 45, hy + 4); ctx.arc(hx + 31, hy + 4, 14, .3, Math.PI - .3); ctx.stroke(); ctx.strokeStyle = T.line; }
+  // blanket with breathing
+  ctx.lineWidth = 10; ctx.fillStyle = e.blanket || '#e0452b'; ctx.beginPath(); ctx.moveTo(-235, -10); ctx.lineTo(-235, -70 - br); ctx.quadraticCurveTo(-60, -110 - br, 100, -70); ctx.quadraticCurveTo(200, -60, 210, -100); ctx.quadraticCurveTo(240, -110, 250, -60); ctx.lineTo(250, 20); ctx.lineTo(-235, 20); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 6; ctx.beginPath(); for (const x of [-140, -20, 100]) { ctx.moveTo(x, -80 - br * .6); ctx.lineTo(x + 20, 10); } ctx.stroke(); ctx.strokeStyle = T.line; ctx.lineWidth = 10;
+  // nightstand + alarm clock
+  ctx.fillStyle = '#c98e5a'; ctx.beginPath(); ctx.rect(310, -20, 150, 170); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(310, 60); ctx.lineTo(460, 60); ctx.stroke(); ctx.beginPath(); ctx.arc(385, 20, 7, 0, 7); ctx.arc(385, 105, 7, 0, 7); ctx.fillStyle = T.line; ctx.fill();
+  const cs = ringing ? Math.sin(t * 70) * 7 : 0; ctx.save(); ctx.translate(385 + cs, -75); ctx.rotate(ringing ? Math.sin(t * 50) * .06 : 0);
+  ctx.fillStyle = '#2a2622'; rr(-80, -50, 160, 100, 18); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#140f0c'; rr(-64, -34, 128, 62, 8); ctx.fill();
+  const blink = ringing && Math.floor(t * 4) % 2; font('Mono', 44, 800); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = blink ? '#ff9a8a' : '#ff3b2f'; glow('rgba(255,60,40,0.8)', 18); ctx.fillText(e.clock || '07:00', 0, -2); noGlow(); ctx.textBaseline = 'alphabetic';
+  if (ringing) { ctx.strokeStyle = T.acc; ctx.lineWidth = 7; for (const s2 of [-1, 1]) for (let k = 0; k < 3; k++) { const a = -.5 + k * .5; ctx.beginPath(); ctx.moveTo(s2 * (100 + 10 * Math.sin(t * 20)) * Math.cos(a), -60 + 70 * Math.sin(a)); ctx.lineTo(s2 * (135 + 10 * Math.sin(t * 20)) * Math.cos(a), -60 + 95 * Math.sin(a)); ctx.stroke(); } }
+  ctx.restore();
+  if (mood === 'sleep' && e.zzz !== false) { font('Hand', 110); ctx.fillStyle = T.acc2; ctx.textAlign = 'center'; for (let k = 0; k < 3; k++) { const f = (t * .45 + k / 3) % 1; ctx.globalAlpha *= 1; ctx.save(); ctx.globalAlpha *= Math.sin(f * Math.PI); ctx.fillText('z', hx + 70 + f * 130 + k * 6, hy - 70 - f * 230); ctx.restore(); } }
+  ctx.restore(); ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+};
 V.pocketwatch = (e, lt, t) => { // big golden pocket watch, open, ticking second hand, chain
   ctx.translate(0, Math.sin(t * 1.6) * 8); ctx.rotate(Math.sin(t * 1.3) * .05);
   ctx.strokeStyle = '#d9b44a'; ctx.lineWidth = 12; ctx.setLineDash([18, 8]); ctx.beginPath(); ctx.moveTo(0, -270); ctx.quadraticCurveTo(160, -420, 320, -330); ctx.stroke(); ctx.setLineDash([]);
