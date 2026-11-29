@@ -257,4 +257,19 @@ def _sfx_proc(kind, seed=0):
             L = n - o; tt = np.arange(L) / SR
             out[o:] += 0.3 * (np.sin(2 * np.pi * f * tt) + .3 * np.sin(2 * np.pi * 2 * f * tt)) * np.exp(-tt * 4)
         return out
+    if kind == "zap":  # electric arc buzz from the third rail (0.9 s)
+        n = int(0.9 * SR); t = np.arange(n) / SR
+        x = np.sign(np.sin(2 * np.pi * 100 * t)) * 0.5 + np.sign(np.sin(2 * np.pi * 150 * t + 2 * np.sin(2 * np.pi * 9 * t))) * 0.3
+        cr = rng.standard_normal(n) * (rng.random(n) > .985) * 3
+        return 0.3 * np.tanh(x + cr) * np.clip(t / .01, 0, 1) * np.clip((t[-1] - t) / .3, 0, 1)
+    if kind == "train":  # metro train arriving: rumble + wheel clacks (2.5 s, rising)
+        n = int(2.5 * SR); t = np.arange(n) / SR
+        rum = np.convolve(rng.standard_normal(n), np.ones(120) / 120, "same") * 10 + 0.4 * np.sin(2 * np.pi * 55 * t)
+        out = 0.35 * rum * (t / t[-1]) ** 1.5
+        for k in range(14):
+            o = int((0.25 + k * 0.16) * SR)
+            for d in (0, int(0.05 * SR)):
+                L = int(0.03 * SR); tt = np.arange(L) / SR
+                if o + d + L < n: out[o + d:o + d + L] += 0.5 * (k / 14 + .2) * np.sin(2 * np.pi * 180 * tt) * np.exp(-tt * 120)
+        return out
     return np.zeros(1)

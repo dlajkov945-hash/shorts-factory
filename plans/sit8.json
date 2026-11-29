@@ -1,0 +1,188 @@
+{
+ "id": "sit8",
+ "title": "Что будет, если сидеть 8 часов в день? 🪑",
+ "description": "Проверили на Саше: работа, машина, диван, и так весь день. Что происходит с ногами, сахаром и спиной. Исследование на миллионе людей (The Lancet, 2016): у тех, кто сидит 8 часов и почти не двигается, риск умереть раньше выше почти на 60%, но час быстрой ходьбы в день его почти убирает. А в Колумбийском университете (2023) нашли способ проще: каждые полчаса вставать на 5 минут, и сахар после еды подскакивал на 58% меньше.\n\n#здоровье #тело #наука #работа #мультик #shorts",
+ "format": "science_character",
+ "style": "2d_sitcom",
+ "palette": "clean",
+ "music": "lofi",
+ "voice": "eleven",
+ "voice_engine": "elevenlabs:ZHIn0jcgR6VIvVAXkwWV:eleven_flash_v2_5",
+ "hook": "8 часов сидя",
+ "captions": "pop",
+ "cap_y": 1180,
+ "image_style": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting.",
+ "hero": "Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants.",
+ "scenes": [
+  {
+   "say": "Что бу́дет, е́сли сиде́ть во́семь часо́в в день?",
+   "image": "assets/img/sit8/s0.png",
+   "audio": "assets/audio/sit8/s0.mp3",
+   "hl": [
+    "восемь"
+   ],
+   "sfx": [
+    "boom"
+   ],
+   "shake": true
+  },
+  {
+   "say": "Прове́рим на Са́ше. Рабо́та, маши́на, дива́н. Почти́ весь день на сту́ле.",
+   "image": "assets/img/sit8/s1.png",
+   "audio": "assets/audio/sit8/s1.mp3",
+   "hl": [
+    "Почти"
+   ],
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "say": "Пе́рвый час. Всё отли́чно. Са́ша печа́тает и пьёт ко́фе.",
+   "image": "assets/img/sit8/s2.png",
+   "audio": "assets/audio/sit8/s2.mp3",
+   "hl": [
+    "отлично"
+   ],
+   "sfx": [
+    "ding"
+   ]
+  },
+  {
+   "say": "Тре́тий час. Кровь в нога́х течёт ме́дленнее, но́ги затека́ют.",
+   "image": "assets/img/sit8/s3.png",
+   "audio": "assets/audio/sit8/s3.mp3",
+   "hl": [
+    "медленнее"
+   ],
+   "sfx": [
+    "tick"
+   ]
+  },
+  {
+   "say": "Обе́д. По́сле еды́ са́хар в крови́ подска́кивает и до́лго не па́дает.",
+   "image": "assets/img/sit8/s4.png",
+   "audio": "assets/audio/sit8/s4.mp3",
+   "hl": [
+    "сахар"
+   ],
+   "sfx": [
+    "riser"
+   ]
+  },
+  {
+   "say": "Шесто́й час. Спина́ но́ет, ше́я тя́нется к экра́ну.",
+   "image": "assets/img/sit8/s5.png",
+   "audio": "assets/audio/sit8/s5.mp3",
+   "hl": [
+    "Спина"
+   ],
+   "sfx": [
+    "glitch"
+   ]
+  },
+  {
+   "say": "Восьмо́й час. Са́ша е́дет домо́й. Опя́ть си́дя.",
+   "image": "assets/img/sit8/s6.png",
+   "audio": "assets/audio/sit8/s6.mp3",
+   "hl": [
+    "Опять"
+   ],
+   "sfx": [
+    "horn"
+   ]
+  },
+  {
+   "say": "А до́ма дива́н. И так ка́ждый день.",
+   "image": "assets/img/sit8/s7.png",
+   "audio": "assets/audio/sit8/s7.mp3",
+   "hl": [
+    "каждый"
+   ],
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "say": "Учёные прове́рили бо́льше миллио́на люде́й.",
+   "image": "assets/img/sit8/s8.png",
+   "audio": "assets/audio/sit8/s8.mp3",
+   "hl": [
+    "миллиона"
+   ],
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "say": "У тех, кто сиди́т во́семь часо́в и почти́ не дви́гается, риск умере́ть ра́ньше вы́ше почти́ на шестьдеся́т проце́нтов.",
+   "image": "assets/img/sit8/s9.png",
+   "audio": "assets/audio/sit8/s9.mp3",
+   "hl": [
+    "шестьдесят"
+   ],
+   "sfx": [
+    "heart"
+   ],
+   "shake": true,
+   "flash": [
+    0.2
+   ]
+  },
+  {
+   "say": "Но есть подво́х. Хвата́ет ча́са бы́строй ходьбы́ в день, и э́тот риск почти́ исчеза́ет.",
+   "image": "assets/img/sit8/s10.png",
+   "audio": "assets/audio/sit8/s10.mp3",
+   "hl": [
+    "подвох"
+   ],
+   "sfx": [
+    "ding"
+   ]
+  },
+  {
+   "say": "А в Колумби́йском университе́те нашли́ спо́соб ещё про́ще. Ка́ждые полчаса́ встава́ть и пять мину́т ходи́ть.",
+   "image": "assets/img/sit8/s11.png",
+   "audio": "assets/audio/sit8/s11.mp3",
+   "hl": [
+    "полчаса"
+   ],
+   "sfx": [
+    "tick"
+   ]
+  },
+  {
+   "say": "Са́хар по́сле еды́ подска́кивал на пятьдеся́т во́семь проце́нтов ме́ньше.",
+   "image": "assets/img/sit8/s12.png",
+   "audio": "assets/audio/sit8/s12.mp3",
+   "hl": [
+    "пятьдесят"
+   ],
+   "sfx": [
+    "ding"
+   ]
+  },
+  {
+   "say": "Са́ша поста́вил та́ймер. Ка́ждые полчаса́ встаёт. Колле́ги смею́тся.",
+   "image": "assets/img/sit8/s13.png",
+   "audio": "assets/audio/sit8/s13.mp3",
+   "hl": [
+    "таймер"
+   ],
+   "sfx": [
+    "boing"
+   ]
+  },
+  {
+   "say": "А вы ско́лько сиди́те в день? Напиши́те в коммента́риях.",
+   "image": "assets/img/sit8/s14.png",
+   "audio": "assets/audio/sit8/s14.mp3",
+   "hl": [
+    "сколько"
+   ],
+   "sfx": [
+    "pop"
+   ]
+  }
+ ]
+}

@@ -1520,6 +1520,193 @@ V.plane = (e, lt, t) => { // airliner (doodle). All values: number or keyframes 
   const ma = e.markAt ?? 99; if (e.mark && lt > ma) mark(e.mx ?? 300, e.my ?? -360, e.mark, lt - ma);
   frame();
 };
+V.metro = (e, lt, t) => { // metro station (doodle). All values: number or keyframes [[sec, v]] from element start.
+  // mode "side" (default): side view along the track. Platform at the back (top y 70), track bed in front, tunnel on the left, black-white board on the right.
+  //   px, py (person position; on platform py 70, on the track bed py 300, lying in the trough py 318), pose: phone|stand|fall|sit|climb|reach|zap|lie|run|happy|wave|scared|back
+  //   train (front x of the train: -900 hidden in the tunnel .. 330 stops at the board), lights (headlight glow in the tunnel 0..1), brk (brake sparks 0..1),
+  //   spark (third rail sparks 0..1), helper (staff in red cap on the platform 0..1, hx), line: true yellow safety line glows, board: false, mark: cross|check + markAt, mx/my
+  // mode "cross": front view across the track (close-up): platform left, two rails, trough between them, yellow third rail right.
+  //   lie (person lying face down in the trough 0..1), train (0 none .. 1 train over the trough), gap (clearance arrow 0..1), spark, mark
+  // mode "rail": close-up of the yellow third rail with its cover: reach (hand comes down 0..1), zap (arc 0..1), mark
+  const kf = (arr, d) => { if (arr === undefined) return d; if (!Array.isArray(arr)) return arr; let v = arr[0][1]; for (let i = 0; i < arr.length; i++) { const [ts, vs] = arr[i]; if (lt >= ts) { v = vs; const n = arr[i + 1]; if (n && lt < n[0] && typeof vs === 'number') v = lerp(vs, n[1], (e.linear ? clamp : easeIO)((lt - ts) / (n[0] - ts))); } } return v; };
+  const ink = '#2a2622', red = '#e0452b', yel = '#f2c21c', cream = '#fbf7ee', steel = '#8c96a3', blue = '#3a6fc9';
+  const sd2 = hash(e.id || 'metro');
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const mark = (x, y, kind, k) => { if (k <= 0) return; const s = spring(k, 12, 7); ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = kind === 'check' ? '#3aa655' : red; ctx.beginPath(); ctx.arc(0, 0, 62, 0, 7); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 16; ctx.beginPath();
+    if (kind === 'check') { ctx.moveTo(-28, 2); ctx.lineTo(-6, 24); ctx.lineTo(30, -22); } else { ctx.moveTo(-24, -24); ctx.lineTo(24, 24); ctx.moveTo(24, -24); ctx.lineTo(-24, 24); } ctx.stroke(); ctx.restore(); };
+  const sparks = (x, y, k, n = 12, col1 = '#fff27a', col2 = '#7ad8ff') => { if (k <= .02) return; ctx.save(); glow(col2, 26); for (let i = 0; i < n; i++) { const r = rng(hash('ms' + Math.floor(t * 20) + i + x)); const a = r() * Math.PI * 2, L = (30 + r() * 110) * k; ctx.strokeStyle = r() > .5 ? col1 : col2; ctx.lineWidth = 3 + r() * 4; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L * .7 - L * .3); ctx.stroke(); } noGlow(); ctx.restore(); };
+  const bolt = (x1, y1, x2, y2, k) => { if (k <= .02) return; ctx.save(); glow('#7ad8ff', 30); ctx.strokeStyle = '#eaf8ff'; ctx.lineWidth = 7 * k; ctx.beginPath(); ctx.moveTo(x1, y1); const r = rng(hash('bo' + Math.floor(t * 24))); for (let i = 1; i < 7; i++) { const f = i / 7; ctx.lineTo(lerp(x1, x2, f) + (r() - .5) * 50, lerp(y1, y2, f) + (r() - .5) * 30); } ctx.lineTo(x2, y2); ctx.stroke(); noGlow(); ctx.restore(); };
+  const panelClip = () => { rr(-430, -480, 860, 960, 40); ctx.clip(); };
+  const frame = () => { ctx.strokeStyle = ink; ctx.lineWidth = 8; rr(-430, -480, 860, 960, 40); ctx.stroke(); };
+  // doodle person (feet at 0,0). pose names in the header
+  const person = (x, y, sc, pose, opt = {}) => {
+    ctx.save(); ctx.translate(x, y); ctx.scale(sc * (opt.flip ? -1 : 1), sc); ctx.strokeStyle = ink; ctx.lineWidth = 9; const id = sd2 + (opt.id || 'p');
+    if (pose === 'climb') ctx.translate(0, -Math.abs(Math.sin(t * 6)) * 22);
+    const shake = pose === 'zap' ? Math.sin(t * 70) * 6 : (pose === 'scared' ? Math.sin(t * 40) * 3 : 0); ctx.translate(shake, 0);
+    if (pose === 'lie') { // face down, head to the left (towards the train)
+      const br = Math.sin(t * 3) * 2; wobbleLine([[-120, -18 + br], [90, -14]], id + 'b', t); ctx.stroke();
+      wobbleLine([[90, -14], [190, -8]], id + 'l1', t); ctx.stroke(); wobbleLine([[90, -14], [180, -2]], id + 'l2', t); ctx.stroke();
+      wobbleLine([[-90, -16], [-150, -4]], id + 'a1', t); ctx.stroke(); wobbleLine([[-80, -14], [-40, 0]], id + 'a2', t); ctx.stroke();
+      ctx.fillStyle = cream; ctx.beginPath(); ctx.ellipse(-168, -26, 38, 34, 0, 0, 7); ctx.fill(); ctx.stroke();
+      if (opt.bag) { ctx.fillStyle = opt.bag; rr(-60, -54, 90, 36, 12); ctx.fill(); ctx.stroke(); }
+      ctx.restore(); return;
+    }
+    if (pose === 'fall') ctx.rotate(-1.1 + Math.sin(t * 5) * .1);
+    const sit = pose === 'sit', climb = pose === 'climb', reach = pose === 'reach', run = pose === 'run';
+    const ph = (t * 9) % (Math.PI * 2), lean = reach ? .55 : (run ? .18 : 0);
+    const hip = [0, sit ? -40 : -110], sho = [hip[0] + Math.sin(lean) * 150, hip[1] - Math.cos(lean) * 150], head = [sho[0] + Math.sin(lean) * 55, sho[1] - Math.cos(lean) * 55];
+    if (sit) { wobbleLine([hip, [90, -36], [110, 0]], id + 'lg1', t); ctx.stroke(); wobbleLine([hip, [70, -30], [80, 0]], id + 'lg2', t); ctx.stroke(); }
+    else if (run) { wobbleLine([hip, [Math.sin(ph) * 70, 0]], id + 'l1', t); ctx.stroke(); wobbleLine([hip, [-Math.sin(ph) * 70, -Math.max(0, Math.cos(ph)) * 30]], id + 'l2', t); ctx.stroke(); }
+    else if (climb) { const k = Math.sin(t * 10) * 20; wobbleLine([hip, [-30 + k, 20]], id + 'l1', t); ctx.stroke(); wobbleLine([hip, [30 - k, 30]], id + 'l2', t); ctx.stroke(); }
+    else { wobbleLine([hip, [-40, 0]], id + 'l1', t); ctx.stroke(); wobbleLine([hip, [40, 0]], id + 'l2', t); ctx.stroke(); }
+    wobbleLine([hip, sho], id + 'b', t); ctx.stroke();
+    let A = [[sho[0] - 55, sho[1] + 100], [sho[0] + 55, sho[1] + 100]];
+    if (pose === 'phone') A = [[sho[0] + 40, sho[1] + 50], [sho[0] + 60, sho[1] + 40]];
+    if (pose === 'scared' || pose === 'zap') A = [[sho[0] - 90, sho[1] - 100], [sho[0] + 90, sho[1] - 100]];
+    if (pose === 'happy') A = [[sho[0] - 90, sho[1] - 100 + Math.sin(t * 9) * 15], [sho[0] + 90, sho[1] - 100 - Math.sin(t * 9) * 15]];
+    if (pose === 'wave') A = [[sho[0] - 55, sho[1] + 100], [sho[0] + 90, sho[1] - 100 + Math.sin(t * 10) * 25]];
+    if (climb) A = [[sho[0] - 40, (opt.edge ?? -300) + Math.sin(t * 10) * 8], [sho[0] + 50, (opt.edge ?? -300) - Math.sin(t * 10) * 8]];
+    if (reach) A = [[sho[0] + 40, sho[1] + 140], [sho[0] + 120, sho[1] + 150]];
+    if (run) A = [[sho[0] - Math.sin(ph) * 70, sho[1] + 80], [sho[0] + Math.sin(ph) * 70, sho[1] + 80]];
+    if (pose === 'fall') A = [[sho[0] - 100, sho[1] - 60], [sho[0] + 100, sho[1] - 80]];
+    if (pose === 'help') A = [[sho[0] + 110, sho[1] + 120], [sho[0] + 100, sho[1] + 130]];
+    if (opt.armTo) A[1] = opt.armTo;
+    wobbleLine([sho, A[0]], id + 'a1', t); ctx.stroke(); wobbleLine([sho, A[1]], id + 'a2', t); ctx.stroke();
+    if (pose === 'phone') { ctx.save(); ctx.translate(A[1][0] + 4, A[1][1] - 10); ctx.rotate(-.4); ctx.fillStyle = '#2a2622'; rr(-14, -24, 28, 48, 6); ctx.fill(); ctx.fillStyle = '#8fd0ff'; rr(-10, -19, 20, 36, 4); ctx.fill(); ctx.restore(); }
+    const b = Math.floor(t * 8), r2 = rng(hash(id) + b); ctx.fillStyle = cream; ctx.beginPath(); ctx.ellipse(head[0] + r2() * 3, head[1], 44 + r2() * 3, 48, 0, 0, 7); ctx.fill(); ctx.stroke();
+    if (pose === 'zap') { ctx.strokeStyle = ink; ctx.lineWidth = 6; for (let k = -2; k <= 2; k++) { ctx.beginPath(); ctx.moveTo(head[0] + k * 14, head[1] - 46); ctx.lineTo(head[0] + k * 22 + Math.sin(t * 60 + k) * 4, head[1] - 90); ctx.stroke(); } ctx.lineWidth = 9; }
+    if (opt.cap) { ctx.fillStyle = opt.cap; ctx.beginPath(); ctx.ellipse(head[0], head[1] - 30, 46, 20, 0, Math.PI, 0); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(head[0], head[1] - 30); ctx.lineTo(head[0] + 62, head[1] - 26); ctx.stroke(); }
+    const dz = pose === 'sit' && opt.dizzy; const big = pose === 'scared' || pose === 'zap' || pose === 'fall';
+    const lk = pose === 'phone' ? 14 : (pose === 'help' ? 12 : 0), ly = pose === 'phone' || pose === 'help' ? 10 : 0;
+    ctx.fillStyle = ink;
+    if (dz) { ctx.lineWidth = 5; for (const sx of [-16, 16]) { ctx.beginPath(); ctx.arc(head[0] + sx, head[1] - 8, 8, 0, 5.5); ctx.stroke(); } ctx.lineWidth = 9; }
+    else { ctx.beginPath(); ctx.arc(head[0] - 16 + lk, head[1] - 8 + ly, big ? 9 : 6, 0, 7); ctx.arc(head[0] + 16 + lk, head[1] - 8 + ly, big ? 9 : 6, 0, 7); ctx.fill(); }
+    ctx.beginPath(); const mx = head[0] + lk * .6, my = head[1] + 20;
+    if (pose === 'happy' || pose === 'wave' || pose === 'back' || pose === 'help') ctx.arc(mx, my - 8, 16, .2, Math.PI - .2); else if (big || pose === 'climb') ctx.ellipse(mx, my, 10, 14, 0, 0, 7); else { ctx.moveTo(mx - 12, my); ctx.lineTo(mx + 12, my); }
+    ctx.stroke();
+    if (dz) { for (let k = 0; k < 3; k++) { const a = t * 4 + k * 2.1; ctx.fillStyle = yel; ctx.beginPath(); ctx.arc(head[0] + Math.cos(a) * 60, head[1] - 60 + Math.sin(a) * 14, 10, 0, 7); ctx.fill(); } }
+    if (pose === 'climb' || pose === 'scared') { ctx.fillStyle = '#2f6fd6'; for (let k = 0; k < 2; k++) { const f = (t * 1.3 + k * .5) % 1; ctx.beginPath(); ctx.ellipse(head[0] + (k ? 56 : -52), head[1] + f * 100, 7, 12, 0, 0, 7); ctx.fill(); } }
+    ctx.restore();
+  };
+  const mode = e.mode || 'side';
+  if (mode === 'rail') {
+    const reach = kf(e.reach, 0), zap = kf(e.zap, 0);
+    ctx.save(); panelClip();
+    ctx.fillStyle = '#d8cdb5'; ctx.fillRect(-430, -480, 860, 960);
+    ctx.fillStyle = '#b4a78c'; for (let k = 0; k < 40; k++) { const r = rng(hash('bl' + k)); ctx.beginPath(); ctx.arc(-430 + r() * 860, 120 + r() * 360, 10 + r() * 16, 0, 7); ctx.fill(); }
+    // brackets + rail + cover
+    ctx.strokeStyle = ink; ctx.lineWidth = 8;
+    for (const bx of [-260, 260]) { ctx.fillStyle = '#6b6f78'; rr(bx - 30, 40, 60, 200, 10); ctx.fill(); ctx.stroke(); }
+    ctx.fillStyle = steel; rr(-440, 70, 880, 80, 12); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = yel; ctx.beginPath(); ctx.moveTo(-440, 50); ctx.lineTo(440, 50); ctx.lineTo(440, -10); ctx.quadraticCurveTo(0, -60, -440, -10); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = ink; for (let k = 0; k < 5; k++) { const x = -360 + k * 180; ctx.save(); ctx.translate(x, 12); ctx.beginPath(); ctx.moveTo(-14, -26); ctx.lineTo(6, -26); ctx.lineTo(-4, -4); ctx.lineTo(12, -4); ctx.lineTo(-10, 26); ctx.lineTo(-2, 4); ctx.lineTo(-16, 4); ctx.closePath(); ctx.fill(); ctx.restore(); }
+    // hum glow
+    const hum = .5 + .5 * Math.sin(t * 30); ctx.fillStyle = `rgba(122,216,255,${.12 + .1 * hum + zap * .3})`; ctx.fillRect(-440, -40, 880, 200);
+    // hand from top
+    if (reach > .01) { const hy = lerp(-560, -150, reach), sh = zap > .2 ? Math.sin(t * 70) * 8 : 0; ctx.save(); ctx.translate(40 + sh, hy);
+      ctx.fillStyle = cream; ctx.strokeStyle = ink; ctx.lineWidth = 9; rr(-50, -400, 100, 400, 40); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(0, 20, 72, 64, 0, 0, 7); ctx.fill(); ctx.stroke();
+      for (let k = -1; k <= 2; k++) { ctx.beginPath(); rr(-58 + k * 30 + 16, 50, 26, 70, 13); ctx.fill(); ctx.stroke(); }
+      ctx.restore();
+      bolt(40, hy + 120, 40 + Math.sin(t * 13) * 40, -20, zap); bolt(10, hy + 110, -80, 0, zap * .8); sparks(40, -20, zap, 16); }
+    ctx.restore();
+    const ma = e.markAt ?? 99; if (e.mark && lt > ma) mark(e.mx ?? 270, e.my ?? -330, e.mark, lt - ma);
+    if (zap > .3) { ctx.fillStyle = `rgba(234,248,255,${.35 * Math.max(0, Math.sin(t * 25))})`; rr(-430, -480, 860, 960, 40); ctx.fill(); }
+    frame(); ctx.lineCap = 'butt'; return;
+  }
+  if (mode === 'cross') {
+    const lie = kf(e.lie, 1), tr = kf(e.train, 0), gap = kf(e.gap, 0), spark = kf(e.spark, 0);
+    ctx.save(); panelClip();
+    ctx.fillStyle = '#3b3f4a'; ctx.fillRect(-430, -480, 860, 960); // tunnel dark
+    ctx.fillStyle = '#e9e0cc'; ctx.fillRect(-430, -480, 260, 560); // platform side wall (left)
+    ctx.fillStyle = '#d6c9ad'; ctx.fillRect(-430, 60, 260, 40); ctx.fillStyle = yel; ctx.fillRect(-200, 60, 30, 16);
+    ctx.strokeStyle = ink; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-170, -480); ctx.lineTo(-170, 330); ctx.stroke();
+    // track bed + trough
+    ctx.fillStyle = '#b4a78c'; ctx.fillRect(-170, 300, 600, 200); ctx.fillStyle = '#8b7f68'; ctx.fillRect(-120, 300, 330, 120);
+    ctx.strokeStyle = ink; ctx.lineWidth = 7; ctx.strokeRect(-120, 300, 330, 120);
+    // rails (T profile)
+    for (const rx of [-150, 240]) { ctx.fillStyle = steel; ctx.beginPath(); ctx.moveTo(rx - 24, 300); ctx.lineTo(rx + 24, 300); ctx.lineTo(rx + 8, 270); ctx.lineTo(rx + 8, 240); ctx.lineTo(rx + 20, 240); ctx.lineTo(rx + 20, 222); ctx.lineTo(rx - 20, 222); ctx.lineTo(rx - 20, 240); ctx.lineTo(rx - 8, 240); ctx.lineTo(rx - 8, 270); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+    // third rail with cover on the right
+    ctx.fillStyle = '#6b6f78'; rr(330, 230, 40, 70, 6); ctx.fill(); ctx.stroke(); ctx.fillStyle = yel; rr(300, 190, 110, 50, 12); ctx.fill(); ctx.stroke();
+    sparks(355, 245, spark, 14);
+    // person lying in the trough, seen from the head (head towards the viewer = towards the train)
+    if (lie > .02) { ctx.save(); ctx.translate(45, 390); const s = lie; ctx.scale(s, s); ctx.strokeStyle = ink; ctx.lineWidth = 8; ctx.fillStyle = '#e0452b'; ctx.beginPath(); ctx.ellipse(0, -14, 120, 40, 0, Math.PI, 0); ctx.fill(); ctx.stroke(); // back/shoulders
+      ctx.fillStyle = cream; ctx.beginPath(); ctx.ellipse(0, 0, 50, 40, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#5a3d2b'; ctx.beginPath(); ctx.ellipse(0, -12, 48, 26, 0, Math.PI, 0); ctx.fill(); // top of head
+      ctx.strokeStyle = ink; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-100, -10); ctx.lineTo(-60, 16); ctx.moveTo(100, -10); ctx.lineTo(60, 16); ctx.stroke(); // arms over the head
+      ctx.restore(); }
+    // train front, sliding in from the top
+    if (tr > .01) { const ty = lerp(-1100, 0, easeOut(tr)), sh = tr > .9 ? Math.sin(t * 50) * 5 : 0; ctx.save(); ctx.translate(sh, ty);
+      ctx.fillStyle = '#2b3550'; ctx.fillRect(-170, 150, 600, 70); // underframe
+      ctx.fillStyle = blue; ctx.strokeStyle = ink; ctx.lineWidth = 9; rr(-180, -460, 620, 620, 30); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#9fd4ff'; rr(-120, -380, 500, 210, 20); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffffff'; for (const hx of [-90, 330]) { glow('#fff6c8', 40); ctx.beginPath(); ctx.arc(hx, 40, 34, 0, 7); ctx.fill(); noGlow(); ctx.stroke(); }
+      ctx.fillStyle = '#e9e0cc'; rr(60, -120, 140, 60, 10); ctx.fill(); ctx.stroke();
+      for (const rx of [-150, 240]) { ctx.fillStyle = '#4a4e57'; ctx.beginPath(); ctx.ellipse(rx, 205, 28, 22, 0, 0, 7); ctx.fill(); ctx.stroke(); }
+      ctx.restore();
+      if (tr > .9) { ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 6; for (let k = 0; k < 6; k++) { const y = ((t * 1400 + k * 170) % 1000) - 480; ctx.beginPath(); ctx.moveTo(-420, y); ctx.lineTo(-330, y + 30); ctx.moveTo(420, y); ctx.lineTo(330, y + 30); ctx.stroke(); } } }
+    // clearance arrow between the underframe and the person
+    if (gap > .02) { ctx.save(); ctx.globalAlpha *= gap; ctx.strokeStyle = '#3aa655'; ctx.fillStyle = '#3aa655'; ctx.lineWidth = 9; const x = 250 - 10; void x;
+      ctx.beginPath(); ctx.moveTo(110, 232); ctx.lineTo(110, 340); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(110, 226); ctx.lineTo(92, 254); ctx.lineTo(128, 254); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(110, 346); ctx.lineTo(92, 318); ctx.lineTo(128, 318); ctx.closePath(); ctx.fill(); ctx.restore(); }
+    ctx.restore();
+    const ma = e.markAt ?? 99; if (e.mark && lt > ma) mark(e.mx ?? 300, e.my ?? -360, e.mark, lt - ma);
+    frame(); ctx.lineCap = 'butt'; return;
+  }
+  // ---------------- side view
+  const px = kf(e.px, 0), py = kf(e.py, 70), pose = kf(e.pose, 'stand'), trx = kf(e.train, -1600), lights = kf(e.lights, 0), brk = kf(e.brk, 0), spark = kf(e.spark, 0), helper = kf(e.helper, 0);
+  const PT = e.pt ?? 30, RAIL = 270, BED = 300;
+  ctx.save(); panelClip();
+  // station wall with tiles + lamps
+  ctx.fillStyle = '#efe6d2'; ctx.fillRect(-430, -480, 860, 960);
+  ctx.strokeStyle = 'rgba(42,38,34,0.10)'; ctx.lineWidth = 3; for (let y = -440; y < PT; y += 60) { ctx.beginPath(); ctx.moveTo(-430, y); ctx.lineTo(430, y); ctx.stroke(); }
+  ctx.fillStyle = '#fff6c8'; for (const lx of [-200, 60, 320]) { glow('#fff1a8', 30); rr(lx - 50, -450, 100, 20, 8); ctx.fill(); noGlow(); }
+  // tunnel portal on the left
+  ctx.fillStyle = '#2f323b'; ctx.beginPath(); ctx.moveTo(-430, BED + 40); ctx.lineTo(-430, -260); ctx.lineTo(-330, -260); ctx.quadraticCurveTo(-290, -260, -290, -200); ctx.lineTo(-290, BED + 40); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = ink; ctx.lineWidth = 8; ctx.stroke();
+  if (lights > .02) { const fl = .85 + .15 * Math.sin(t * 20); ctx.save(); glow('#fff6c8', 60 * lights); ctx.fillStyle = `rgba(255,246,200,${lights * fl})`; for (const ly of [130, 200]) { ctx.beginPath(); ctx.arc(-330, ly, 16 + 14 * lights, 0, 7); ctx.fill(); } noGlow();
+    const g = ctx.createLinearGradient(-330, 0, 200, 0); g.addColorStop(0, `rgba(255,246,200,${.45 * lights})`); g.addColorStop(1, 'rgba(255,246,200,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-330, 110); ctx.lineTo(300, 40); ctx.lineTo(300, 300); ctx.lineTo(-330, 220); ctx.closePath(); ctx.fill(); ctx.restore(); }
+  // black-white board on the right wall (where the first car stops)
+  if (e.board !== false) { ctx.save(); ctx.translate(360, -330); ctx.strokeStyle = ink; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, -150); ctx.lineTo(0, -30); ctx.stroke();
+    for (let k = 0; k < 6; k++) { ctx.fillStyle = k % 2 ? '#ffffff' : ink; ctx.fillRect(-18, -30 + k * 40, 36, 40); } ctx.strokeRect(-18, -30, 36, 240);
+    if (e.boardHl) { const p = .5 + .5 * Math.sin(t * 8); ctx.strokeStyle = `rgba(58,166,85,${.5 + .5 * p})`; ctx.lineWidth = 10; ctx.strokeRect(-34, -46, 68, 272); } ctx.restore(); }
+  // platform (back): top surface + front face
+  ctx.fillStyle = '#d6c9ad'; ctx.fillRect(-290, PT - 30, 720, 30); ctx.fillStyle = '#a99a78'; ctx.fillRect(-290, PT, 720, RAIL - PT - 10); ctx.strokeStyle = 'rgba(42,38,34,0.18)'; ctx.lineWidth = 4; for (let x = -250; x < 430; x += 90) { ctx.beginPath(); ctx.moveTo(x, PT + 30); ctx.lineTo(x, RAIL - 12); ctx.stroke(); }
+  ctx.strokeStyle = ink; ctx.lineWidth = 8; wobbleLine([[-290, PT], [430, PT]], sd2 + 'pt', t, 2); ctx.stroke(); wobbleLine([[-290, PT - 30], [-290, RAIL]], sd2 + 'pe', t, 2); ctx.stroke();
+  // niche under the platform edge (overhang shadow)
+  ctx.fillStyle = 'rgba(42,38,34,0.25)'; ctx.fillRect(-290, PT, 720, 26);
+  // yellow safety line
+  const lg = e.line ? .5 + .5 * Math.sin(t * 8) : 0; ctx.fillStyle = yel; for (let k = 0; k < 12; k++) ctx.fillRect(-270 + k * 62, PT - 22, 40, 10); if (lg) { ctx.save(); glow(yel, 30 * lg); ctx.fillRect(-280, PT - 24, 720, 14); noGlow(); ctx.restore(); }
+  // helper (staff in a red cap) on the platform
+  if (helper > .02) { ctx.save(); ctx.globalAlpha *= clamp(helper * 2); person(e.hx ?? 150, PT, .95, kf(e.hpose, 'help'), { id: 'h', cap: red, flip: e.hflip }); ctx.restore(); }
+  // the person: behind the train when on the track? draw before the train (train passes in front at the trough only when lying)
+  const P = () => person(px, py, .95, pose, { id: 'me', dizzy: e.dizzy, bag: '#2f6fd6', edge: (PT - py) / .95 });
+  if (py < 200) P();
+  // track bed: sleepers, trough, rails
+  ctx.fillStyle = '#b4a78c'; ctx.fillRect(-430, BED - 10, 860, 200);
+  ctx.fillStyle = '#8b7f68'; ctx.fillRect(-430, BED + 2, 860, 26); // trough (between the rails, below rail level)
+  ctx.fillStyle = '#6b5b4a'; for (let k = 0; k < 10; k++) { const x = -430 + k * 96; ctx.fillRect(x, BED + 28, 60, 16); }
+  if (py >= 200 && pose === 'lie') P();
+  ctx.strokeStyle = steel; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(-430, RAIL + 6); ctx.lineTo(430, RAIL + 6); ctx.stroke(); ctx.strokeStyle = ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-430, RAIL - 2); ctx.lineTo(430, RAIL - 2); ctx.stroke();
+  if (py >= 200 && pose !== 'lie') P();
+  // train
+  if (trx > -1500) { const L = 1500, top = -170, bot = RAIL - 34; ctx.save(); ctx.translate(trx, 0);
+    ctx.fillStyle = blue; ctx.strokeStyle = ink; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(-L, top); ctx.lineTo(-40, top); ctx.quadraticCurveTo(0, top, 0, top + 60); ctx.lineTo(0, bot); ctx.lineTo(-L, bot); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#2b3550'; ctx.fillRect(-L, bot - 30, L - 6, 30); ctx.fillStyle = '#ffffff'; ctx.fillRect(-L, top + 160, L - 6, 12);
+    ctx.fillStyle = '#9fd4ff'; ctx.strokeStyle = ink; ctx.lineWidth = 6; rr(-120, top + 30, 100, 110, 14); ctx.fill(); ctx.stroke(); // cab window
+    for (let k = 0; k < 6; k++) { rr(-260 - k * 190, top + 40, 120, 90, 10); ctx.fill(); ctx.stroke(); }
+    // driver
+    ctx.fillStyle = cream; ctx.beginPath(); ctx.arc(-70, top + 100, 26, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = ink; const surprised = brk > .2; ctx.beginPath(); ctx.arc(-60, top + 94, surprised ? 6 : 4, 0, 7); ctx.arc(-78, top + 94, surprised ? 6 : 4, 0, 7); ctx.fill();
+    ctx.fillStyle = '#fff6c8'; glow('#fff6c8', 40); ctx.beginPath(); ctx.arc(-14, bot - 60, 14, 0, 7); ctx.fill(); noGlow();
+    for (let k = 0; k < 8; k++) { const wx = -90 - k * 180; ctx.fillStyle = '#4a4e57'; ctx.strokeStyle = ink; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(wx, RAIL - 18, 22, 0, 7); ctx.fill(); ctx.stroke(); if (brk > .05) sparks(wx + 12, RAIL - 2, brk, 8, '#ffe27a', '#ff9a2b'); }
+    ctx.restore();
+    if (e.wind !== false && brk < .5 && trx > -600 && trx < 600) { ctx.strokeStyle = 'rgba(42,38,34,0.3)'; ctx.lineWidth = 6; for (let k = 0; k < 4; k++) { const y = -120 + k * 80; ctx.beginPath(); ctx.moveTo(trx + 30, y); ctx.lineTo(trx + 140 + k * 10, y); ctx.stroke(); } } }
+  // third rail (front, yellow cover) + sparks
+  ctx.fillStyle = '#6b6f78'; for (let k = 0; k < 5; k++) ctx.fillRect(-400 + k * 200, 380, 24, 40); ctx.fillStyle = yel; ctx.strokeStyle = ink; ctx.lineWidth = 6; rr(-440, 360, 880, 30, 8); ctx.fill(); ctx.stroke();
+  if (spark > .02) { for (const sx of [-140, 60, 210]) sparks(sx, 370, spark, 10); ctx.fillStyle = `rgba(122,216,255,${.15 * spark})`; ctx.fillRect(-430, 330, 860, 90); }
+  ctx.restore();
+  const ma = e.markAt ?? 99; if (e.mark && lt > ma) mark(e.mx ?? 300, e.my ?? -360, e.mark, lt - ma);
+  frame(); ctx.lineCap = 'butt';
+};
 V.progress = (e, lt) => {
   const w = e.w || 760, p = lerp(e.from || 0, e.to ?? 1, easeOut(lt / (e.dur || 1.5)));
   ctx.fillStyle = alphaCol(T.fg, .12); rr(-w / 2, -22, w, 44, 22); ctx.fill(); ctx.fillStyle = e.color || T.acc; rr(-w / 2, -22, Math.max(44, w * p), 44, 22); ctx.fill();
