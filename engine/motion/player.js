@@ -627,6 +627,132 @@ V.pushup = (e, lt, t) => { // doodle stick figure doing push-ups, side view (hea
   if (e.reps) { const n = n0 + Math.floor(ph + .5); font('Hand', e.rsize || 110); ctx.fillStyle = e.repColor || '#e0452b'; ctx.textAlign = 'center'; ctx.fillText('×' + n, e.rx ?? 150, e.ry ?? -230); }
   ctx.restore(); ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
 };
+const kfv = (arr, dflt, lt) => { if (arr === undefined) return dflt; if (!Array.isArray(arr)) return arr; let v = arr[0][1]; for (let i = 0; i < arr.length; i++) { const [ts, vs] = arr[i]; if (lt >= ts) { v = vs; const n = arr[i + 1]; if (n && lt < n[0]) v = typeof vs === 'number' ? lerp(vs, n[1], easeIO((lt - ts) / (n[0] - ts))) : vs; } } return v; };
+function dFace(head, mood, t, sd2, face = 0) { // doodle head with eyes and mouth; mood: calm|strain|happy|shock|shut
+  const b = Math.floor(t * 8), r2 = rng(sd2 + b); ctx.beginPath(); ctx.ellipse(head[0] + r2() * 3, head[1], 46 + r2() * 3, 50, 0, 0, 7); ctx.fillStyle = T.bg0; ctx.fill(); ctx.stroke();
+  const ex = head[0] + face * 16; ctx.fillStyle = T.line;
+  if (mood === 'shut') { ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(ex - 20, head[1] - 8); ctx.lineTo(ex - 5, head[1] - 8); ctx.moveTo(ex + 5, head[1] - 8); ctx.lineTo(ex + 20, head[1] - 8); ctx.stroke(); ctx.lineWidth = 10; }
+  else if (mood === 'shock') { ctx.beginPath(); ctx.arc(ex - 13, head[1] - 10, 9, 0, 7); ctx.arc(ex + 13, head[1] - 10, 9, 0, 7); ctx.fill(); }
+  else { ctx.beginPath(); ctx.arc(ex - 12, head[1] - 8, 6, 0, 7); ctx.arc(ex + 12, head[1] - 8, 6, 0, 7); ctx.fill(); }
+  ctx.beginPath(); const mx = ex, my = head[1] + 18;
+  if (mood === 'happy') ctx.arc(mx, my - 6, 15, .2, Math.PI - .2);
+  else if (mood === 'shock') { ctx.ellipse(mx, my + 2, 9, 13, 0, 0, 7); }
+  else if (mood === 'strain') { ctx.moveTo(mx - 17, my + 4); ctx.lineTo(mx - 6, my - 4); ctx.lineTo(mx + 6, my + 4); ctx.lineTo(mx + 17, my - 4); }
+  else { ctx.moveTo(mx - 13, my); ctx.lineTo(mx + 13, my); }
+  ctx.stroke();
+}
+function dFlames(p, t, spread = 22) { for (let k = 0; k < 3; k++) { const fl = (t * 3 + k / 3) % 1; ctx.strokeStyle = alphaCol(k % 2 ? '#ffb21a' : '#e0452b', 1 - fl); ctx.lineWidth = 10; const x0 = p[0] + (k - 1) * spread; ctx.beginPath(); ctx.moveTo(x0, p[1] - 14 - fl * 90); ctx.quadraticCurveTo(x0 + 16, p[1] - 44 - fl * 90, x0, p[1] - 74 - fl * 90); ctx.stroke(); } ctx.strokeStyle = T.line; ctx.lineWidth = 10; }
+function dCross(c, r = 28) { ctx.save(); ctx.strokeStyle = '#e0452b'; ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(c[0] - r, c[1] - r); ctx.lineTo(c[0] + r, c[1] + r); ctx.moveTo(c[0] + r, c[1] - r); ctx.lineTo(c[0] - r, c[1] + r); ctx.stroke(); ctx.restore(); }
+function dCheck(c, r = 30) { ctx.save(); ctx.strokeStyle = '#18b85a'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(c[0] - r, c[1]); ctx.lineTo(c[0] - r * .3, c[1] + r * .7); ctx.lineTo(c[0] + r, c[1] - r * .8); ctx.stroke(); ctx.restore(); }
+V.jumprope = (e, lt, t) => { // doodle stick figure, front view, skipping rope. speed (rope turns/s, 1.6), mood: calm|strain|happy|shock (or [[sec, mood]]), fire (calves burn), sweat,
+  // reps: true counter "xN" (n0, rx, ry, rsize), trip: true + tripAt (sec from appearance): rope catches the feet, stops, red cross;
+  // mode: "oneleg" = balance test: stands on one leg, arms out, wobble (amp), eyes: "shut", timer: true counts seconds above the head (limit 10, green check at limit), fall / fallAt: foot goes down, red cross
+  const sd2 = hash(e.id || 'jr'), G = 260; let mood = kfv(e.mood, 'calm', lt);
+  ctx.save(); ctx.strokeStyle = T.line; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 10;
+  if (e.ground !== false) { wobbleLine([[-280, G + 8], [280, G + 8]], sd2 + 'g', t); ctx.stroke(); }
+  if (e.mode === 'oneleg') {
+    const fell = e.fall && lt >= (e.fallAt || 0), amp = (e.amp ?? 1) * (e.eyes === 'shut' ? 2.2 : 1), w = fell ? 0 : Math.sin(t * 2.6) * .045 * amp + Math.sin(t * 6.1) * .015 * amp;
+    if (fell) mood = 'shock';
+    ctx.save(); ctx.translate(-18, G); ctx.rotate(w); ctx.translate(18, -G);
+    const hip = [0, 100], sho = [0, -60], head = [0, -122];
+    wobbleLine([hip, [-18, G]], sd2 + 'l1', t); ctx.stroke();
+    if (fell) { const k = easeOut((lt - e.fallAt) / .25); wobbleLine([hip, [lerp(50, 40, k), lerp(180, 200, k)], [lerp(10, 26, k), lerp(150, G, k)]], sd2 + 'l2', t); }
+    else wobbleLine([hip, [55, 180], [12, 165]], sd2 + 'l2', t);
+    ctx.stroke(); wobbleLine([[-18, G], [-52, G]], sd2 + 'f1', t); ctx.stroke();
+    wobbleLine([hip, sho], sd2 + 'tr', t); ctx.stroke();
+    const arm = fell ? .9 : .05 + Math.sin(t * 3.3) * .12 * amp;
+    wobbleLine([sho, [-150, -40 + arm * 60]], sd2 + 'a1', t); ctx.stroke(); wobbleLine([sho, [150, -40 - arm * 60]], sd2 + 'a2', t); ctx.stroke();
+    dFace(head, e.eyes === 'shut' && !fell ? (mood === 'calm' ? 'shut' : mood) : mood, t, sd2);
+    if (e.eyes === 'shut' && !fell && mood !== 'shut') { ctx.fillStyle = T.bg0; ctx.fillRect(-32, head[1] - 22, 64, 26); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-24, head[1] - 8); ctx.lineTo(-6, head[1] - 8); ctx.moveTo(6, head[1] - 8); ctx.lineTo(24, head[1] - 8); ctx.stroke(); ctx.lineWidth = 10; }
+    if (e.sweat) { ctx.fillStyle = '#2f6fd6'; for (let k = 0; k < 2; k++) { const f = (t * 1.3 + k * .5) % 1; ctx.beginPath(); ctx.ellipse(head[0] + (k ? 58 : -58), head[1] + f * 120, 9, 14, 0, 0, 7); ctx.fill(); } }
+    ctx.restore();
+    if (!fell && Math.abs(w) > .03) { ctx.strokeStyle = alphaCol(T.line, .5); ctx.lineWidth = 6; const sg = Math.sign(w); for (let k = 0; k < 2; k++) { ctx.beginPath(); ctx.moveTo(sg * (170 + k * 26), -160 + k * 40); ctx.lineTo(sg * (186 + k * 26), -120 + k * 40); ctx.stroke(); } }
+    if (fell) dCross([120, 40], 34);
+    if (e.timer) { const lim = e.limit ?? 10, v = Math.min(lim, fell ? (e.fallAt || 0) * (e.rate ?? 1) : lt * (e.rate ?? 1)), done = v >= lim;
+      font('Hand', e.tsize || 130); ctx.textAlign = 'center'; ctx.fillStyle = fell ? '#e0452b' : done ? '#18b85a' : T.line; ctx.fillText(Math.floor(v) + ' сек', e.tx ?? 0, e.ty ?? -250);
+      if (done && !fell) dCheck([(e.tx ?? 0) + 210, (e.ty ?? -250) - 40], 34); }
+    ctx.restore(); ctx.lineCap = 'butt'; ctx.lineJoin = 'miter'; return;
+  }
+  const sp = e.speed ?? 1.6, tripped = e.trip && lt >= (e.tripAt || 0), tl = tripped ? (e.tripAt || 0) : lt;
+  let ph = tl * sp * Math.PI * 2; if (tripped) { const n = Math.floor(ph / (Math.PI * 2)); ph = n * Math.PI * 2 + Math.PI * .92; mood = 'shock'; }
+  const lift = tripped ? 0 : 46 * Math.pow(Math.max(0, -Math.cos(ph)), 1.5), land = tripped ? 0 : Math.max(0, Math.cos(ph)) * 10;
+  ctx.translate(0, -lift);
+  const hip = [0, 100 + land], sho = [0, -60 + land * .6], head = [0, -122 + land * .5];
+  const hr = 13, hL = [-100 + Math.cos(ph) * hr, 40 + Math.sin(ph) * hr], hR = [100 - Math.cos(ph) * hr, 40 + Math.sin(ph) * hr];
+  const ropeY = lerp(-250, G + 12 + lift, (1 - Math.cos(ph)) / 2) + (tripped ? 0 : 0), front = Math.sin(ph) < 0;
+  const rope = (a) => { ctx.save(); ctx.strokeStyle = alphaCol(e.ropeColor || '#e0452b', a); ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(hL[0], hL[1]); const cy = 2 * ropeY - (hL[1] + hR[1]) / 2; ctx.quadraticCurveTo(0, cy, hR[0], hR[1]); ctx.stroke(); ctx.restore(); };
+  if (!front && !tripped) rope(.45);
+  const fx = tripped ? 6 : 26, kneeOut = 10 + land * 1.4;
+  wobbleLine([hip, [-fx - kneeOut, 185], [-fx, G + lift - (tripped ? 0 : 0)]], sd2 + 'l1', t); ctx.stroke();
+  wobbleLine([hip, [fx + kneeOut, 185], [fx, G + lift]], sd2 + 'l2', t); ctx.stroke();
+  wobbleLine([[-fx, G + lift], [-fx - 30, G + lift]], sd2 + 'f1', t); ctx.stroke(); wobbleLine([[fx, G + lift], [fx + 30, G + lift]], sd2 + 'f2', t); ctx.stroke();
+  wobbleLine([hip, sho], sd2 + 'tr', t); ctx.stroke();
+  wobbleLine([sho, [-62, 0], hL], sd2 + 'a1', t); ctx.stroke(); wobbleLine([sho, [62, 0], hR], sd2 + 'a2', t); ctx.stroke();
+  ctx.fillStyle = e.ropeColor || '#e0452b'; for (const h of [hL, hR]) { rr(h[0] - 9, h[1] - 22, 18, 40, 8); ctx.fill(); }
+  dFace(head, mood, t, sd2);
+  if (front || tripped) rope(1);
+  if (tripped) { ctx.save(); ctx.strokeStyle = '#e0452b'; ctx.lineWidth = 8; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.ellipse(0, G + 4, 60 - k * 4, 14, k * .5, 0, 7); ctx.stroke(); } ctx.restore(); dCross([150, -150], 34);
+    ctx.strokeStyle = alphaCol(T.line, .6); ctx.lineWidth = 6; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(-70 + k * 70, -210); ctx.lineTo(-62 + k * 70, -250); ctx.stroke(); } ctx.strokeStyle = T.line; ctx.lineWidth = 10; }
+  if (e.fire) { dFlames([-fx - 8, 210 + lift], t, 14); dFlames([fx + 8, 210 + lift], t, 14); }
+  if (e.sweat) { ctx.fillStyle = '#2f6fd6'; for (let k = 0; k < 2; k++) { const f = (t * 1.3 + k * .5) % 1; ctx.beginPath(); ctx.ellipse(head[0] + (k ? 58 : -58), head[1] + f * 120, 9, 14, 0, 0, 7); ctx.fill(); } }
+  ctx.translate(0, lift);
+  if (e.reps) { const n = (e.n0 || 0) + Math.floor(tl * sp); font('Hand', e.rsize || 110); ctx.fillStyle = e.repColor || '#e0452b'; ctx.textAlign = 'center'; ctx.fillText('×' + n, e.rx ?? 190, e.ry ?? -190); }
+  ctx.restore(); ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+};
+V.stairs = (e, lt, t) => { // doodle stick figure climbing an endless staircase, side view (going up to the right). speed (steps/s, 1.6), mood (or [[sec, mood]]), sweat, fire (thighs),
+  // puff: true breath clouds (out of breath), stop: true stands still, floor: true sign "ЭТАЖ N" (f0, per = steps per floor, 15), timer: true M:SS above (t0, rate, limit, red),
+  // mode: "lift" = closed elevator doors with a floor display counting slowly (f0, f1, dur) and a bored figure waiting (tap foot), doors open at open / open_on
+  const sd2 = hash(e.id || 'st'); let mood = kfv(e.mood, 'calm', lt);
+  ctx.save(); ctx.strokeStyle = T.line; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 10;
+  if (e.mode === 'lift') {
+    const W = 300, H = 470, X = 30, top = -210, op = e.open !== undefined ? easeIO((lt - e.open) / .8) : 0;
+    ctx.fillStyle = alphaCol(T.line, .06); rr(X - W / 2 - 30, top - 40, W + 60, H + 50, 10); ctx.fill();
+    wobbleLine([[X - W / 2 - 30, top + H + 8], [X - W / 2 - 30, top - 40], [X + W / 2 + 30, top - 40], [X + W / 2 + 30, top + H + 8]], sd2 + 'fr', t); ctx.stroke();
+    if (op > 0) { ctx.fillStyle = '#ffe9a8'; ctx.fillRect(X - W / 2, top, W, H); }
+    const dw = W / 2 * (1 - op * .92); ctx.fillStyle = '#c9c3b8';
+    for (const sgn of [-1, 1]) { const x0 = sgn < 0 ? X - W / 2 : X + W / 2 - dw; ctx.fillRect(x0, top, dw, H); ctx.strokeRect(x0, top, dw, H); }
+    const f0 = e.f0 ?? 12, f1 = e.f1 ?? 1, d = e.dur ?? 10, fl = Math.round(lerp(f0, f1, clamp(lt / d)));
+    ctx.fillStyle = '#1b1820'; rr(X - 80, top - 150, 160, 90, 12); ctx.fill(); font('Mono', 64, 800); ctx.textAlign = 'center'; ctx.fillStyle = '#ff5a3c'; glow('rgba(255,90,60,.7)', 18);
+    ctx.fillText((f1 < f0 ? '▼' : '▲') + fl, X, top - 82); noGlow();
+    const px = -250, G = top + H + 8, tap = Math.max(0, Math.sin(t * 9)) * 16;
+    wobbleLine([[-330, G], [330, G]], sd2 + 'g', t); ctx.stroke();
+    const hip = [px, G - 150], sho = [px + 4, G - 320], head = [px + 10, G - 380];
+    wobbleLine([hip, [px - 20, G]], sd2 + 'l1', t); ctx.stroke(); wobbleLine([hip, [px + 30, G - tap]], sd2 + 'l2', t); ctx.stroke();
+    wobbleLine([[px + 30, G - tap], [px + 62, G - tap]], sd2 + 'f2', t); ctx.stroke(); wobbleLine([[px - 20, G], [px + 12, G]], sd2 + 'f1', t); ctx.stroke();
+    wobbleLine([hip, sho], sd2 + 'tr', t); ctx.stroke(); wobbleLine([sho, [px + 60, G - 250], [px + 20, G - 200]], sd2 + 'a1', t); ctx.stroke(); wobbleLine([sho, [px - 50, G - 250], [px - 10, G - 205]], sd2 + 'a2', t); ctx.stroke();
+    dFace(head, mood, t, sd2, 1);
+    if (mood === 'calm' || mood === 'strain') { font('Hand', 60); ctx.fillStyle = alphaCol(T.line, .7); ctx.textAlign = 'center'; const z = (t * .8) % 1; ctx.globalAlpha *= 1 - z; ctx.fillText('…', px + 70, G - 450 - z * 40); ctx.globalAlpha /= Math.max(.01, 1 - z); }
+    ctx.restore(); ctx.lineCap = 'butt'; ctx.lineJoin = 'miter'; return;
+  }
+  const SW = 92, SR = 58, sp = e.stop ? 0 : (e.speed ?? 1.6), p = lt * sp + 4;
+  const cam = [p * SW, -p * SR], W2S = (q) => [q[0] - cam[0], q[1] - cam[1] + 60];
+  ctx.save(); ctx.beginPath(); ctx.rect(-330, -420, 660, 760); ctx.clip();
+  const i0 = Math.floor(p) - 6, pts = [];
+  for (let i = i0; i <= i0 + 13; i++) { const a = W2S([i * SW - SW / 2, -i * SR]); pts.push(a, [a[0] + SW, a[1]], [a[0] + SW, a[1] - SR]); }
+  ctx.fillStyle = alphaCol(T.line, .07); ctx.beginPath(); ctx.moveTo(pts[0][0], 800); pts.forEach(q => ctx.lineTo(q[0], q[1])); ctx.lineTo(pts[pts.length - 1][0], 800); ctx.fill();
+  wobbleLine(pts, sd2 + 'stp', t, 2); ctx.stroke();
+  ctx.lineWidth = 7; ctx.strokeStyle = alphaCol(T.line, .55); const ra = W2S([i0 * SW, -i0 * SR - 210]), rb = W2S([(i0 + 13) * SW, -(i0 + 13) * SR - 210]); ctx.beginPath(); ctx.moveTo(ra[0], ra[1]); ctx.lineTo(rb[0], rb[1]); ctx.stroke();
+  for (let i = i0; i <= i0 + 13; i += 2) { const q = W2S([i * SW, -i * SR]); ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(q[0], q[1] - 210 + 4); ctx.stroke(); }
+  ctx.strokeStyle = T.line; ctx.lineWidth = 10; ctx.restore();
+  const foot = (q) => { let st = q; while (st + 2 <= p + 1.0001) st += 2; while (st > p + 1.0001) st -= 2; const k = clamp((p - (st - 1)) / .55), prev = st - 2;
+    const fx = lerp(prev, st, easeIO(k)) * SW - 10, fy = -lerp(prev, st, easeIO(k)) * SR - Math.sin(Math.PI * k) * 46; return W2S([fx, fy]); };
+  const bob = Math.abs(Math.sin(p * Math.PI)) * 8, hipW = [p * SW - 40, -p * SR - 150 - bob], hip = W2S(hipW);
+  const lean = mood === 'strain' || e.puff ? .32 : .18, tl = 175, sho = [hip[0] + Math.sin(lean) * tl, hip[1] - Math.cos(lean) * tl], head = [sho[0] + Math.sin(lean) * 64, sho[1] - Math.cos(lean) * 64];
+  const legTo = (F, id) => { const L1 = 86, L2 = 84, dx = F[0] - hip[0], dy = F[1] - hip[1], dd = Math.min(L1 + L2 - .01, Math.hypot(dx, dy)); const a0 = Math.atan2(dy, dx), a1 = Math.acos(clamp((L1 * L1 + dd * dd - L2 * L2) / (2 * L1 * dd), -1, 1));
+    const knee = [hip[0] + L1 * Math.cos(a0 - a1), hip[1] + L1 * Math.sin(a0 - a1)]; wobbleLine([hip, knee, F], sd2 + id, t); ctx.stroke(); wobbleLine([F, [F[0] + 38, F[1]]], sd2 + id + 'f', t); ctx.stroke(); return knee; };
+  const kA = legTo(foot(0), 'la'), kB = legTo(foot(1), 'lb');
+  wobbleLine([hip, sho], sd2 + 'tr', t); ctx.stroke();
+  const sw = Math.sin(p * Math.PI) * .5;
+  for (const [s2, id] of [[1, 'a1'], [-1, 'a2']]) { const a = Math.PI / 2 - .1 + s2 * sw; wobbleLine([sho, [sho[0] + Math.cos(a) * 75, sho[1] + Math.sin(a) * 75], [sho[0] + Math.cos(a - .5) * 140 + 10, sho[1] + Math.sin(a - .5) * 130]], sd2 + id, t); ctx.stroke(); }
+  dFace(head, mood, t, sd2, 1);
+  if (e.fire) dFlames([(hip[0] + kA[0]) / 2, (hip[1] + kA[1]) / 2], t, 18);
+  if (e.sweat) { ctx.fillStyle = '#2f6fd6'; for (let k = 0; k < 2; k++) { const f = (t * 1.3 + k * .5) % 1; ctx.beginPath(); ctx.ellipse(head[0] + (k ? 52 : -54), head[1] + f * 120, 9, 14, 0, 0, 7); ctx.fill(); } }
+  if (e.puff) for (let k = 0; k < 2; k++) { const f = (t * 1.6 + k * .5) % 1; ctx.fillStyle = alphaCol(T.line, .28 * (1 - f)); ctx.beginPath(); ctx.arc(head[0] + 70 + f * 90, head[1] + 20 - f * 30, 14 + f * 26, 0, 7); ctx.fill(); }
+  if (e.floor) { const n = (e.f0 ?? 1) + Math.floor((p - 4) / (e.per ?? 15)); ctx.save(); ctx.translate(e.fx ?? -170, e.fy ?? -450); ctx.rotate(-.05); ctx.fillStyle = '#2f6fd6'; rr(-110, -50, 220, 100, 14); ctx.fill(); font('IDX', 56); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('ЭТАЖ ' + n, 0, 4); ctx.textBaseline = 'alphabetic'; ctx.restore(); }
+  if (e.timer) { const s = Math.max(0, (e.t0 || 0) + lt * (e.rate ?? 1)), v = Math.min(s, e.limit ?? 9e9), m = Math.floor(v / 60), ss = Math.floor(v % 60);
+    font('Hand', e.tsize || 120); ctx.textAlign = 'center'; ctx.fillStyle = v >= (e.red ?? 9e9) ? '#e0452b' : (e.tcolor || T.line); ctx.fillText(m + ':' + String(ss).padStart(2, '0'), e.tx ?? 150, e.ty ?? -420); }
+  ctx.restore(); ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+};
 V.sneaker = (e, lt, t) => { // running shoe, side view, toe right. hl: true glows the extra top eyelet (hlAt / hlAt_on), slip: true heel slides up and down in the shoe (red friction),
   // loop: 0..1 or [[sec, v]] runner's loop / heel lock (0 none, .5 loops made, 1 pulled tight = locked, green check), toe: true toe smashes into the front (red),
   // tilt (deg, downhill = positive), color, foot: false hides the sock/ankle

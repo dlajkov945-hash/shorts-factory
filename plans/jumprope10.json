@@ -1,0 +1,498 @@
+{
+ "id": "jumprope10",
+ "engine": "motion",
+ "theme": "doodle",
+ "title": "Что будет, если каждый день прыгать на скакалке 10 минут?",
+ "description": "Тест на 10 секунд, который учёные связали с продолжительностью жизни (Араужо, British Journal of Sports Medicine, 2022), миф «10 минут скакалки = 30 минут бега» (Бейкер, 1968) и рекорд Гиннесса: 408 прыжков за минуту (Ван Цзяжань, 2025).\n\nА вы простоите на одной ноге 10 секунд?\n\n#скакалка #здоровье #наука #спорт #тело #shorts",
+ "format": "наука, тело, дудл",
+ "music": "happy",
+ "voice": "eleven",
+ "voice_engine": "elevenlabs:ZHIn0jcgR6VIvVAXkwWV:eleven_flash_v2_5",
+ "scenes": [
+  {
+   "hl": [
+    "десять"
+   ],
+   "tint": "#e0452b",
+   "sfx": [
+    "whoosh"
+   ],
+   "els": [
+    {
+     "v": "jumprope",
+     "y": 0.405,
+     "s": 1.45,
+     "reps": true,
+     "speed": 1.8,
+     "from": "none"
+    },
+    {
+     "v": "note",
+     "text": "10 минут!",
+     "x": 0.5,
+     "y": 0.15,
+     "rot": -4,
+     "on": "десять",
+     "sfx": "pop",
+     "size": 84,
+     "from": "pop"
+    }
+   ],
+   "say": "Что бу́дет, е́сли ка́ждый день пры́гать на скака́лке де́сять мину́т?",
+   "audio": "assets/audio/jumprope10/s0.mp3"
+  },
+  {
+   "hl": [
+    "тест"
+   ],
+   "tint": "#2f6fd6",
+   "sfx": [
+    "ding"
+   ],
+   "els": [
+    {
+     "v": "jumprope",
+     "mode": "oneleg",
+     "y": 0.425,
+     "s": 1.35,
+     "timer": true,
+     "from": "pop",
+     "sfx": "pop",
+     "on": "встаньте"
+    },
+    {
+     "v": "note",
+     "text": "ТЕСТ",
+     "x": 0.5,
+     "y": 0.14,
+     "rot": 3,
+     "sfx": "ding",
+     "size": 90,
+     "from": "pop",
+     "until_on": "встаньте"
+    }
+   ],
+   "say": "Но снача́ла тест. Вста́ньте на одну́ но́гу пря́мо сейча́с и счита́йте до десяти́. Заче́м э́то, скажу́ чуть по́зже.",
+   "audio": "assets/audio/jumprope10/s1.mp3"
+  },
+  {
+   "hl": [
+    "цепляется"
+   ],
+   "sfx": [
+    "tick"
+   ],
+   "els": [
+    {
+     "v": "jumprope",
+     "y": 0.405,
+     "s": 1.45,
+     "mood": "strain",
+     "sweat": true,
+     "speed": 1.5,
+     "trip": true,
+     "tripAt_on": "цепляется",
+     "from": "up",
+     "sfx": "swish"
+    },
+    {
+     "v": "sfx",
+     "on": "цепляется",
+     "sfx": "boing"
+    }
+   ],
+   "say": "Пе́рвый день. Че́рез две мину́ты сбива́ется дыха́ние, а скака́лка цепля́ется за но́ги.",
+   "audio": "assets/audio/jumprope10/s2.mp3"
+  },
+  {
+   "hl": [
+    "икры"
+   ],
+   "tint": "#e0452b",
+   "exit": "whip",
+   "els": [
+    {
+     "v": "jumprope",
+     "y": 0.405,
+     "s": 1.45,
+     "mood": "strain",
+     "fire": true,
+     "speed": 1.2,
+     "from": "none",
+     "sfx": "whoosh"
+    }
+   ],
+   "say": "К ве́черу горя́т и́кры.",
+   "audio": "assets/audio/jumprope10/s3.mp3"
+  },
+  {
+   "hl": [
+    "Неделя"
+   ],
+   "tint": "#18b85a",
+   "els": [
+    {
+     "v": "tag",
+     "text": "НЕДЕЛЯ|БЕЗ ОСТАНОВКИ",
+     "y": 0.15,
+     "s": 1.4,
+     "size": 44,
+     "sfx": "swish",
+     "from": "down"
+    },
+    {
+     "v": "jumprope",
+     "y": 0.405,
+     "s": 1.45,
+     "mood": "happy",
+     "reps": true,
+     "n0": 600,
+     "speed": 2.2,
+     "from": "pop",
+     "sfx": "pop"
+    }
+   ],
+   "say": "Неде́ля. Вы уже́ пры́гаете де́сять мину́т без остано́вки.",
+   "audio": "assets/audio/jumprope10/s4.mp3"
+  },
+  {
+   "hl": [
+    "ста"
+   ],
+   "els": [
+    {
+     "v": "bignum",
+     "to": 120,
+     "label": "ККАЛ ЗА 10 МИНУТ",
+     "y": 0.3,
+     "s": 0.95,
+     "dur": 1.4,
+     "sfx": "tick",
+     "from": 0
+    },
+    {
+     "v": "note",
+     "text": "≈ 1 банан",
+     "x": 0.5,
+     "y": 0.55,
+     "rot": -3,
+     "on": "банан",
+     "sfx": "pop",
+     "size": 76,
+     "from": "pop"
+    }
+   ],
+   "say": "Э́то о́коло ста двадцати́ калори́й. Приме́рно оди́н бана́н.",
+   "audio": "assets/audio/jumprope10/s5.mp3"
+  },
+  {
+   "hl": [
+    "миф"
+   ],
+   "tint": "#2f6fd6",
+   "exit": "whip",
+   "els": [
+    {
+     "v": "jumprope",
+     "y": 0.405,
+     "s": 1.45,
+     "speed": 1.6,
+     "until_on": "десять",
+     "from": "pop",
+     "sfx": "pop"
+    },
+    {
+     "v": "versus",
+     "a": {
+      "label": "СКАКАЛКА",
+      "value": "10 мин"
+     },
+     "b": {
+      "label": "БЕГ",
+      "value": "30 мин"
+     },
+     "y": 0.4,
+     "s": 1.1,
+     "sfx": "whoosh",
+     "from": "pop",
+     "on": "десять"
+    },
+    {
+     "v": "note",
+     "text": "МИФ?",
+     "x": 0.5,
+     "y": 0.14,
+     "rot": -4,
+     "sfx": "ding",
+     "size": 90,
+     "from": "pop"
+    }
+   ],
+   "say": "А тепе́рь миф. В шестидеся́тых америка́нский учёный заяви́л: де́сять мину́т скака́лки заменя́ют полчаса́ бе́га.",
+   "audio": "assets/audio/jumprope10/s6.mp3"
+  },
+  {
+   "hl": [
+    "не"
+   ],
+   "tint": "#e0452b",
+   "els": [
+    {
+     "v": "versus",
+     "a": {
+      "label": "СКАКАЛКА",
+      "value": "10 мин"
+     },
+     "b": {
+      "label": "БЕГ",
+      "value": "30 мин"
+     },
+     "y": 0.4,
+     "s": 1.1,
+     "from": "none"
+    },
+    {
+     "v": "stamp",
+     "text": "НЕ РАВНО",
+     "y": 0.4,
+     "s": 1.0,
+     "on": "подтвердил",
+     "sfx": "boom",
+     "from": "slam"
+    }
+   ],
+   "say": "Э́ту фра́зу повторя́ют до сих пор. Но друго́й о́пыт э́то не подтверди́л.",
+   "audio": "assets/audio/jumprope10/s7.mp3"
+  },
+  {
+   "hl": [
+    "равновесие"
+   ],
+   "els": [
+    {
+     "v": "jumprope",
+     "mode": "oneleg",
+     "y": 0.425,
+     "s": 1.35,
+     "amp": 0.6,
+     "from": "pop",
+     "sfx": "pop"
+    },
+    {
+     "v": "note",
+     "text": "равновесие",
+     "x": 0.5,
+     "y": 0.14,
+     "rot": 3,
+     "on": "равновесие",
+     "sfx": "ding",
+     "size": 80,
+     "from": "pop"
+    }
+   ],
+   "say": "Зато́ скака́лка трениру́ет то, чего́ почти́ нет в бе́ге: равнове́сие.",
+   "audio": "assets/audio/jumprope10/s8.mp3"
+  },
+  {
+   "hl": [
+    "тест"
+   ],
+   "tint": "#2f6fd6",
+   "els": [
+    {
+     "v": "tag",
+     "text": "БРАЗИЛИЯ|1702 ЧЕЛОВЕКА",
+     "y": 0.15,
+     "s": 1.3,
+     "size": 44,
+     "sfx": "swish",
+     "from": "down"
+    },
+    {
+     "v": "jumprope",
+     "mode": "oneleg",
+     "y": 0.425,
+     "s": 1.35,
+     "from": "up",
+     "sfx": "pop"
+    }
+   ],
+   "say": "И вот заче́м был тест. Учёные из Брази́лии попроси́ли ты́сячу семьсо́т челове́к ста́рше пяти́десяти постоя́ть на одно́й ноге́.",
+   "audio": "assets/audio/jumprope10/s9.mp3"
+  },
+  {
+   "hl": [
+    "пятый"
+   ],
+   "tint": "#e0452b",
+   "exit": "whip",
+   "els": [
+    {
+     "v": "grid",
+     "n": 5,
+     "cols": 5,
+     "size": 110,
+     "onFrac": 0.2,
+     "shape": "dot",
+     "y": 0.22,
+     "s": 1.0,
+     "sfx": "pop",
+     "from": "pop"
+    },
+    {
+     "v": "jumprope",
+     "mode": "oneleg",
+     "y": 0.5,
+     "s": 1.0,
+     "fall": true,
+     "fallAt_on": "смог",
+     "from": "none"
+    },
+    {
+     "v": "sfx",
+     "on": "смог",
+     "sfx": "boing"
+    }
+   ],
+   "say": "Ка́ждый пя́тый не смог простоя́ть де́сять секу́нд.",
+   "audio": "assets/audio/jumprope10/s10.mp3"
+  },
+  {
+   "hl": [
+    "вдвое"
+   ],
+   "tint": "#e0452b",
+   "els": [
+    {
+     "v": "bignum",
+     "to": 84,
+     "prefix": "+",
+     "suffix": "%",
+     "label": "РИСК ЗА 10 ЛЕТ",
+     "y": 0.36,
+     "s": 1.0,
+     "dur": 1.6,
+     "sfx": "tick",
+     "from": 0
+    },
+    {
+     "v": "sfx",
+     "on": "вдвое",
+     "sfx": "boom"
+    }
+   ],
+   "say": "И за сле́дующие де́сять лет риск умере́ть у них оказа́лся почти́ вдво́е вы́ше.",
+   "audio": "assets/audio/jumprope10/s11.mp3"
+  },
+  {
+   "hl": [
+    "Месяц"
+   ],
+   "tint": "#18b85a",
+   "els": [
+    {
+     "v": "tag",
+     "text": "МЕСЯЦ|КАК БОКСЁР",
+     "y": 0.15,
+     "s": 1.4,
+     "size": 44,
+     "sfx": "swish",
+     "from": "down"
+    },
+    {
+     "v": "jumprope",
+     "y": 0.405,
+     "s": 1.45,
+     "mood": "happy",
+     "speed": 2.8,
+     "from": "pop",
+     "sfx": "pop"
+    }
+   ],
+   "say": "Ме́сяц. Вы пры́гаете на носка́х, легко́, как боксёр.",
+   "audio": "assets/audio/jumprope10/s12.mp3"
+  },
+  {
+   "hl": [
+    "Гиннесса"
+   ],
+   "tint": "#e0452b",
+   "els": [
+    {
+     "v": "bignum",
+     "to": 408,
+     "label": "ПРЫЖКОВ ЗА 1 МИНУТУ",
+     "y": 0.2,
+     "s": 0.9,
+     "dur": 2.0,
+     "sfx": "tick",
+     "from": 0
+    },
+    {
+     "v": "jumprope",
+     "y": 0.48,
+     "s": 0.95,
+     "mood": "strain",
+     "sweat": true,
+     "speed": 6.8,
+     "from": "up",
+     "sfx": "whoosh"
+    }
+   ],
+   "say": "А реко́рд Ги́ннесса: четы́реста во́семь прыжко́в за одну́ мину́ту.",
+   "audio": "assets/audio/jumprope10/s13.mp3"
+  },
+  {
+   "hl": [
+    "закрытыми"
+   ],
+   "tint": "#2f6fd6",
+   "els": [
+    {
+     "v": "jumprope",
+     "mode": "oneleg",
+     "y": 0.425,
+     "s": 1.35,
+     "timer": true,
+     "from": "pop",
+     "sfx": "pop",
+     "until_on": "закрытыми"
+    },
+    {
+     "v": "jumprope",
+     "mode": "oneleg",
+     "y": 0.425,
+     "s": 1.35,
+     "eyes": "shut",
+     "timer": true,
+     "on": "закрытыми",
+     "from": "none"
+    },
+    {
+     "v": "note",
+     "text": "А вы?",
+     "x": 0.5,
+     "y": 0.13,
+     "rot": -4,
+     "sfx": "ding",
+     "size": 90,
+     "from": "pop",
+     "until_on": "закрытыми"
+    },
+    {
+     "v": "note",
+     "text": "глаза закрыты!",
+     "x": 0.5,
+     "y": 0.13,
+     "rot": 3,
+     "on": "закрытыми",
+     "sfx": "ding",
+     "size": 76,
+     "from": "pop"
+    }
+   ],
+   "say": "Ну что, простоя́ли де́сять секу́нд? А с закры́тыми глаза́ми? Напиши́те в коммента́риях.",
+   "audio": "assets/audio/jumprope10/s14.mp3"
+  }
+ ]
+}
