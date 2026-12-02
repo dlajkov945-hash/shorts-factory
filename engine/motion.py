@@ -53,7 +53,7 @@ def main(plan_path, out_path, stills=False):
         # element triggers on a spoken word: "on": "слово" -> seconds from scene start
         sw = [w for w in words if w["si"] == i]
         for e in sc.get("els", []):
-            if e.get("on"):
+            if isinstance(e.get("on"), str):
                 hit = next((w for w in sw if norm(w["w"]).startswith(norm(e["on"]))), None)
                 e["_at"] = round((hit["t0"] - sc["t0"]) - 0.05, 3) if hit else e.get("at", 0)
             for k in [k for k in list(e) if k.endswith("_on") and k != "until_on"]:

@@ -1839,6 +1839,90 @@ V.progress = (e, lt) => {
   font('Mono', 36, 800); ctx.fillStyle = T.fg; ctx.textAlign = 'center'; ctx.fillText(`${Math.round(p * 100)}%`, 0, -50); if (e.label) { font('IDS', 34); ctx.fillText(e.label, 0, 80); }
 };
 
+// limb with an elbow/knee bent towards side sgn (+1/-1), lengths l1/l2; returns middle joint
+function dJoint(a, b, l1, l2, sgn) { const dx = b[0] - a[0], dy = b[1] - a[1], dd = Math.min(l1 + l2 - .01, Math.hypot(dx, dy)), a0 = Math.atan2(dy, dx), a1 = Math.acos(clamp((l1 * l1 + dd * dd - l2 * l2) / (2 * l1 * dd), -1, 1)) * sgn; return [a[0] + l1 * Math.cos(a0 + a1), a[1] + l1 * Math.sin(a0 + a1)]; }
+const lerpP = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+V.sitrise = (e, lt, t) => { // sitting-rising test (Araujo): doodle stick figure, side view facing right, cross-legged on the floor -> stands up.
+  // p: 0 sitting .. .5 crouched over crossed feet .. 1 standing (number or [[sec, v]]), hand: true (pushes on the floor: red ring + "-1"), knee: true (rises via a knee),
+  // wobble: true (loses balance, "-0,5"), mood (or keyframes), score: number or [[sec, v]] big "N/10" (sx, sy, ssize), arms: "front" (default) | "up" (celebrate)
+  const sd2 = hash(e.id || 'sr'), G = 200, p = clamp(kfv(e.p, 1, lt), 0, 1), mood = kfv(e.mood, 'calm', lt);
+  const wob = e.wobble ? Math.sin(t * 7) * .09 * Math.sin(clamp(p * Math.PI)) + Math.sin(t * 3.1) * .04 : 0;
+  ctx.save(); ctx.strokeStyle = T.line; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 10;
+  if (e.ground !== false) { wobbleLine([[-290, G + 8], [290, G + 8]], sd2 + 'g', t); ctx.stroke(); }
+  const P = { // key poses
+    sit: { hip: [-50, G - 20], k1: [70, G - 34], f1: [-30, G - 6], k2: [85, G - 20], f2: [-10, G - 4], lean: .08 },
+    mid: { hip: [-35, G - 92], k1: [70, G - 70], f1: [5, G], k2: [82, G - 58], f2: [20, G], lean: .95 },
+    std: { hip: [5, G - 150], k1: [12, G - 76], f1: [5, G], k2: [20, G - 76], f2: [22, G], lean: .04 } };
+  if (e.knee) Object.assign(P.mid, { hip: [-40, G - 120], k1: [45, G - 2], f1: [-70, G - 6], k2: [75, G - 70], f2: [70, G], lean: .55 });
+  const A = p < .5 ? P.sit : P.mid, B = p < .5 ? P.mid : P.std, k = easeIO(p < .5 ? p * 2 : (p - .5) * 2);
+  const hip = lerpP(A.hip, B.hip, k), lean = lerp(A.lean, B.lean, k) + wob;
+  const k1 = lerpP(A.k1, B.k1, k), f1 = lerpP(A.f1, B.f1, k), k2 = lerpP(A.k2, B.k2, k), f2 = lerpP(A.f2, B.f2, k);
+  const sho = [hip[0] + Math.sin(lean) * 180, hip[1] - Math.cos(lean) * 180], head = [sho[0] + Math.sin(lean) * 64, sho[1] - Math.cos(lean) * 64];
+  ctx.save(); ctx.globalAlpha *= .55; wobbleLine([hip, k2, f2], sd2 + 'l2', t); ctx.stroke(); ctx.restore();
+  wobbleLine([hip, k1, f1], sd2 + 'l1', t); ctx.stroke();
+  if (p > .45) { wobbleLine([[f1[0], G], [f1[0] + 40, G]], sd2 + 'ft', t); ctx.stroke(); }
+  wobbleLine([hip, sho], sd2 + 'tr', t); ctx.stroke();
+  // arms
+  const touch = e.hand && p > .08 && p < .8, hk = e.hand ? clamp(Math.sin(clamp((p - .05) / .8) * Math.PI) * 1.6) : 0;
+  let hand;
+  if (e.arms === 'up') hand = [sho[0] + 40, sho[1] - 150 + Math.sin(t * 6) * 8];
+  else { const fr = [sho[0] + Math.cos(.15 - lean * .3) * 150, sho[1] + Math.sin(.25) * 150 * (p < .3 ? 1.6 : .6)]; hand = lerpP(fr, [hip[0] - 70, G], hk); }
+  const elb = dJoint(sho, hand, 78, 76, e.arms === 'up' ? -1 : 1);
+  wobbleLine([sho, elb, hand], sd2 + 'ar', t); ctx.stroke();
+  dFace(head, mood, t, sd2, 1);
+  if (e.sweat) { ctx.fillStyle = '#2f6fd6'; for (let q = 0; q < 2; q++) { const f = (t * 1.3 + q * .5) % 1; ctx.beginPath(); ctx.ellipse(head[0] + (q ? 58 : -52), head[1] + f * 120, 9, 14, 0, 0, 7); ctx.fill(); } }
+  const minus = (c, s2) => { ctx.save(); ctx.strokeStyle = '#e0452b'; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(c[0], c[1], 40 + Math.sin(t * 10) * 4, 0, 7); ctx.stroke(); font('Hand', 84); ctx.fillStyle = '#e0452b'; ctx.textAlign = 'center'; ctx.fillText(s2, c[0] - 20, c[1] - 62); ctx.restore(); };
+  if (touch && hk > .9) minus([hip[0] - 70, G], '−1');
+  if (e.knee && p > .3 && p < .7) minus([k1[0], G], '−1');
+  if (e.wobble && p > .3 && p < .95) { ctx.save(); ctx.strokeStyle = alphaCol(T.line, .7); ctx.lineWidth = 6; for (const s2 of [-1, 1]) { ctx.beginPath(); ctx.arc(head[0], head[1], 80 + (t * 60 % 20), s2 > 0 ? -.6 : Math.PI - .6, s2 > 0 ? .6 : Math.PI + .6); ctx.stroke(); } font('Hand', 76); ctx.fillStyle = '#e0452b'; ctx.textAlign = 'center'; ctx.fillText('−0,5', head[0] - 150, head[1] - 40); ctx.restore(); }
+  if (e.score !== undefined) { const v = kfv(e.score, 10, lt), s2 = typeof v === 'number' ? (Math.round(v * 2) / 2).toString().replace('.', ',') : String(v);
+    const col = typeof v !== 'number' ? T.line : v >= 8 ? '#18b85a' : v >= 5 ? '#f08c1a' : '#e0452b';
+    font('Hand', e.ssize || 150); ctx.textAlign = 'right'; ctx.fillStyle = col; ctx.fillText(s2, (e.sx ?? 250), (e.sy ?? -230)); font('Hand', (e.ssize || 150) * .45); ctx.textAlign = 'left'; ctx.fillStyle = T.line; ctx.fillText('/10', (e.sx ?? 250) + 6, (e.sy ?? -230)); }
+  ctx.restore(); ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+};
+V.reach = (e, lt, t) => { // sit-and-reach test, doodle side view facing right: sits with straight legs, feet against a box with a ruler, leans to reach.
+  // r: 0 upright .. 1 full reach (number or [[sec, v]]), to: fingertip offset from the toes in px at full reach (-150 short .. +80 beyond), cm: true shows "+5 см" label at reach,
+  // mood (or keyframes), pull: true red tension strokes behind the knees, mark: cross|check + markAt
+  const sd2 = hash(e.id || 'rc'), G = 150, r = clamp(kfv(e.r, 1, lt), 0, 1), to = e.to ?? 0, mood = kfv(e.mood, 'calm', lt), toe = 150;
+  ctx.save(); ctx.strokeStyle = T.line; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 10;
+  if (e.ground !== false) { wobbleLine([[-330, G + 8], [330, G + 8]], sd2 + 'g', t); ctx.stroke(); }
+  // box + ruler
+  ctx.fillStyle = '#f2c46d'; ctx.beginPath(); ctx.rect(toe, G - 150, 160, 158); ctx.fill(); wobbleLine([[toe, G + 8], [toe, G - 150], [toe + 160, G - 150], [toe + 160, G + 8]], sd2 + 'bx', t); ctx.stroke();
+  const RY = G - 156; ctx.fillStyle = '#fffbe9'; ctx.beginPath(); ctx.rect(toe - 160, RY - 26, 320, 26); ctx.fill(); ctx.lineWidth = 5; ctx.strokeRect(toe - 160, RY - 26, 320, 26);
+  for (let i = -8; i <= 8; i++) { const x = toe + i * 20; ctx.beginPath(); ctx.moveTo(x, RY); ctx.lineTo(x, RY - (i % 5 === 0 ? 22 : 11)); ctx.stroke(); }
+  ctx.strokeStyle = '#e0452b'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(toe, RY - 40); ctx.lineTo(toe, RY + 4); ctx.stroke(); ctx.strokeStyle = T.line; ctx.lineWidth = 10;
+  const hip = [-230, G - 18], foot = [toe - 6, G - 10];
+  wobbleLine([hip, [toe - 20, G - 18]], sd2 + 'lg', t); ctx.stroke(); wobbleLine([[toe - 8, G - 2], [toe - 8, G - 58]], sd2 + 'ft', t); ctx.stroke();
+  const reach = clamp((to + 160) / 240), aMax = .3 + .62 * reach, a = lerp(.06, aMax, easeIO(r)) + Math.sin(t * 2.2) * .02;
+  const sho = [hip[0] + Math.sin(a) * 178, hip[1] - Math.cos(a) * 178], head = [sho[0] + Math.sin(a + .25) * 64, sho[1] - Math.cos(a + .25) * 64];
+  wobbleLine([hip, sho], sd2 + 'tr', t); ctx.stroke();
+  const handT = [toe + to, RY - 34], hand = lerpP([sho[0] + 110, sho[1] + 100], handT, easeIO(r));
+  const elb = dJoint(sho, hand, 82, 82, 1); wobbleLine([sho, elb, hand], sd2 + 'ar', t); ctx.stroke();
+  dFace(head, mood, t, sd2, 1);
+  if (e.pull && r > .6) { ctx.save(); ctx.strokeStyle = '#e0452b'; ctx.lineWidth = 6; for (let q = 0; q < 3; q++) { const x = -80 + q * 50, w = Math.sin(t * 30 + q) * 4; ctx.beginPath(); ctx.moveTo(x, G + 22 + w); ctx.lineTo(x + 26, G + 34 - w); ctx.stroke(); } ctx.restore(); }
+  if (e.cm && r > .92) { const v = Math.round(to / 8), s2 = (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + ' см'; font('Hand', 92); ctx.textAlign = 'center'; ctx.fillStyle = v >= 0 ? '#18b85a' : '#e0452b'; ctx.fillText(s2, toe + 60, RY - 150); }
+  if (e.mark && lt >= (e.markAt || 0)) (e.mark === 'check' ? dCheck : dCross)([e.mx ?? 250, e.my ?? -200], 40);
+  ctx.restore(); ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+};
+V.artery = (e, lt, t) => { // blood vessel, side cut: pulse waves travel left -> right. stiff: 0 soft (pink wall bulges, slow wave) .. 1 stiff (grey thick wall, barely bulges, wave races)
+  // (number or [[sec, v]]), w (width 760), label: true shows "МЯГКАЯ"/"ЖЁСТКАЯ", speedo: true small speed readout "м/с"
+  const st = clamp(kfv(e.stiff, 0, lt)), w = e.w || 760, R = 70, sd2 = hash(e.id || 'ar');
+  const spd = lerp(380, 1150, st), period = 1.0, amp = lerp(34, 6, st);
+  const bulge = (x) => { let s2 = 0; for (let q = -1; q < 3; q++) { const cx = -w / 2 - 200 + ((lt / period - Math.floor(lt / period)) + q) * spd * period; const d = (x - cx) / lerp(120, 200, st); s2 += Math.exp(-d * d); } return s2 * amp; };
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // blood
+  ctx.fillStyle = '#f7c8c0'; ctx.beginPath(); for (let x = -w / 2; x <= w / 2; x += 10) ctx.lineTo(x, -R - bulge(x)); for (let x = w / 2; x >= -w / 2; x -= 10) ctx.lineTo(x, R + bulge(x)); ctx.closePath(); ctx.fill();
+  const r2 = rng(sd2); ctx.fillStyle = '#d93a2b';
+  for (let q = 0; q < 16; q++) { const yy = (r2() - .5) * R * 1.4, x = ((r2() * w + lt * lerp(260, 420, st) * (.8 + r2() * .4)) % w) - w / 2; ctx.beginPath(); ctx.ellipse(x, yy + bulge(x) * 0 , 18, 11, r2() * 3, 0, 7); ctx.fill(); }
+  // walls
+  const wc = st > .5 ? '#8a8f98' : '#e0452b', lw = lerp(14, 26, st);
+  ctx.strokeStyle = wc; ctx.lineWidth = lw; for (const sg of [-1, 1]) { ctx.beginPath(); for (let x = -w / 2; x <= w / 2; x += 10) ctx.lineTo(x, sg * (R + lw / 2 + bulge(x))); ctx.stroke(); }
+  if (st > .5) { ctx.strokeStyle = alphaCol('#5a5f68', (st - .5) * 1.6); ctx.lineWidth = 4; for (let q = 0; q < 9; q++) { const x = -w / 2 + 50 + q * 80; for (const sg of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x, sg * (R + 4)); ctx.lineTo(x + 18, sg * (R + lw)); ctx.stroke(); } } }
+  if (e.label) { font('Hand', 80); ctx.textAlign = 'center'; ctx.fillStyle = wc; ctx.fillText(st > .5 ? 'ЖЁСТКАЯ' : 'МЯГКАЯ', 0, -R - 90); }
+  if (e.speedo) { font('Hand', 70); ctx.textAlign = 'center'; ctx.fillStyle = T.line; ctx.fillText('пульс ' + (lerp(6, 14, st)).toFixed(0) + ' м/с', 0, R + 120); }
+  ctx.restore(); ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+};
+
 // ---------------------------------------------------------------- sets (scene backdrops with depth)
 function drawSet(s, t) {
   const k = s.set; if (!k) return; const light = D.theme === 'light' || D.theme === 'doodle';
