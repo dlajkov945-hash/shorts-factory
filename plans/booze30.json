@@ -1,0 +1,193 @@
+{
+ "id": "booze30",
+ "title": "Что будет, если месяц не пить алкоголь? 🍷",
+ "description": "Проверили на Саше: бар с соком, утро без тяжёлой головы, деньги, которые не кончаются, и ремень на дырку туже. А в настоящем опыте (Royal Free Hospital, Лондон, BMJ Open 2018) 94 человека, которые пили регулярно, на месяц бросили: инсулинорезистентность упала примерно на 26%, давление и вес снизились, а белков VEGF и EGF, связанных с ростом опухолей, в крови стало заметно меньше. У тех, кто продолжал пить, значимых изменений не было. В опыте Университета Сассекса (2018) больше 800 человек прошли «трезвый январь»: 88% сэкономили деньги, 71% стали лучше спать, и даже через полгода они пили реже.\n\nЕсли вы пьёте много каждый день, резко бросать может быть опасно: сначала посоветуйтесь с врачом.\n\nА вы бы продержались месяц?\n\n#алкоголь #здоровье #наука #трезвость #мультик #shorts",
+ "format": "science_character",
+ "style": "2d_sitcom",
+ "palette": "clean",
+ "music": "sitcom",
+ "voice": "eleven",
+ "voice_name": "Stanislav",
+ "voice_id": "ogi2DyUAKJb7CEdqqvlU",
+ "voice_engine": "elevenlabs:ogi2DyUAKJb7CEdqqvlU:eleven_multilingual_v2",
+ "hook": "Месяц без алкоголя",
+ "captions": "pop",
+ "cap_y": 1180,
+ "image_style": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting.",
+ "hero": "Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants.",
+ "scenes": [
+  {
+   "say": "Что будет, если месяц не пить алкоголь?",
+   "audio": "assets/audio/booze30/s0.mp3",
+   "image": "assets/img/booze30/s0.png",
+   "hl": [
+    "месяц"
+   ],
+   "sfx": [
+    "boom"
+   ],
+   "shake": true
+  },
+  {
+   "say": "Проверим на Саше. Обычно у него пиво по пятницам и пара бокалов вина на неделе.",
+   "audio": "assets/audio/booze30/s1.mp3",
+   "image": "assets/img/booze30/s1.png",
+   "hl": [
+    "пиво"
+   ],
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "say": "Первая неделя. Друзья зовут в бар, а Саша заказывает сок. Все смотрят на него, как на шпиона.",
+   "audio": "assets/audio/booze30/s2.mp3",
+   "image": "assets/img/booze30/s2.png",
+   "hl": [
+    "сок",
+    "шпиона"
+   ],
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "say": "Зато утром ни тяжёлой головы, ни жажды. Сон глубже, и суббота начинается не с обеда.",
+   "audio": "assets/audio/booze30/s3.mp3",
+   "image": "assets/img/booze30/s3.png",
+   "hl": [
+    "утром"
+   ],
+   "sfx": [
+    "ding"
+   ]
+  },
+  {
+   "say": "Вторая неделя. Вечера стали длиннее, а деньги почему-то не кончаются.",
+   "audio": "assets/audio/booze30/s4.mp3",
+   "image": "assets/img/booze30/s4.png",
+   "hl": [
+    "деньги"
+   ],
+   "sfx": [
+    "cash"
+   ]
+  },
+  {
+   "say": "Третья неделя. Ремень застёгивается на дырку туже.",
+   "audio": "assets/audio/booze30/s5.mp3",
+   "image": "assets/img/booze30/s5.png",
+   "hl": [
+    "туже"
+   ],
+   "sfx": [
+    "boing"
+   ]
+  },
+  {
+   "say": "А теперь настоящий опыт. В Лондоне девяносто четыре человека, которые пили регулярно, бросили на месяц.",
+   "audio": "assets/audio/booze30/s6.mp3",
+   "image": "assets/img/booze30/s6.png",
+   "hl": [
+    "девяносто",
+    "четыре"
+   ],
+   "sfx": [
+    "riser"
+   ]
+  },
+  {
+   "say": "До и после у них взяли кровь.",
+   "audio": "assets/audio/booze30/s7.mp3",
+   "image": "assets/img/booze30/s7.png",
+   "hl": [
+    "кровь"
+   ],
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "say": "Устойчивость к инсулину, первый шаг к диабету, упала на четверть.",
+   "audio": "assets/audio/booze30/s8.mp3",
+   "image": "assets/img/booze30/s8.png",
+   "hl": [
+    "четверть"
+   ],
+   "sfx": [
+    "ding"
+   ],
+   "flash": [
+    0.2
+   ]
+  },
+  {
+   "say": "Давление снизилось, а вес ушёл в среднем на полтора процента.",
+   "audio": "assets/audio/booze30/s9.mp3",
+   "image": "assets/img/booze30/s9.png",
+   "hl": [
+    "Давление"
+   ],
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "say": "А в крови стало намного меньше белков, которые помогают расти опухолям.",
+   "audio": "assets/audio/booze30/s10.mp3",
+   "image": "assets/img/booze30/s10.png",
+   "hl": [
+    "опухолям"
+   ],
+   "sfx": [
+    "glitch"
+   ]
+  },
+  {
+   "say": "У тех, кто продолжал пить, за этот месяц не изменилось ничего.",
+   "audio": "assets/audio/booze30/s11.mp3",
+   "image": "assets/img/booze30/s11.png",
+   "hl": [
+    "ничего"
+   ],
+   "sfx": [
+    "scratch"
+   ]
+  },
+  {
+   "say": "В другом опыте восемьсот англичан прошли трезвый январь. Восемьдесят восемь процентов сэкономили деньги.",
+   "audio": "assets/audio/booze30/s12.mp3",
+   "image": "assets/img/booze30/s12.png",
+   "hl": [
+    "восемьдесят",
+    "восемь"
+   ],
+   "sfx": [
+    "cash"
+   ]
+  },
+  {
+   "say": "Семьдесят один процент стал лучше спать. И даже через полгода они пили реже.",
+   "audio": "assets/audio/booze30/s13.mp3",
+   "image": "assets/img/booze30/s13.png",
+   "hl": [
+    "лучше",
+    "реже"
+   ],
+   "sfx": [
+    "ding"
+   ]
+  },
+  {
+   "say": "А вы бы продержались месяц? Напишите в комментариях.",
+   "audio": "assets/audio/booze30/s14.mp3",
+   "image": "assets/img/booze30/s14.png",
+   "hl": [
+    "месяц"
+   ],
+   "sfx": [
+    "pop"
+   ]
+  }
+ ]
+}

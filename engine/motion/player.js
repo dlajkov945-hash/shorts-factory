@@ -569,10 +569,14 @@ V.plank = (e, lt, t) => { // doodle stick figure in a forearm plank, side view. 
   let head, belly, face = 1;
   if (e.wall) {
     wobbleLine([[-190, -380], [-190, G + 8]], sd2 + 'w', t); ctx.stroke();
-    const hip = [-150, -10], sho = [-150, -190 + br], knee = [30, -10], foot = [30, G];
-    head = [-140, -250 + br]; belly = [-120, -100];
+    // slide 0..1 (or keyframes): slides down the wall onto the floor; oneleg: second leg straight forward; fire burns the thighs
+    const sl = kfv(e.slide, 0, lt), dy = sl * 125;
+    const hip = [-150, -10 + dy], sho = [-150, -190 + br + dy], knee = [lerp(30, 40, sl), lerp(-10, -70, sl)], foot = [lerp(30, 90, sl), G];
+    head = [-140, -250 + br + dy]; belly = [-60, -40 + dy * .5];
     wobbleLine([hip, knee, foot], sd2 + 'lg', t); ctx.stroke(); wobbleLine([[foot[0], G], [foot[0] + 44, G]], sd2 + 'ft', t); ctx.stroke();
-    wobbleLine([hip, sho], sd2 + 'tr', t); ctx.stroke(); wobbleLine([sho, [-40, -120], [10, -150]], sd2 + 'ar', t); ctx.stroke();
+    if (e.oneleg) { const tip = [lerp(230, 200, sl), lerp(hip[1] - 30, G - 4, sl)]; wobbleLine([hip, tip], sd2 + 'l2', t); ctx.stroke(); wobbleLine([tip, [tip[0] + 10, tip[1] - 40]], sd2 + 'f2', t); ctx.stroke(); }
+    wobbleLine([hip, sho], sd2 + 'tr', t); ctx.stroke(); wobbleLine([sho, [-40, -120 + dy], [10, -150 + dy]], sd2 + 'ar', t); ctx.stroke();
+    if (sl > .6 && e.mark !== false) { ctx.strokeStyle = '#e0452b'; ctx.lineWidth = 9; const c = [150, -170]; ctx.beginPath(); ctx.moveTo(c[0] - 26, c[1] - 26); ctx.lineTo(c[0] + 26, c[1] + 26); ctx.moveTo(c[0] + 26, c[1] - 26); ctx.lineTo(c[0] - 26, c[1] + 26); ctx.stroke(); ctx.strokeStyle = T.line; ctx.lineWidth = 10; }
   } else {
     const sag = (e.sag || 0) * 70, elb = [-210, G], hand = [-110, G], sho = [-205, -10 + br], foot = [260, G - 6];
     const hip = [40, (sho[1] + foot[1]) / 2 - 18 + sag];
@@ -592,6 +596,21 @@ V.plank = (e, lt, t) => { // doodle stick figure in a forearm plank, side view. 
   if (e.timer) { const s = Math.max(0, (e.t0 || 0) + lt * (e.rate ?? 1)), lim = e.limit ?? 9e9, v = Math.min(s, lim), m = Math.floor(v / 60), ss = Math.floor(v % 60);
     font('Hand', e.tsize || 130); ctx.textAlign = 'center'; ctx.fillStyle = v >= (e.red ?? 180) ? '#e0452b' : (e.tcolor || T.line); ctx.fillText(m + ':' + String(ss).padStart(2, '0'), e.tx ?? 0, e.ty ?? -260); }
   ctx.restore(); ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+};
+V.scale = (e, lt, t) => { // rating scale: coloured zones left to right, pointer slides to val. zones: [{to, label, color}], max, val (number or [[sec, v]]),
+  // unit (" сек"), title (above), w (width px). Zone under the pointer lights up and its label grows
+  const zs = e.zones || [], max = e.max || (zs.length ? zs[zs.length - 1].to : 100), W = e.w || 900, H = e.h || 100, x0 = -W / 2;
+  const v = clamp(kfv(e.val, 0, lt), 0, max), px = x0 + W * v / max;
+  if (e.title) { font('Hand', e.tsize || 84); ctx.textAlign = 'center'; ctx.fillStyle = T.line; ctx.fillText(e.title, 0, -190); }
+  let from = 0, cur = -1; zs.forEach((z, i) => { if (v >= from && (v < z.to || i === zs.length - 1)) cur = cur < 0 ? i : cur; from = z.to; });
+  from = 0; zs.forEach((z, i) => {
+    const a = x0 + W * from / max, b = x0 + W * z.to / max, on = i === cur;
+    ctx.fillStyle = on ? z.color : alphaCol(z.color, .35); ctx.fillRect(a + 3, -H / 2 + (on ? -8 : 0), b - a - 6, H + (on ? 16 : 0));
+    font('Hand', on ? 60 : 38); ctx.textAlign = 'center'; ctx.fillStyle = on ? z.color : alphaCol(T.line, .6); ctx.fillText(z.label, (a + b) / 2, H / 2 + (on ? 80 : 58));
+    from = z.to; });
+  ctx.strokeStyle = T.line; ctx.lineWidth = 6; ctx.strokeRect(x0, -H / 2, W, H);
+  ctx.fillStyle = T.line; ctx.beginPath(); ctx.moveTo(px, -H / 2 - 6); ctx.lineTo(px - 22, -H / 2 - 44); ctx.lineTo(px + 22, -H / 2 - 44); ctx.closePath(); ctx.fill();
+  font('Hand', 76); ctx.textAlign = 'center'; ctx.fillText(Math.round(v) + (e.unit ?? ''), clamp(px, x0 + 90, -x0 - 90), -H / 2 - 60);
 };
 V.pushup = (e, lt, t) => { // doodle stick figure doing push-ups, side view (head left). speed (reps/s), mood: calm|strain|happy, fire (chest+arms burn), sweat, shake,
   // stuck (frozen at bottom, trembling), flop (falls flat on the floor), knees (push-ups from the knees), sag (hips drop, red cross), reps: true counter "xN" (n0), up: true holds the top
