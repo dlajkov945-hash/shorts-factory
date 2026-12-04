@@ -599,17 +599,17 @@ V.plank = (e, lt, t) => { // doodle stick figure in a forearm plank, side view. 
 };
 V.scale = (e, lt, t) => { // rating scale: coloured zones left to right, pointer slides to val. zones: [{to, label, color}], max, val (number or [[sec, v]]),
   // unit (" сек"), title (above), w (width px). Zone under the pointer lights up and its label grows
-  const zs = e.zones || [], max = e.max || (zs.length ? zs[zs.length - 1].to : 100), W = e.w || 900, H = e.h || 100, x0 = -W / 2;
-  const v = clamp(kfv(e.val, 0, lt), 0, max), px = x0 + W * v / max;
-  if (e.title) { font('Hand', e.tsize || 84); ctx.textAlign = 'center'; ctx.fillStyle = T.line; ctx.fillText(e.title, 0, -190); }
-  let from = 0, cur = -1; zs.forEach((z, i) => { if (v >= from && (v < z.to || i === zs.length - 1)) cur = cur < 0 ? i : cur; from = z.to; });
-  from = 0; zs.forEach((z, i) => {
-    const a = x0 + W * from / max, b = x0 + W * z.to / max, on = i === cur;
+  const ink = e.ink || (D.theme === 'doodle' || D.theme === 'light' ? T.line : T.fg), zs = e.zones || [], max = e.max || (zs.length ? zs[zs.length - 1].to : 100), W = e.w || 900, H = e.h || 100, x0 = -W / 2;
+  const mn = e.min || 0, sc = (x) => (x - mn) / (max - mn), v = clamp(kfv(e.val, mn, lt), mn, max), px = x0 + W * sc(v);
+  if (e.title) { font('Hand', e.tsize || 84); ctx.textAlign = 'center'; ctx.fillStyle = ink; ctx.fillText(e.title, 0, -190); }
+  let from = mn, cur = -1; zs.forEach((z, i) => { if (v >= from && (v < z.to || i === zs.length - 1)) cur = cur < 0 ? i : cur; from = z.to; });
+  from = mn; zs.forEach((z, i) => {
+    const a = x0 + W * sc(from), b = x0 + W * sc(z.to), on = i === cur;
     ctx.fillStyle = on ? z.color : alphaCol(z.color, .35); ctx.fillRect(a + 3, -H / 2 + (on ? -8 : 0), b - a - 6, H + (on ? 16 : 0));
-    font('Hand', on ? 60 : 38); ctx.textAlign = 'center'; ctx.fillStyle = on ? z.color : alphaCol(T.line, .6); ctx.fillText(z.label, (a + b) / 2, H / 2 + (on ? 80 : 58));
+    font('Hand', on ? 60 : 38); ctx.textAlign = 'center'; ctx.fillStyle = on ? z.color : alphaCol(ink, .6); ctx.fillText(z.label, (a + b) / 2, H / 2 + (on ? 80 : 58));
     from = z.to; });
-  ctx.strokeStyle = T.line; ctx.lineWidth = 6; ctx.strokeRect(x0, -H / 2, W, H);
-  ctx.fillStyle = T.line; ctx.beginPath(); ctx.moveTo(px, -H / 2 - 6); ctx.lineTo(px - 22, -H / 2 - 44); ctx.lineTo(px + 22, -H / 2 - 44); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = ink; ctx.lineWidth = 6; ctx.strokeRect(x0, -H / 2, W, H);
+  ctx.fillStyle = ink; ctx.beginPath(); ctx.moveTo(px, -H / 2 - 6); ctx.lineTo(px - 22, -H / 2 - 44); ctx.lineTo(px + 22, -H / 2 - 44); ctx.closePath(); ctx.fill();
   font('Hand', 76); ctx.textAlign = 'center'; ctx.fillText(Math.round(v) + (e.unit ?? ''), clamp(px, x0 + 90, -x0 - 90), -H / 2 - 60);
 };
 V.pushup = (e, lt, t) => { // doodle stick figure doing push-ups, side view (head left). speed (reps/s), mood: calm|strain|happy, fire (chest+arms burn), sweat, shake,
@@ -1942,6 +1942,80 @@ V.artery = (e, lt, t) => { // blood vessel, side cut: pulse waves travel left ->
   ctx.restore(); ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
 };
 
+V.chair = (e, lt, t) => { // 30-second chair stand test, doodle side view facing right: arms crossed on the chest, stands up and sits down.
+  // speed (reps/s; 0 = hold p), p: 0 sitting .. 1 standing (number or [[sec, v]], used when speed is 0), reps: true "×N" counter (n0, rx, ry, rsize),
+  // timer: true big seconds "0:12" (t0, limit 30, tx, ty, tsize; red in the last 5 s), mood (or keyframes), sweat, fire (thighs burn), shake,
+  // half: true (cheats: rises only halfway, red cross + "?"), chairColor
+  const sd2 = hash(e.id || 'ch'), G = 200, sp = e.speed ?? 0, mood = kfv(e.mood, 'calm', lt);
+  const half = !!e.half, top = half ? .45 : 1;
+  const p = sp > 0 ? top * (1 - Math.cos(lt * sp * 2 * Math.PI)) / 2 : clamp(kfv(e.p, 0, lt), 0, 1);
+  const sh = e.shake ? Math.sin(t * 55) * 4 : 0;
+  ctx.save(); ctx.translate(sh, 0); ctx.strokeStyle = T.line; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 10;
+  if (e.ground !== false) { wobbleLine([[-300, G + 8], [300, G + 8]], sd2 + 'g', t); ctx.stroke(); }
+  // chair (seat top at G-112), seen from the side, back on the left
+  const SY = G - 112, cx0 = -190, cx1 = -20;
+  ctx.fillStyle = e.chairColor || '#f2c46d'; ctx.beginPath(); ctx.rect(cx0, SY, cx1 - cx0, 22); ctx.fill();
+  ctx.beginPath(); ctx.rect(cx0 - 6, SY - 210, 24, 210); ctx.fill();
+  wobbleLine([[cx0, SY], [cx1, SY], [cx1, SY + 22], [cx0, SY + 22], [cx0, SY]], sd2 + 'seat', t); ctx.stroke();
+  wobbleLine([[cx0 - 6, SY + 22], [cx0 - 6, SY - 210], [cx0 + 18, SY - 210], [cx0 + 18, SY]], sd2 + 'back', t); ctx.stroke();
+  wobbleLine([[cx0 + 4, SY + 22], [cx0 + 4, G + 8]], sd2 + 'l1', t); ctx.stroke(); wobbleLine([[cx1 - 4, SY + 22], [cx1 - 4, G + 8]], sd2 + 'l2', t); ctx.stroke();
+  // body
+  const k = easeIO(p), foot = [70, G], hip = lerpP([-70, SY - 14], [55, G - 196], k);
+  const lean = .08 + .75 * Math.sin(Math.min(1, p / Math.max(top, .01)) * Math.PI) * (1 - .2 * k) + (half && p > .3 ? .35 : 0);
+  const knee = dJoint(hip, foot, 102, 100, -1);
+  const sho = [hip[0] + Math.sin(lean) * 175, hip[1] - Math.cos(lean) * 175], head = [sho[0] + Math.sin(lean) * 64, sho[1] - Math.cos(lean) * 64];
+  ctx.save(); ctx.globalAlpha *= .55; wobbleLine([hip, [knee[0] - 14, knee[1] + 6], [foot[0] - 16, G]], sd2 + 'lb', t); ctx.stroke(); ctx.restore();
+  wobbleLine([hip, knee, foot], sd2 + 'lf', t); ctx.stroke(); wobbleLine([[foot[0], G], [foot[0] + 42, G]], sd2 + 'ft', t); ctx.stroke();
+  wobbleLine([hip, sho], sd2 + 'tr', t); ctx.stroke();
+  // arms crossed on the chest
+  const fw = [Math.cos(lean), Math.sin(lean)], ch = lerpP(hip, sho, .62);
+  const el = [ch[0] + fw[0] * 62, ch[1] + fw[1] * 62], h1 = lerpP(sho, hip, .1), h1b = [h1[0] + fw[0] * 18, h1[1] + fw[1] * 18];
+  wobbleLine([sho, el, h1b], sd2 + 'a1', t); ctx.stroke();
+  const el2 = [ch[0] + fw[0] * 52 + 6, ch[1] + fw[1] * 52 + 26]; wobbleLine([[sho[0] + 4, sho[1] + 10], el2, [sho[0] + fw[0] * 22, sho[1] + fw[1] * 22 + 4]], sd2 + 'a2', t); ctx.stroke();
+  dFace(head, mood, t, sd2, 1);
+  if (e.fire) { for (let q = 0; q < 3; q++) { const fl = (t * 3 + q / 3) % 1, b = lerpP(hip, knee, .3 + q * .25); ctx.strokeStyle = alphaCol(q % 2 ? '#ffb21a' : '#e0452b', 1 - fl); ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(b[0], b[1] - 10 - fl * 90); ctx.quadraticCurveTo(b[0] + 16, b[1] - 40 - fl * 90, b[0], b[1] - 70 - fl * 90); ctx.stroke(); } ctx.strokeStyle = T.line; }
+  if (e.sweat) { ctx.fillStyle = '#2f6fd6'; for (let q = 0; q < 2; q++) { const f = (t * 1.3 + q * .5) % 1; ctx.beginPath(); ctx.ellipse(head[0] + (q ? 60 : -54), head[1] + f * 110, 9, 14, 0, 0, 7); ctx.fill(); } }
+  if (half && p > .3) { dCross([head[0] + 120, head[1] - 40], 34); font('Hand', 120); ctx.fillStyle = '#e0452b'; ctx.textAlign = 'center'; ctx.fillText('?', head[0] - 110, head[1] - 20); }
+  if (e.reps) { const n = (e.n0 || 0) + (sp > 0 ? Math.floor(lt * sp + .5) : 0); font('Hand', e.rsize || 130); ctx.textAlign = 'left'; ctx.fillStyle = T.line; ctx.fillText('×' + n, e.rx ?? 120, e.ry ?? -250); }
+  if (e.timer) { const lim = e.limit ?? 30, s2 = Math.min(lim, (e.t0 || 0) + lt), sec = Math.floor(s2), red = s2 >= lim - 5;
+    font('Hand', e.tsize || 150); ctx.textAlign = 'center'; ctx.fillStyle = red ? '#e0452b' : T.line; ctx.fillText('0:' + String(sec).padStart(2, '0'), e.tx ?? -110, e.ty ?? -330); }
+  ctx.restore(); ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+};
+V.pulse = (e, lt, t) => { // find your pulse (neon line art). mode: "wrist" (forearm palm up, two fingers press under the thumb) | "neck" (head profile, two fingers under the jaw).
+  // bpm (72), fingers: false, ring: true countdown ring above (len 10 s, ringAt sec from appearance, rx, ry, rr radius), done: shows "СТОП" when the ring ends
+  const c = e.color || T.acc, hot = e.hot || '#ff2b55', bpm = e.bpm || 72, ph = (t * bpm / 60) % 1, beat = Math.pow(Math.max(0, 1 - ph * 4), 2);
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = c; ctx.lineWidth = 9; glow(alphaCol(c, .9), 28);
+  let spot;
+  if ((e.mode || 'wrist') === 'wrist') {
+    ctx.beginPath(); ctx.moveTo(-480, -70); ctx.lineTo(40, -60); ctx.quadraticCurveTo(110, -70, 150, -95); ctx.lineTo(250, -160); ctx.quadraticCurveTo(285, -180, 290, -145); ctx.lineTo(200, -55); // thumb
+    ctx.lineTo(330, -50); ctx.quadraticCurveTo(360, -20, 330, 0); ctx.lineTo(210, 5); ctx.lineTo(340, 15); ctx.quadraticCurveTo(365, 40, 335, 58); ctx.lineTo(205, 58); ctx.lineTo(320, 72); ctx.quadraticCurveTo(340, 98, 310, 108); ctx.lineTo(160, 104); ctx.quadraticCurveTo(80, 100, 40, 90); ctx.lineTo(-480, 95); ctx.stroke();
+    ctx.lineWidth = 4; ctx.globalAlpha *= .5; ctx.beginPath(); ctx.moveTo(-10, -55); ctx.quadraticCurveTo(-4, 15, -10, 85); ctx.stroke(); ctx.globalAlpha /= .5; // wrist crease
+    spot = [-40, -32];
+  } else {
+    ctx.beginPath(); ctx.arc(-40, -230, 150, Math.PI * .95, Math.PI * 2.2); ctx.stroke(); // skull
+    ctx.beginPath(); ctx.moveTo(95, -170); ctx.lineTo(140, -95); ctx.lineTo(110, -80); ctx.quadraticCurveTo(125, -30, 80, -20); ctx.quadraticCurveTo(40, -20, 30, -60); ctx.stroke(); // nose, lips, chin
+    ctx.beginPath(); ctx.moveTo(30, -60); ctx.quadraticCurveTo(-20, -40, -70, -100); ctx.stroke(); // jaw
+    ctx.beginPath(); ctx.moveTo(0, -40); ctx.quadraticCurveTo(20, 120, 60, 260); ctx.moveTo(-190, -170); ctx.quadraticCurveTo(-170, 80, -200, 260); ctx.stroke(); // neck
+    ctx.beginPath(); ctx.arc(60, -200, 10, 0, 7); ctx.fillStyle = c; ctx.fill(); // eye
+    spot = [-15, 20];
+  }
+  noGlow();
+  // pulse spot: ripples on each beat
+  for (let q = 0; q < 2; q++) { const f = (ph + q * .5) % 1; ctx.strokeStyle = alphaCol(hot, (1 - f) * .9); ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(spot[0], spot[1], 20 + f * 120, 0, 7); ctx.stroke(); }
+  glow(alphaCol(hot, .95), 40 + beat * 50); ctx.fillStyle = hot; ctx.beginPath(); ctx.arc(spot[0], spot[1], 22 + beat * 14, 0, 7); ctx.fill(); noGlow();
+  if (e.fingers !== false) { // two fingertips pressing on the spot, from the upper right
+    const press = 6 * beat; ctx.save(); ctx.translate(spot[0] + 20, spot[1] - 26 - press); ctx.rotate(-.75);
+    ctx.strokeStyle = e.fcolor || T.acc2; ctx.lineWidth = 8; glow(alphaCol(e.fcolor || T.acc2, .9), 24);
+    for (const dy of [0, 64]) { ctx.beginPath(); ctx.roundRect(0, dy - 26, 330, 52, 26); ctx.stroke(); ctx.beginPath(); ctx.moveTo(22, dy - 14); ctx.quadraticCurveTo(10, dy, 22, dy + 14); ctx.stroke(); }
+    noGlow(); ctx.restore();
+  }
+  if (e.ring) { const at = e.ringAt || 0, len = e.len || 10, el = lt - at, R = e.rr || 150, rx = e.rx ?? 0, ry = e.ry ?? -470;
+    if (el > -0.01) { const left = Math.max(0, len - el), fr = left / len, done = left <= 0;
+      ctx.strokeStyle = alphaCol(c, .18); ctx.lineWidth = 22; ctx.beginPath(); ctx.arc(rx, ry, R, 0, 7); ctx.stroke();
+      ctx.strokeStyle = done ? hot : c; glow(alphaCol(done ? hot : c, .9), 30); ctx.beginPath(); ctx.arc(rx, ry, R, -Math.PI / 2, -Math.PI / 2 + fr * Math.PI * 2); ctx.stroke(); noGlow();
+      font('Unb', done ? 76 : 140, 800); ctx.textAlign = 'center'; ctx.fillStyle = done ? hot : '#ffffff'; ctx.fillText(done ? 'СТОП' : String(Math.ceil(left - 1e-6)), rx, ry + (done ? 28 : 50)); } }
+  ctx.restore(); ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+};
 // ---------------------------------------------------------------- sets (scene backdrops with depth)
 function drawSet(s, t) {
   const k = s.set; if (!k) return; const light = D.theme === 'light' || D.theme === 'doodle';
