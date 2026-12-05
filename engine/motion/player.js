@@ -1443,6 +1443,69 @@ V.shirt = (e, lt, t) => { // back of a button-down shirt with the locker loop be
   if (e.hl && !ripped && lt >= (e.hlAt || 0)) { const pu = .5 + .5 * Math.sin((lt - (e.hlAt || 0)) * 6), hk = clamp((lt - (e.hlAt || 0)) / .4); ctx.save(); ctx.globalAlpha *= hk; ctx.strokeStyle = alphaCol(T.acc, .55 + .45 * pu); ctx.lineWidth = 12; glow(alphaCol(T.acc, .8), 30); ctx.beginPath(); ctx.arc(0, LY + 48, 96 + 10 * pu, 0, 7); ctx.stroke(); noGlow(); ctx.restore(); }
   ctx.restore();
 };
+V.cuff = (e, lt, t) => { // close-up of a shirt sleeve end (side view) with a two-button cuff, hand coming out to the right. All values number or keyframes [[sec, v]].
+  // tight 0 loose .. 1 tight (cuff height), wrist (forearm thickness, 1 normal, .7 thin, 1.15 thick; loose cuff on thin wrist dangles), fasten: near|far (or [[sec, v]]; near = tight button),
+  // hl: near|far|both + hlAt (buttons glow), watch: true (wristwatch just outside the cuff), cover 0..1 (cuff slides over the watch; stuck and shaking if tight > .5),
+  // gauntlet: true (sleeve slit with a small button), gHl + gHlAt (it glows), gap 0..1 (slit opens, skin shows), mark: cross|check + markAt, mx/my, color
+  const ink = '#2a2622', col = e.color || '#9cc3ee', dk = '#6f98c8';
+  const tight = kfv(e.tight, .5, lt), wr = kfv(e.wrist, 1, lt), cov = kfv(e.cover, 0, lt), gap = kfv(e.gap, 0, lt);
+  const fasten = kfv(e.fasten, tight > .5 ? 'near' : 'far', lt);
+  const stuck = e.watch && tight > .5 && cov > .05;
+  const covEff = stuck ? Math.min(cov, .22) : cov;
+  const jit = stuck && cov > .2 ? Math.sin(t * 45) * 6 : 0;
+  const wH = 190 * wr, cH = lerp(360, 250, tight), dangle = Math.max(0, cH - wH - 40), dy = dangle > 0 ? Math.sin(t * 3) * Math.min(18, dangle * .25) + dangle * .35 : 0;
+  const cx = 40 + covEff * 150 + jit; // cuff left edge
+  ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  // forearm + hand (skin)
+  const skin = '#f2c4a8', skinD = '#c98f73';
+  ctx.fillStyle = skin; ctx.strokeStyle = skinD; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.moveTo(-200, -wH / 2); ctx.lineTo(380, -wH / 2 + 6); ctx.quadraticCurveTo(430, -wH / 2 - 10, 470, -wH / 2 - 4); ctx.lineTo(560, -wH / 2 + 10);
+  ctx.quadraticCurveTo(620, 0, 560, wH / 2 - 6); ctx.lineTo(470, wH / 2); ctx.lineTo(380, wH / 2 - 4); ctx.lineTo(-200, wH / 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(470, -wH / 2 - 10, 60, 26, -.5, 0, 7); ctx.fill(); ctx.stroke(); // thumb
+  ctx.strokeStyle = alphaCol('#c98f73', .7); ctx.lineWidth = 4; for (const k of [-.2, .1, .4]) { ctx.beginPath(); ctx.moveTo(560, k * wH); ctx.lineTo(600, k * wH + 6); ctx.stroke(); }
+  // watch on the wrist
+  if (e.watch) { const wx = 300; ctx.fillStyle = '#3a3330'; rr(wx - 34, -wH / 2 - 8, 68, wH + 16, 14); ctx.fill();
+    ctx.save(); ctx.translate(wx, -wH / 2 - 26); glow('rgba(255,200,60,.5)', 20); ctx.fillStyle = '#d9b44a'; ctx.beginPath(); ctx.arc(0, 0, 62, 0, 7); ctx.fill(); noGlow();
+    ctx.fillStyle = '#fffaf0'; ctx.beginPath(); ctx.arc(0, 0, 48, 0, 7); ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -32); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(t) * 26, Math.sin(t) * 26); ctx.stroke();
+    ctx.strokeStyle = '#e0452b'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 0); const a = Math.floor(t) * Math.PI / 30; ctx.lineTo(Math.sin(a) * 40, -Math.cos(a) * 40); ctx.stroke(); ctx.restore(); }
+  // sleeve (from the left edge) + cuff
+  const sH = Math.max(cH + 50, 400);
+  const g = ctx.createLinearGradient(0, -sH / 2, 0, sH / 2); g.addColorStop(0, col); g.addColorStop(1, dk);
+  ctx.save(); ctx.shadowColor = 'rgba(30,40,80,0.25)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 16; ctx.fillStyle = g;
+  ctx.beginPath(); ctx.moveTo(-700, -sH / 2 - 20); ctx.lineTo(cx - 10, -cH / 2 - 10 + dy); ctx.lineTo(cx - 10, cH / 2 + 10 + dy); ctx.lineTo(-700, sH / 2 + 20); ctx.closePath(); ctx.fill(); ctx.restore();
+  ctx.strokeStyle = 'rgba(40,60,100,0.35)'; ctx.lineWidth = 5; for (const k of [-.25, .15]) { ctx.beginPath(); ctx.moveTo(-700, k * sH); ctx.quadraticCurveTo(cx - 200, k * sH + 30, cx - 20, k * cH * .9 + dy); ctx.stroke(); } // folds
+  // gauntlet slit with the small button
+  if (e.gauntlet) { const gx0 = cx - 330, gx1 = cx - 20, gy = -cH / 2 + 40 + dy;
+    if (gap > 0) { ctx.fillStyle = skin; ctx.beginPath(); ctx.moveTo(gx0, gy); ctx.quadraticCurveTo((gx0 + gx1) / 2, gy + 70 * gap, gx1, gy + 10); ctx.lineTo(gx1, gy - 10); ctx.quadraticCurveTo((gx0 + gx1) / 2, gy - 20 * gap, gx0, gy); ctx.fill(); }
+    ctx.fillStyle = '#b5d3f2'; ctx.strokeStyle = 'rgba(40,60,100,0.5)'; ctx.lineWidth = 4; rr(gx0, gy - 26 - 20 * gap, gx1 - gx0, 34, 10); ctx.fill(); ctx.stroke();
+    const bx = gx0 + (gx1 - gx0) * .45, by = gy - 9 - 20 * gap; ctx.fillStyle = '#fbf7ee'; ctx.strokeStyle = '#8a8478'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(bx, by, 16, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#8a8478'; for (const [ox, oy] of [[-5, -5], [5, -5], [-5, 5], [5, 5]]) { ctx.beginPath(); ctx.arc(bx + ox, by + oy, 2.6, 0, 7); ctx.fill(); }
+    const ga = e.gHlAt ?? 99; if (e.gHl && lt >= ga) { const pu = .5 + .5 * Math.sin((lt - ga) * 6), hk = clamp((lt - ga) / .4); ctx.save(); ctx.globalAlpha *= hk; ctx.strokeStyle = alphaCol(T.acc, .55 + .45 * pu); ctx.lineWidth = 10; glow(alphaCol(T.acc, .8), 30); ctx.beginPath(); ctx.arc(bx, by, 44 + 8 * pu, 0, 7); ctx.stroke(); noGlow(); ctx.restore(); }
+  }
+  // cuff band
+  const cw = 230; ctx.save(); ctx.translate(0, dy);
+  ctx.fillStyle = '#88aedb'; ctx.strokeStyle = 'rgba(40,60,100,0.55)'; ctx.lineWidth = 6; rr(cx - 14, -cH / 2, cw, cH, 26); ctx.fill(); ctx.stroke();
+  ctx.setLineDash([12, 9]); ctx.lineWidth = 4; rr(cx + 4, -cH / 2 + 18, cw - 36, cH - 36, 18); ctx.stroke(); ctx.setLineDash([]);
+  // overlap tab + two buttons along the cuff (near = closer to the hand side = tight)
+  const by = -cH / 2 + 74, bNear = cx + cw - 70, bFar = cx + 60, bF = fasten === 'near' ? bNear : bFar;
+  const btn = (x, sewn) => { ctx.fillStyle = '#fbf7ee'; ctx.strokeStyle = '#8a8478'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, by, 26, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#8a8478'; for (const [ox, oy] of [[-8, -8], [8, -8], [-8, 8], [8, 8]]) { ctx.beginPath(); ctx.arc(x + ox, by + oy, 4, 0, 7); ctx.fill(); }
+    if (sewn) { ctx.strokeStyle = '#2f5d96'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x - 8, by - 8); ctx.lineTo(x + 8, by + 8); ctx.moveTo(x + 8, by - 8); ctx.lineTo(x - 8, by + 8); ctx.stroke(); } };
+  // tab with buttonhole around the fastened button
+  ctx.fillStyle = '#7da3d2'; ctx.strokeStyle = 'rgba(40,60,100,0.6)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(bF - 60, -cH / 2 - 6); ctx.lineTo(bF + 54, -cH / 2 - 6); ctx.lineTo(bF + 54, by + 44); ctx.quadraticCurveTo(bF, by + 64, bF - 60, by + 44); ctx.closePath(); ctx.fill(); ctx.stroke();
+  btn(bNear, fasten === 'near'); btn(bFar, fasten === 'far');
+  const ha = e.hlAt ?? 0, hlv = kfv(e.hl, null, lt); if (hlv && lt >= ha) { const pu = .5 + .5 * Math.sin((lt - ha) * 6), hk = clamp((lt - ha) / .4); ctx.save(); ctx.globalAlpha *= hk; ctx.strokeStyle = alphaCol(T.acc, .55 + .45 * pu); ctx.lineWidth = 10; glow(alphaCol(T.acc, .8), 30);
+    for (const [nm, x] of [['near', bNear], ['far', bFar]]) if (hlv === nm || hlv === 'both') { ctx.beginPath(); ctx.arc(x, by, 46 + 8 * pu, 0, 7); ctx.stroke(); } noGlow(); ctx.restore(); }
+  ctx.restore();
+  // tight: red squeeze marks on the skin next to the cuff
+  if (wr > 1.05 && tight > .5) { ctx.strokeStyle = '#e0452b'; ctx.lineWidth = 7; for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { const x = cx + cw + 20 + k * 22; ctx.beginPath(); ctx.moveTo(x, s * (wH / 2 - 10)); ctx.lineTo(x + 12, s * (wH / 2 - 40)); ctx.stroke(); } }
+  // stuck on the watch: red strokes at the contact
+  if (stuck && cov > .2) { ctx.strokeStyle = '#e0452b'; ctx.lineWidth = 7; for (let k = 0; k < 3; k++) { const y = -30 + k * 30; ctx.beginPath(); ctx.moveTo(cx + cw + 6, y); ctx.lineTo(cx + cw + 30, y - 12); ctx.stroke(); } }
+  const ma = e.markAt ?? 0; if (e.mark && lt >= ma) { const c = spring(lt - ma); ctx.save(); ctx.translate(e.mx ?? 300, e.my ?? -320); ctx.scale(c, c);
+    ctx.fillStyle = e.mark === 'check' ? '#18b85a' : '#e0452b'; ctx.beginPath(); ctx.arc(0, 0, 66, 0, 7); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 16; ctx.beginPath();
+    if (e.mark === 'check') { ctx.moveTo(-28, 2); ctx.lineTo(-6, 24); ctx.lineTo(32, -20); } else { ctx.moveTo(-24, -24); ctx.lineTo(24, 24); ctx.moveTo(24, -24); ctx.lineTo(-24, 24); } ctx.stroke(); ctx.restore(); }
+  ctx.restore();
+};
 V.bed = (e, lt, t) => { // doodle bed, side view: stick figure sleeps under a blanket, nightstand with a digital alarm clock.
   // clock: "04:00" text, mood: sleep|tired|happy|wake (or [[sec, mood]]), ring: true (alarm rings, clock shakes) + ringAt, zzz: false, night: true (moon in a window), bags (dark circles)
   const sd2 = hash(e.id || 'bed'); let mood = e.mood || 'sleep'; if (Array.isArray(mood)) { let m = mood[0][1]; for (const [ts, v] of mood) if (lt >= ts) m = v; mood = m; }
