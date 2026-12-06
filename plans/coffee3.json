@@ -1,0 +1,175 @@
+{
+ "id": "coffee3",
+ "title": "Что будет, если каждый день пить 3 чашки кофе? ☕",
+ "description": "Проверили на Саше: утро, обед и третья чашка в шесть вечера. Кофеин занимает в мозгу место аденозина, вещества усталости, и выходит из тела медленно: половина примерно за пять часов. В опыте 2013 года (Journal of Clinical Sleep Medicine) кофеин за 6 часов до сна отнимал больше часа сна. Зато в исследовании UK Biobank (почти 450 тысяч человек, 12 лет, European Journal of Preventive Cardiology, 2022) у тех, кто пил 2–3 чашки в день, риск умереть был ниже на 14–27%, причём и с кофе без кофеина. Это связь, а не доказательство.\n\n#кофе #здоровье #наука #сон #мультик #shorts",
+ "format": "science_character",
+ "style": "2d_sitcom",
+ "palette": "clean",
+ "music": "lofi",
+ "voice_engine": "elevenlabs:ogi2DyUAKJb7CEdqqvlU:eleven_multilingual_v2",
+ "hook": "3 чашки кофе",
+ "captions": "pop",
+ "cap_y": 1180,
+ "image_style": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting.",
+ "hero": "Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants.",
+ "voice_name": "Stanislav",
+ "voice_id": "ogi2DyUAKJb7CEdqqvlU",
+ "scenes": [
+  {
+   "say": "Что будет, если каждый день пить три чашки кофе?",
+   "image": "assets/img/coffee3/s0.png",
+   "audio": "assets/audio/coffee3/s0.mp3",
+   "hl": [
+    "три"
+   ],
+   "sfx": [
+    "boom"
+   ],
+   "shake": true
+  },
+  {
+   "say": "Проверим на Саше. Семь утра, первая чашка. Минут через тридцать кофеин уже в крови.",
+   "image": "assets/img/coffee3/s1.png",
+   "audio": "assets/audio/coffee3/s1.mp3",
+   "hl": [
+    "тридцать"
+   ],
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "say": "В мозгу он занимает место аденозина. Это вещество копится весь день и шепчет: ты устал. А теперь его не слышно.",
+   "image": "assets/img/coffee3/s2.png",
+   "audio": "assets/audio/coffee3/s2.mp3",
+   "hl": [
+    "аденозина"
+   ],
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "say": "Саша бодрый. Работает быстрее, сердце стучит чуть чаще.",
+   "image": "assets/img/coffee3/s3.png",
+   "audio": "assets/audio/coffee3/s3.mp3",
+   "hl": [
+    "быстрее"
+   ],
+   "sfx": [
+    "ding"
+   ]
+  },
+  {
+   "say": "В обед вторая чашка. Всё ещё отлично.",
+   "image": "assets/img/coffee3/s4.png",
+   "audio": "assets/audio/coffee3/s4.mp3",
+   "hl": [
+    "вторая"
+   ],
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "say": "А третью Саша пьёт в шесть вечера. И вот тут ловушка.",
+   "image": "assets/img/coffee3/s5.png",
+   "audio": "assets/audio/coffee3/s5.mp3",
+   "hl": [
+    "ловушка"
+   ],
+   "sfx": [
+    "riser"
+   ]
+  },
+  {
+   "say": "Половина кофеина выходит из тела только часов за пять. В полночь в Саше ещё почти половина вечерней чашки.",
+   "image": "assets/img/coffee3/s6.png",
+   "audio": "assets/audio/coffee3/s6.mp3",
+   "hl": [
+    "половина"
+   ],
+   "sfx": [
+    "tick"
+   ]
+  },
+  {
+   "say": "В опыте две тысячи тринадцатого года кофеин за шесть часов до сна отнял у людей больше часа сна. А они этого даже не заметили.",
+   "image": "assets/img/coffee3/s7.png",
+   "audio": "assets/audio/coffee3/s7.mp3",
+   "hl": [
+    "часа"
+   ],
+   "sfx": [
+    "glitch"
+   ]
+  },
+  {
+   "say": "Утром Саша разбитый. И что он делает? Наливает ещё кофе. Круг замкнулся.",
+   "image": "assets/img/coffee3/s8.png",
+   "audio": "assets/audio/coffee3/s8.mp3",
+   "hl": [
+    "Круг"
+   ],
+   "sfx": [
+    "boing"
+   ]
+  },
+  {
+   "say": "Но есть и хорошая новость. Британские учёные двенадцать лет следили почти за полумиллионом людей.",
+   "image": "assets/img/coffee3/s9.png",
+   "audio": "assets/audio/coffee3/s9.mp3",
+   "hl": [
+    "полумиллионом"
+   ],
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "say": "У тех, кто пил две или три чашки в день, риск умереть за это время был ниже на четырнадцать процентов и больше. Это связь, а не доказательство.",
+   "image": "assets/img/coffee3/s4.png",
+   "audio": "assets/audio/coffee3/s10.mp3",
+   "hl": [
+    "четырнадцать"
+   ],
+   "sfx": [
+    "ding"
+   ]
+  },
+  {
+   "say": "И самое странное: так же работал и кофе без кофеина. Значит, дело не только в бодрости.",
+   "image": "assets/img/coffee3/s10.png",
+   "audio": "assets/audio/coffee3/s11.mp3",
+   "hl": [
+    "без"
+   ],
+   "sfx": [
+    "boing"
+   ]
+  },
+  {
+   "say": "Вывод простой. Две или три чашки можно. Но последнюю пейте до двух часов дня.",
+   "image": "assets/img/coffee3/s11.png",
+   "audio": "assets/audio/coffee3/s12.mp3",
+   "hl": [
+    "двух"
+   ],
+   "sfx": [
+    "ding"
+   ]
+  },
+  {
+   "say": "А вы сколько чашек пьёте в день? И во сколько последняя? Пишите в комментариях.",
+   "image": "assets/img/coffee3/s12.png",
+   "audio": "assets/audio/coffee3/s13.mp3",
+   "hl": [
+    "сколько"
+   ],
+   "sfx": [
+    "pop"
+   ]
+  }
+ ],
+ "voice": "eleven"
+}

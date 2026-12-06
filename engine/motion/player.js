@@ -1443,6 +1443,122 @@ V.shirt = (e, lt, t) => { // back of a button-down shirt with the locker loop be
   if (e.hl && !ripped && lt >= (e.hlAt || 0)) { const pu = .5 + .5 * Math.sin((lt - (e.hlAt || 0)) * 6), hk = clamp((lt - (e.hlAt || 0)) / .4); ctx.save(); ctx.globalAlpha *= hk; ctx.strokeStyle = alphaCol(T.acc, .55 + .45 * pu); ctx.lineWidth = 12; glow(alphaCol(T.acc, .8), 30); ctx.beginPath(); ctx.arc(0, LY + 48, 96 + 10 * pu, 0, 7); ctx.stroke(); noGlow(); ctx.restore(); }
   ctx.restore();
 };
+// ---- jeans patch story (06.12): doodle horse, back of jeans with the waistband patch, two horses pulling jeans apart
+const okMark = (x, y, kind, k) => { if (k <= 0) return; const s = spring(k, 12, 7); ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = kind === 'check' ? '#3aa655' : '#e0452b'; ctx.beginPath(); ctx.arc(0, 0, 62, 0, 7); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath();
+  if (kind === 'check') { ctx.moveTo(-28, 2); ctx.lineTo(-6, 24); ctx.lineTo(30, -22); } else { ctx.moveTo(-24, -24); ctx.lineTo(24, 24); ctx.moveTo(24, -24); ctx.lineTo(-24, 24); } ctx.stroke(); ctx.restore(); };
+function doodleHorse(x, y, s, dir, o = {}) { // side view horse standing on y (hooves). dir 1 = faces right. o: col, ink, lean (0..1 pulls forward), walk (phase sec), lw, flat (no fill shading)
+  const col = o.col || '#b9773e', ink = o.ink || '#2a2622', lean = o.lean || 0, ph = o.walk || 0, lw = o.lw || 7;
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * dir, s); ctx.rotate(lean * .12); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.strokeStyle = ink; ctx.lineWidth = lw;
+  const leg = (lx, a, back) => { const sw = Math.sin(ph * 7 + a) * 18 * (o.walk !== undefined ? 1 : 0), kx = lx + sw * .5 - lean * 14, fx = lx + sw - lean * 36;
+    ctx.strokeStyle = back ? alphaCol('#000000', .35) : ink; ctx.lineWidth = lw * 2.2; ctx.beginPath(); ctx.moveTo(lx, -120); ctx.lineTo(kx, -62); ctx.lineTo(fx, -6); ctx.stroke();
+    ctx.strokeStyle = col; ctx.lineWidth = lw * 1.2; ctx.stroke(); ctx.fillStyle = ink; rr(fx - 13, -12, 26, 14, 4); ctx.fill(); };
+  leg(-60, 1.6, true); leg(60, 4.7, true);
+  // tail
+  ctx.strokeStyle = '#4a2e18'; ctx.lineWidth = lw * 2.4; ctx.beginPath(); ctx.moveTo(-108, -150); ctx.quadraticCurveTo(-150 - lean * 20, -120 + Math.sin(ph * 5) * 8, -140, -70); ctx.stroke();
+  // body
+  ctx.fillStyle = col; ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.beginPath(); ctx.ellipse(0, -150, 115, 52, 0, 0, 7); ctx.fill(); ctx.stroke();
+  // neck + head
+  ctx.beginPath(); ctx.moveTo(62, -180); ctx.quadraticCurveTo(95, -235, 112, -268); ctx.lineTo(150, -250); ctx.quadraticCurveTo(128, -200, 108, -140); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.save(); ctx.translate(142, -262); ctx.rotate(.55); ctx.beginPath(); ctx.ellipse(18, 0, 50, 24, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore();
+  ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(118, -282); ctx.lineTo(112, -318); ctx.lineTo(134, -290); ctx.closePath(); ctx.fill(); ctx.stroke(); // ear
+  ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(146, -262, 6, 0, 7); ctx.fill(); // eye
+  ctx.strokeStyle = '#4a2e18'; ctx.lineWidth = lw * 1.6; ctx.beginPath(); for (let i = 0; i < 4; i++) { ctx.moveTo(108 - i * 12, -276 + i * 26); ctx.lineTo(90 - i * 12, -262 + i * 26); } ctx.stroke(); // mane
+  leg(-60, 0, false); leg(60, 3.1, false);
+  // harness strap
+  ctx.strokeStyle = '#5a3a1e'; ctx.lineWidth = lw * 1.4; ctx.beginPath(); ctx.moveTo(70, -196); ctx.lineTo(70, -106); ctx.stroke();
+  ctx.restore();
+}
+function patchArt(w, h, mat, k = {}) { // the patch itself centered at 0,0 (w x h). mat leather|paper, k.horses, k.size, k.sizeK, k.shrink, k.ink
+  const leather = mat !== 'paper', sh = k.shrink || 0;
+  ctx.save(); ctx.scale(1 - sh * .22, 1 - sh * .3);
+  const g = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+  if (leather) { g.addColorStop(0, lerpCol('#a8693a', '#6e4526', sh)); g.addColorStop(1, lerpCol('#7a4a26', '#4f311a', sh)); } else { g.addColorStop(0, '#e3c595'); g.addColorStop(1, '#c9a46e'); }
+  ctx.fillStyle = g; ctx.strokeStyle = leather ? '#3e2512' : '#8a6a3e'; ctx.lineWidth = 6; rr(-w / 2, -h / 2, w, h, 14); ctx.fill(); ctx.stroke();
+  ctx.save(); ctx.setLineDash([12, 9]); ctx.strokeStyle = leather ? '#e8b56a' : '#7a5a30'; ctx.lineWidth = 4; rr(-w / 2 + 14, -h / 2 + 14, w - 28, h - 28, 8); ctx.stroke(); ctx.restore();
+  const art = leather ? alphaCol('#2e1a0c', .75) : '#7a3b1a';
+  if (k.horses !== false) { // tiny emblem: two horses pulling jeans apart
+    const ey = k.size ? -h * .2 : 0; ctx.save(); ctx.translate(0, ey); ctx.strokeStyle = art; ctx.fillStyle = art; ctx.lineWidth = 5;
+    ctx.save(); ctx.translate(0, 18); ctx.beginPath(); ctx.moveTo(-26, -34); ctx.lineTo(26, -34); ctx.lineTo(30, 8); ctx.lineTo(4, 10); ctx.lineTo(0, -6); ctx.lineTo(-4, 10); ctx.lineTo(-30, 8); ctx.closePath(); ctx.fill(); ctx.restore();
+    ctx.beginPath(); ctx.moveTo(-30, 20); ctx.lineTo(-w * .22, 14); ctx.moveTo(30, 20); ctx.lineTo(w * .22, 14); ctx.stroke();
+    const hs = Math.min(w, h * 1.6) / 1500; doodleHorse(-w * .32, 52, hs, -1, { col: art, ink: art, lw: 9, lean: .4 }); doodleHorse(w * .32, 52, hs, 1, { col: art, ink: art, lw: 9, lean: .4 });
+    ctx.restore();
+  }
+  if (k.size) { const sk = k.sizeK ?? 1; ctx.save(); ctx.globalAlpha *= sk; ctx.fillStyle = leather ? '#f3d9a8' : '#5a2a10'; ctx.font = `900 ${Math.round(h * .2)}px "Montserrat", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(k.size, 0, h * .32); ctx.restore(); }
+  if (sh > .05) { // cracks + wrinkles
+    ctx.save(); ctx.globalAlpha *= clamp(sh * 1.4); ctx.strokeStyle = '#1e1008'; ctx.lineWidth = 4; const r = rng(31); ctx.beginPath();
+    for (let i = 0; i < 9; i++) { let x = (r() - .5) * w * .9, y = (r() - .5) * h * .9; ctx.moveTo(x, y); for (let j = 0; j < 3; j++) { x += (r() - .5) * 60; y += (r() - .5) * 40; ctx.lineTo(x, y); } } ctx.stroke(); ctx.restore();
+  }
+  ctx.restore();
+}
+function lerpCol(a, b, k) { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16); const c = (s) => Math.round(lerp((pa >> s) & 255, (pb >> s) & 255, k)); return `rgb(${c(16)},${c(8)},${c(0)})`; }
+V.jeansback = (e, lt, t) => { // back of jeans (waist + back pockets) with the leather patch on the waistband (viewer's right).
+  // mat: leather|paper (or [[sec, v]]), hl + hlAt / hlAt_on (patch glows), size: "W32 L32" + sizeAt / sizeAt_on (size printed on the patch), shrink 0..1 or [[sec, v]] (patch shrinks and cracks),
+  // zoom 0..1 or [[sec, v]] (camera pushes into the patch), steam: true (hot water steam over it), mark: cross|check + markAt, mx/my, hand: true + handAt (finger points at the patch)
+  const zoom = kfv(e.zoom, 0, lt), mat = kfv(e.mat, 'leather', lt), sh = kfv(e.shrink, 0, lt);
+  const PX = 205, PY = -322, PW = 210, PH = 130;
+  ctx.save(); ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.rect(-2000, -2000, 4000, 2000 + (e.cut ?? 440)); ctx.clip(); // keep the caption zone clear
+  const z = 1 + zoom * 2.2; ctx.translate(lerp(PX, 0, zoom) - PX * z, lerp(PY, 170, zoom) - PY * z); ctx.scale(z, z);
+  const body = () => { ctx.beginPath(); ctx.moveTo(-390, -420); ctx.lineTo(390, -420); ctx.quadraticCurveTo(420, -150, 430, 100); ctx.lineTo(440, 470); ctx.lineTo(40, 470); ctx.lineTo(0, 150); ctx.lineTo(-40, 470); ctx.lineTo(-440, 470); ctx.lineTo(-430, 100); ctx.quadraticCurveTo(-420, -150, -390, -420); ctx.closePath(); };
+  ctx.save(); ctx.shadowColor = 'rgba(30,40,80,0.35)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20;
+  const g = ctx.createLinearGradient(0, -430, 0, 470); g.addColorStop(0, '#3a6bb8'); g.addColorStop(1, '#22457f'); ctx.fillStyle = g; body(); ctx.fill(); ctx.restore();
+  ctx.save(); body(); ctx.clip(); ctx.strokeStyle = 'rgba(255,255,255,0.06)'; ctx.lineWidth = 3; ctx.beginPath(); for (let k = -900; k < 900; k += 14) { ctx.moveTo(k, -450); ctx.lineTo(k + 920, 470); } ctx.stroke();
+  ctx.fillStyle = 'rgba(0,0,0,0.12)'; ctx.fillRect(-440, -420, 880, 70); ctx.restore();
+  const stitch = (fn) => { ctx.save(); ctx.setLineDash([16, 11]); ctx.strokeStyle = '#e9a93f'; ctx.lineWidth = 5; ctx.beginPath(); fn(); ctx.stroke(); ctx.restore(); };
+  stitch(() => { ctx.moveTo(-385, -352); ctx.lineTo(385, -352); ctx.moveTo(-380, -410); ctx.lineTo(380, -410);
+    ctx.moveTo(-405, -230); ctx.quadraticCurveTo(-200, -200, -10, -140); ctx.moveTo(405, -230); ctx.quadraticCurveTo(200, -200, 10, -140); ctx.moveTo(0, -350); ctx.lineTo(0, 140); }); // yoke + center seam
+  for (const sx of [-1, 1]) { // back pockets with arcuate stitching
+    ctx.save(); ctx.translate(sx * 205, 40); ctx.fillStyle = '#3367b0'; ctx.beginPath(); ctx.moveTo(-125, -130); ctx.lineTo(125, -130); ctx.lineTo(115, 90); ctx.lineTo(0, 150); ctx.lineTo(-115, 90); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 4; ctx.stroke(); stitch(() => { ctx.moveTo(-110, -116); ctx.lineTo(110, -116); });
+    stitch(() => { ctx.moveTo(-100, -40); ctx.quadraticCurveTo(-50, 40, 0, -10); ctx.quadraticCurveTo(50, 40, 100, -40); });
+    for (const rx of [-118, 118]) { ctx.fillStyle = '#c47a3a'; ctx.beginPath(); ctx.arc(rx, -122, 10, 0, 7); ctx.fill(); }
+    ctx.restore(); }
+  for (const x of [-330, -110, 110, 330]) { if (Math.abs(x - PX) < 140) continue; ctx.fillStyle = '#2d589d'; rr(x - 20, -436, 40, 96, 8); ctx.fill(); stitch(() => { ctx.moveTo(x - 10, -426); ctx.lineTo(x - 10, -350); ctx.moveTo(x + 10, -426); ctx.lineTo(x + 10, -350); }); }
+  // patch
+  const sAt = e.sizeAt ?? 0, sizeK = e.size ? easeOut((lt - sAt) / .5) : 0;
+  ctx.save(); ctx.translate(PX, PY + 4); patchArt(PW, PH, mat, { size: e.size && lt >= sAt ? e.size : null, sizeK, shrink: sh }); ctx.restore();
+  if (e.steam) { ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 10; ctx.lineCap = 'round'; for (let i = 0; i < 4; i++) { const ph = (t * .6 + i * .25) % 1, x = PX - 90 + i * 60; ctx.globalAlpha = Math.sin(ph * Math.PI) * .8; ctx.beginPath(); ctx.moveTo(x, PY - 60 - ph * 160); ctx.bezierCurveTo(x + 30, PY - 100 - ph * 160, x - 30, PY - 140 - ph * 160, x, PY - 180 - ph * 160); ctx.stroke(); } ctx.restore(); }
+  if (e.hl && lt >= (e.hlAt || 0)) { const pu = .5 + .5 * Math.sin((lt - (e.hlAt || 0)) * 6), hk = clamp((lt - (e.hlAt || 0)) / .4); ctx.save(); ctx.globalAlpha *= hk; ctx.strokeStyle = alphaCol(T.acc, .55 + .45 * pu); ctx.lineWidth = 12 / z; glow(alphaCol(T.acc, .8), 30); rr(PX - PW / 2 - 24 - 8 * pu, PY - PH / 2 - 20 - 8 * pu, PW + 48 + 16 * pu, PH + 48 + 16 * pu, 30); ctx.stroke(); noGlow(); ctx.restore(); }
+  if (e.hand && lt >= (e.handAt || 0)) { const hk = easeOut((lt - (e.handAt || 0)) / .5), bob = Math.sin(t * 5) * 8; ctx.save(); ctx.translate(PX + 20 + bob, PY + 95 + (1 - hk) * 260); ctx.rotate(-.3); ctx.scale(.8, .8); ctx.globalAlpha *= hk; ctx.fillStyle = '#f2c4a8'; ctx.strokeStyle = '#c98f73'; ctx.lineWidth = 5; rr(-50, 40, 100, 150, 40); ctx.fill(); ctx.stroke(); rr(-16, -40, 32, 100, 16); ctx.fill(); ctx.stroke(); ctx.restore(); }
+  ctx.restore();
+  const ma = e.markAt ?? 0; if (e.mark && lt > ma) okMark(e.mx ?? 330, e.my ?? -470, e.mark, lt - ma);
+};
+V.horsepull = (e, lt, t) => { // two doodle horses pull a pair of jeans apart by ropes tied to the leg cuffs (the old patch emblem, animated). Ground line at local y 230.
+  // pull 0..1 or [[sec, v]] (horses lean and walk in place, ropes taut, legs splay and shake), dust (default on), sweat: true, mark: check|cross + markAt, mx/my, rip: true + ripAt (jeans tear in half: a weak copy)
+  const pull = kfv(e.pull, 0, lt), ink = '#2a2622', walk = pull > .05 ? t : undefined, rip = e.rip && lt >= (e.ripAt ?? 0), rk = rip ? easeOut((lt - (e.ripAt ?? 0)) / .6) : 0;
+  const GY = 230, HS = .78;
+  ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.fillStyle = '#e9dcc2'; rr(-560, GY, 1120, 60, 20); ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-560, GY); ctx.lineTo(560, GY); ctx.stroke();
+  const jit = pull > .3 && !rip ? Math.sin(t * 50) * 4 * pull : 0, spl = .18 + pull * .32;
+  const hx = 300 + pull * 25 + rk * 120; // horse rump x (abs)
+  // jeans: waist at y -260, two legs from hips, each leg rotated outward by spl (+rk)
+  const legs = [-1, 1].map((sx) => { const a = sx * (spl + rk * .5), hipX = sx * 52 + sx * rk * 60, hipY = -150, L = 300;
+    return { sx, a, hipX, hipY, L, cx: hipX + Math.sin(a) * L, cy: hipY + Math.cos(a) * L }; });
+  // ropes from cuffs to horse harness
+  ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = 9; ctx.beginPath();
+  for (const g of legs) { const tx = g.sx * (hx + 30), ty = GY - 140 * HS; ctx.moveTo(g.cx + jit, g.cy); ctx.quadraticCurveTo((g.cx + tx) / 2, Math.max(g.cy, ty) + (1 - pull) * 50, tx, ty); } ctx.stroke();
+  const gr = ctx.createLinearGradient(0, -280, 0, 160); gr.addColorStop(0, '#3a6bb8'); gr.addColorStop(1, '#22457f');
+  ctx.save(); ctx.translate(jit, 0);
+  for (const g of legs) { ctx.save(); ctx.translate(g.hipX, g.hipY); ctx.rotate(-g.a); ctx.fillStyle = gr; ctx.strokeStyle = ink; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.moveTo(-58, -10); ctx.lineTo(58, -10); ctx.lineTo(48, g.L); ctx.lineTo(-48, g.L); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.save(); ctx.setLineDash([12, 9]); ctx.strokeStyle = '#e9a93f'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-g.sx * 40, 0); ctx.lineTo(-g.sx * 34, g.L - 10); ctx.moveTo(-46, g.L - 22); ctx.lineTo(46, g.L - 22); ctx.stroke(); ctx.restore();
+    ctx.fillStyle = '#8a6a3a'; rr(-52, g.L - 18, 104, 18, 6); ctx.fill(); ctx.restore(); }
+  if (!rip) { ctx.fillStyle = gr; ctx.strokeStyle = ink; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-112, -280); ctx.lineTo(112, -280); ctx.lineTo(118, -140); ctx.lineTo(-118, -140); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#2d589d'; rr(-116, -292, 232, 40, 8); ctx.fill(); ctx.stroke();
+    ctx.save(); ctx.setLineDash([12, 9]); ctx.strokeStyle = '#e9a93f'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, -250); ctx.lineTo(0, -150); ctx.moveTo(-100, -230); ctx.quadraticCurveTo(-60, -190, -110, -170); ctx.moveTo(100, -230); ctx.quadraticCurveTo(60, -190, 110, -170); ctx.stroke(); ctx.restore();
+    ctx.fillStyle = '#c47a3a'; ctx.beginPath(); ctx.arc(0, -272, 11, 0, 7); ctx.fill();
+    for (const [x, y] of [[-96, -228], [96, -228]]) { const gl = .5 + .5 * Math.sin(t * 6 + x); glow('rgba(255,170,80,0.9)', 22 * gl); ctx.fillStyle = '#d08a45'; ctx.beginPath(); ctx.arc(x, y, 11, 0, 7); ctx.fill(); noGlow(); } }
+  else { for (const sx of [-1, 1]) { ctx.save(); ctx.translate(sx * rk * 70, 0); ctx.rotate(sx * rk * .25); ctx.fillStyle = gr; ctx.strokeStyle = ink; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(sx * 112, -280); ctx.lineTo(0, -280); ctx.lineTo(0, -140); ctx.lineTo(sx * 118, -140); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#f3efe6'; ctx.lineWidth = 4; const r = rng(9); ctx.beginPath(); for (let i = 0; i < 10; i++) { const y = -275 + i * 14; ctx.moveTo(0, y); ctx.lineTo(-sx * (12 + r() * 18), y + (r() - .5) * 10); } ctx.stroke(); ctx.restore(); } }
+  ctx.restore();
+  doodleHorse(-hx - 120 * HS, GY, HS, -1, { lean: pull, walk, col: '#b9773e' });
+  doodleHorse(hx + 120 * HS, GY, HS, 1, { lean: pull, walk, col: '#8d5a33' });
+  if (e.dust !== false && pull > .2) { for (const dir of [-1, 1]) for (let i = 0; i < 4; i++) { const ph = (t * 1.4 + i * .25) % 1, bx = dir * (hx + 40); ctx.fillStyle = `rgba(190,170,130,${.55 * (1 - ph)})`; ctx.beginPath(); ctx.arc(bx + dir * ph * 40 + i * 8, GY - 10 - ph * 50, 16 + ph * 22, 0, 7); ctx.fill(); } }
+  if (e.sweat) { ctx.fillStyle = '#6fc3ff'; for (const dir of [-1, 1]) for (let i = 0; i < 3; i++) { const ph = (t * 1.2 + i * .33) % 1; ctx.globalAlpha = 1 - ph; ctx.beginPath(); ctx.ellipse(dir * (hx + 120 * HS + 125 * HS) + (i - 1) * 22, GY - 290 * HS - 30 + ph * 60, 8, 12, 0, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; }
+  ctx.restore();
+  const ma = e.markAt ?? 0; if (e.mark && lt > ma) okMark(e.mx ?? 0, e.my ?? -380, e.mark, lt - ma);
+};
 V.cuff = (e, lt, t) => { // close-up of a shirt sleeve end (side view) with a two-button cuff, hand coming out to the right. All values number or keyframes [[sec, v]].
   // tight 0 loose .. 1 tight (cuff height), wrist (forearm thickness, 1 normal, .7 thin, 1.15 thick; loose cuff on thin wrist dangles), fasten: near|far (or [[sec, v]]; near = tight button),
   // hl: near|far|both + hlAt (buttons glow), watch: true (wristwatch just outside the cuff), cover 0..1 (cuff slides over the watch; stuck and shaking if tight > .5),
