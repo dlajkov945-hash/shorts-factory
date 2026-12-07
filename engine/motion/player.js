@@ -2121,6 +2121,46 @@ V.artery = (e, lt, t) => { // blood vessel, side cut: pulse waves travel left ->
   ctx.restore(); ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
 };
 
+V.zipper = (e, lt, t) => { // "zipper" / back scratch test, doodle BACK view (waist up): one hand over the shoulder down the spine, the other up from below.
+  // r: 0 hands relaxed .. 1 full reach (number or [[sec, v]]), gap: cm between the middle fingertips at full reach (12 = do not touch, 0 = touch, -4 = overlap; number or keyframes),
+  // flip: true mirrors (other side on top), ruler: true vertical ruler + "12 см" label when r > .9, strain: red tension marks at the shoulders, zip: dress zipper on the spine (pull 0 bottom .. 1 top, number or keyframes),
+  // shirt (colour), skin, mark: check|cross + markAt (mx, my), wave: hands wiggle trying to reach, towel: true towel between the hands sliding up and down (towelColor)
+  const sd2 = hash(e.id || 'zp'), r = clamp(kfv(e.r, 1, lt), 0, 1), gcm = kfv(e.gap, 8, lt), k = easeIO(r), PX = 9;
+  ctx.save(); if (e.flip) ctx.scale(-1, 1); ctx.strokeStyle = T.line; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 10;
+  const shL = [-150, -170], shR = [150, -170], mid = -70;
+  // back / shirt
+  ctx.fillStyle = e.shirt || '#8fc3f2'; ctx.beginPath(); ctx.moveTo(-60, -230); ctx.quadraticCurveTo(-150, -215, -175, -150); ctx.lineTo(-135, 260); ctx.lineTo(135, 260); ctx.lineTo(175, -150); ctx.quadraticCurveTo(150, -215, 60, -230); ctx.closePath(); ctx.fill();
+  wobbleLine([[-60, -230], [-125, -215], [-175, -150], [-155, 50], [-135, 260]], sd2 + 'bl', t); ctx.stroke();
+  wobbleLine([[60, -230], [125, -215], [175, -150], [155, 50], [135, 260]], sd2 + 'br', t); ctx.stroke();
+  ctx.save(); ctx.strokeStyle = alphaCol(T.line, .35); ctx.lineWidth = 5; wobbleLine([[0, -200], [0, 250]], sd2 + 'sp', t); ctx.stroke(); ctx.restore();
+  if (e.zip !== undefined) { const zp = clamp(kfv(e.zip, 0, lt)), zy = lerp(240, -190, zp); ctx.save(); ctx.lineWidth = 4; ctx.strokeStyle = '#7a6a58';
+    for (let y = 240; y > zy; y -= 16) { ctx.beginPath(); ctx.moveTo(-8, y); ctx.lineTo(8, y - 8); ctx.stroke(); }
+    ctx.strokeStyle = T.line; for (let y = zy; y > -200; y -= 16) { ctx.beginPath(); ctx.moveTo(-14 - (zy - y) * .06, y); ctx.lineTo(-4, y - 6); ctx.moveTo(14 + (zy - y) * .06, y); ctx.lineTo(4, y - 6); ctx.stroke(); }
+    ctx.fillStyle = '#c9a227'; ctx.beginPath(); ctx.rect(-14, zy - 6, 28, 34); ctx.fill(); ctx.lineWidth = 5; ctx.strokeRect(-14, zy - 6, 28, 34); ctx.restore(); }
+  // head from behind: hair cap
+  const hb = Math.floor(t * 8), r3 = rng(sd2 + hb); ctx.beginPath(); ctx.ellipse(r3() * 3, -300, 62, 70, 0, 0, 7); ctx.fillStyle = T.bg0; ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#3a2f2a'; ctx.beginPath(); ctx.ellipse(0, -318, 60, 52, 0, Math.PI, 0); ctx.lineTo(60, -300); ctx.quadraticCurveTo(0, -270, -60, -300); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(-64, -296, 10, 18, 0, 0, 7); ctx.moveTo(74, -296); ctx.ellipse(64, -296, 10, 18, 0, 0, 7); ctx.fillStyle = T.bg0; ctx.fill(); ctx.stroke();
+  wobbleLine([[-20, -232], [-20, -205]], sd2 + 'n1', t); ctx.stroke(); wobbleLine([[20, -232], [20, -205]], sd2 + 'n2', t); ctx.stroke();
+  // fingertip targets
+  const g = gcm * PX, wv = e.wave ? Math.sin(t * 9) * 6 : 0;
+  const tipT = lerpP([105, -330], [6, mid - g / 2 + wv], k), tipB = lerpP([-150, 170], [-6, mid + g / 2 - wv], k);
+  // top arm: shoulder R -> elbow high -> hand down the spine
+  const elbT = lerpP([230, -40], [125, -360], k), elbB = lerpP([-215, 40], [-220, 70], k);
+  const tube = (pts, id) => { ctx.save(); ctx.lineWidth = 40; wobbleLine(pts, sd2 + id, t); ctx.stroke(); ctx.strokeStyle = e.skin || '#f6d2b0'; ctx.lineWidth = 24; wobbleLine(pts, sd2 + id, t); ctx.stroke(); ctx.restore(); };
+  if (e.towel) { const ty = Math.sin(t * 2.4) * 40; ctx.save(); ctx.lineWidth = 46; wobbleLine([[tipT[0], tipT[1] - 40 + ty], [tipB[0], tipB[1] + 40 + ty]], sd2 + 'tw', t); ctx.stroke(); ctx.strokeStyle = e.towelColor || '#ffffff'; ctx.lineWidth = 32; wobbleLine([[tipT[0], tipT[1] - 40 + ty], [tipB[0], tipB[1] + 40 + ty]], sd2 + 'tw', t); ctx.stroke();
+    ctx.strokeStyle = '#e0452b'; ctx.lineWidth = 5; for (const f of [.2, .8]) { const y = lerp(tipT[1] - 40, tipB[1] + 40, f) + ty, x = lerp(tipT[0], tipB[0], f); ctx.beginPath(); ctx.moveTo(x - 15, y); ctx.lineTo(x + 15, y); ctx.stroke(); } ctx.restore(); }
+  tube([shL, elbB, tipB], 'ab'); tube([shR, elbT, tipT], 'at');
+  ctx.fillStyle = e.skin || '#f6d2b0'; for (const p of [tipT, tipB]) { ctx.beginPath(); ctx.arc(p[0], p[1], 19, 0, 7); ctx.fill(); ctx.lineWidth = 7; ctx.stroke(); } ctx.lineWidth = 10;
+  if (e.strain && r > .5) { ctx.save(); ctx.strokeStyle = '#e0452b'; ctx.lineWidth = 6; for (const s of [shL, shR]) for (let q = 0; q < 3; q++) { const a = -2.2 + q * .5 + (s[0] > 0 ? 1.3 : 0), w = Math.sin(t * 30 + q) * 4; ctx.beginPath(); ctx.moveTo(s[0] + Math.cos(a) * 50, s[1] + Math.sin(a) * 50 + w); ctx.lineTo(s[0] + Math.cos(a) * 80, s[1] + Math.sin(a) * 80 - w); ctx.stroke(); } ctx.restore(); }
+  if (e.ruler && r > .9) {
+    const a = Math.min(tipT[1], tipB[1]), b = Math.max(tipT[1], tipB[1]), ok = gcm <= 0.5, col = ok ? '#18b85a' : '#e0452b', x = 70;
+    ctx.save(); ctx.lineWidth = 6; ctx.strokeStyle = col; if (b - a > 8) { ctx.beginPath(); ctx.moveTo(x, a); ctx.lineTo(x, b); ctx.moveTo(x - 16, a); ctx.lineTo(x + 16, a); ctx.moveTo(x - 16, b); ctx.lineTo(x + 16, b); ctx.stroke(); }
+    if (e.flip) ctx.scale(-1, 1); font('Hand', 96); ctx.textAlign = 'center'; ctx.fillStyle = col; const v = Math.round(Math.abs(gcm));
+    const s2 = Math.abs(gcm) <= 0.5 ? 'касаются!' : (gcm > 0 ? v + ' см' : 'заходят на ' + v + ' см'); ctx.fillText(s2, (e.flip ? -1 : 1) * (e.lx ?? 0), e.ly ?? -450); ctx.restore(); }
+  if (e.mark && lt >= (e.markAt || 0)) { ctx.save(); if (e.flip) ctx.scale(-1, 1); (e.mark === 'check' ? dCheck : dCross)([e.mx ?? 230, e.my ?? -330], 44); ctx.restore(); }
+  ctx.restore(); ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+};
 V.chair = (e, lt, t) => { // 30-second chair stand test, doodle side view facing right: arms crossed on the chest, stands up and sits down.
   // speed (reps/s; 0 = hold p), p: 0 sitting .. 1 standing (number or [[sec, v]], used when speed is 0), reps: true "×N" counter (n0, rx, ry, rsize),
   // timer: true big seconds "0:12" (t0, limit 30, tx, ty, tsize; red in the last 5 s), mood (or keyframes), sweat, fire (thighs burn), shake,

@@ -1,0 +1,203 @@
+{
+ "id": "headphones",
+ "title": "Что будет, если каждый день ходить в наушниках? 🎧",
+ "description": "Проверили на Саше: автобус, метро и громкость почти на максимуме. По данным ВОЗ, при 80 децибелах можно слушать до 40 часов в неделю, при 90 всего 4 часа, при 100 (как фен) 20 минут. Волосковые клетки во внутреннем ухе от громкого звука повреждаются, и потеря слуха от шума необратима. По оценке ВОЗ, так рискуют больше миллиарда людей от 12 до 35 лет. Совет ВОЗ: громкость не выше 60% от максимума, наушники с шумоподавлением и перерывы.\n\nА на сколько процентов громкость у вас?\n\n#наушники #слух #здоровье #наука #мультик #shorts",
+ "format": "science_character",
+ "style": "2d_sitcom",
+ "palette": "clean",
+ "music": "synthwave",
+ "voice_engine": "elevenlabs:txnCCHHGKmYIwrn7HfHQ:eleven_multilingual_v2",
+ "voice_name": "Alexandr Vlasov",
+ "voice_id": "txnCCHHGKmYIwrn7HfHQ",
+ "hook": "Наушники весь день",
+ "captions": "pop",
+ "cap_y": 1180,
+ "image_style": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting.",
+ "hero": "Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants.",
+ "scenes": [
+  {
+   "say": "Что будет, если каждый день ходить в наушниках?",
+   "image": "assets/img/headphones/s0.png",
+   "audio": "assets/audio/headphones/s0.mp3",
+   "hl": [
+    "наушниках"
+   ],
+   "sfx": [
+    "boom"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha walking down a city street wearing big over-ear headphones, eyes closed, bobbing his head happily, colorful music note shapes floating around his head, morning light. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark.",
+   "shake": true
+  },
+  {
+   "say": "Проверим на Саше. Утром автобус. Шумно, и он делает погромче.",
+   "image": "assets/img/headphones/s1.png",
+   "audio": "assets/audio/headphones/s1.mp3",
+   "hl": [
+    "погромче"
+   ],
+   "sfx": [
+    "whoosh"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha standing inside a crowded noisy city bus holding a handrail, wearing small white wireless earbuds, his thumb pressing the volume up button on his smartphone, people around him talking loudly. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark."
+  },
+  {
+   "say": "В метро ещё громче. Ещё пара делений. И вот уже почти максимум.",
+   "image": "assets/img/headphones/s2.png",
+   "audio": "assets/audio/headphones/s2.mp3",
+   "hl": [
+    "максимум"
+   ],
+   "sfx": [
+    "riser"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. extreme close-up of a smartphone screen in Sasha's hand showing a big volume bar filled almost to the top glowing red, a subway train interior blurred behind. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark."
+  },
+  {
+   "say": "А теперь цифры. Всемирная организация здравоохранения посчитала, сколько можно так слушать без вреда.",
+   "image": "assets/img/headphones/s3.png",
+   "audio": "assets/audio/headphones/s3.mp3",
+   "hl": [
+    "цифры"
+   ],
+   "sfx": [
+    "ding"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha sitting on a subway seat looking surprised at a giant floating glowing sound meter gauge with a needle, blue and red zones, clean infographic feel but no text. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark."
+  },
+  {
+   "say": "Восемьдесят децибел, это примерно дверной звонок. Так можно слушать сорок часов в неделю.",
+   "image": "assets/img/headphones/s4.png",
+   "audio": "assets/audio/headphones/s4.mp3",
+   "hl": [
+    "сорок"
+   ],
+   "sfx": [
+    "pop"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha relaxed and smiling at his apartment door, a cartoon doorbell ringing with soft sound rings, a calm green glow, a big friendly wall calendar behind him. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark."
+  },
+  {
+   "say": "Девяносто, это уже крик. Безопасно всего четыре часа. В неделю.",
+   "image": "assets/img/headphones/s5.png",
+   "audio": "assets/audio/headphones/s5.mp3",
+   "hl": [
+    "четыре"
+   ],
+   "sfx": [
+    "boing"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha flinching while a cartoon angry coworker shouts right next to him in an office, visible shout sound waves, orange warning glow. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark.",
+   "shake": true
+  },
+  {
+   "say": "А сто децибел, как фен у самого уха. Это двадцать минут в неделю.",
+   "image": "assets/img/headphones/s6.png",
+   "audio": "assets/audio/headphones/s6.mp3",
+   "hl": [
+    "двадцать"
+   ],
+   "sfx": [
+    "glitch"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha wincing dramatically as a hairdryer blasts right next to his ear, his hair flying sideways, bright red alarm glow, comedic exaggerated expression. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark.",
+   "shake": true
+  },
+  {
+   "say": "Внутри уха живут крошечные волосковые клетки. От громкого звука они устают и ломаются.",
+   "image": "assets/img/headphones/s7.png",
+   "audio": "assets/audio/headphones/s7.mp3",
+   "hl": [
+    "клетки"
+   ],
+   "sfx": [
+    "pop"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. cute magical cross-section inside a human ear: a row of tiny friendly glowing hair cells like little blades of grass, a few of them bent and broken by an incoming wave of loud sound, microscopic fantasy world. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark."
+  },
+  {
+   "say": "Вечером у Саши звенит в ушах. Утром проходит, и он думает, что всё в порядке.",
+   "image": "assets/img/headphones/s8.png",
+   "audio": "assets/audio/headphones/s8.mp3",
+   "hl": [
+    "звенит"
+   ],
+   "sfx": [
+    "tick"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha lying in bed at night in a dark bedroom holding his ears, thin bright ringing lines around his head, worried face, moonlight through the window. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark."
+  },
+  {
+   "say": "Но эти клетки не отрастают заново. Слух уходит тихо, сначала пропадают высокие звуки, пение птиц и звон.",
+   "image": "assets/img/headphones/s9.png",
+   "audio": "assets/audio/headphones/s9.mp3",
+   "hl": [
+    "заново"
+   ],
+   "sfx": [
+    "whoosh"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha in a sunny park looking puzzled, songbirds on a branch singing but their music notes fading into grey and dissolving before reaching him. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark."
+  },
+  {
+   "say": "По оценке ВОЗ, так рискуют больше миллиарда молодых людей.",
+   "image": "assets/img/headphones/s10.png",
+   "audio": "assets/audio/headphones/s10.mp3",
+   "hl": [
+    "миллиарда"
+   ],
+   "sfx": [
+    "boom"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. a huge crowd of young people all wearing earbuds and headphones filling a city square, seen from above, Sasha in the center of the crowd looking up at the viewer. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark.",
+   "shake": true
+  },
+  {
+   "say": "Что делать? Правило простое. Громкость не выше шестидесяти процентов.",
+   "image": "assets/img/headphones/s11.png",
+   "audio": "assets/audio/headphones/s11.mp3",
+   "hl": [
+    "шестидесяти"
+   ],
+   "sfx": [
+    "ding"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha confidently sliding a giant volume slider down to a green mark around the middle, satisfied smile, green glow. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark."
+  },
+  {
+   "say": "В шумном транспорте помогают наушники с шумоподавлением. С ними не хочется делать громче.",
+   "image": "assets/img/headphones/s12.png",
+   "audio": "assets/audio/headphones/s12.mp3",
+   "hl": [
+    "шумоподавлением"
+   ],
+   "sfx": [
+    "pop"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha on the bus again calmly wearing over-ear noise cancelling headphones, a soft transparent bubble around his head keeping the noisy grey chaos outside, peaceful expression. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark."
+  },
+  {
+   "say": "И давайте ушам отдых. Хотя бы пять минут каждый час.",
+   "image": "assets/img/headphones/s13.png",
+   "audio": "assets/audio/headphones/s13.mp3",
+   "hl": [
+    "отдых"
+   ],
+   "sfx": [
+    "pop"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha sitting on a bench taking off his headphones and resting them around his neck, closing his eyes and enjoying silence, warm afternoon light. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark."
+  },
+  {
+   "say": "А на сколько процентов громкость у вас прямо сейчас? Пишите в комментариях.",
+   "image": "assets/img/headphones/s14.png",
+   "audio": "assets/audio/headphones/s14.mp3",
+   "hl": [
+    "сколько"
+   ],
+   "sfx": [
+    "pop"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha looking straight at the viewer with a curious raised eyebrow, holding up his smartphone with the screen turned toward the viewer, headphones around his neck. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark."
+  }
+ ]
+}
