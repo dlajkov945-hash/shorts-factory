@@ -1,0 +1,202 @@
+{
+ "id": "toiletphone",
+ "title": "Что будет, если каждый день сидеть в телефоне в туалете? 🚽📱",
+ "description": "Проверили на Саше: утро, телефон с собой, и вместо минуты двадцать. В 2025 году врачи из Бостона (Beth Israel Deaconess, журнал PLOS One) опросили 125 человек перед колоноскопией. Две трети берут телефон в туалет, чаще всего читают новости и соцсети. Больше пяти минут сидят 37% из них против 7% без телефона, а риск геморроя у любителей телефона оказался на 46% выше. Это связь, а не доказанная причина, и выборка небольшая. Совет врачей: в туалете не дольше пяти минут, телефон оставить за дверью.\n\nПризнавайтесь, берёте телефон с собой?\n\n#телефон #туалет #здоровье #привычки #наука #мультик #shorts",
+ "format": "science_character",
+ "style": "2d_sitcom",
+ "palette": "clean",
+ "music": "sitcom",
+ "voice_engine": "elevenlabs:hU3rD0Yk7DoiYULTX1pD:eleven_multilingual_v2",
+ "voice_name": "Dmitry D",
+ "voice_id": "hU3rD0Yk7DoiYULTX1pD",
+ "hook": "Телефон в туалете",
+ "captions": "pop",
+ "cap_y": 1180,
+ "image_style": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting.",
+ "hero": "Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants.",
+ "scenes": [
+  {
+   "say": "Что будет, если каждый день сидеть в телефоне в туалете?",
+   "image": "assets/img/toiletphone/s0.png",
+   "audio": "assets/audio/toiletphone/s0.mp3",
+   "hl": [
+    "туалете"
+   ],
+   "sfx": [
+    "boom"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha fully clothed sitting on a closed toilet lid in a cozy bathroom, face lit by the glow of his smartphone, eyes wide and hypnotized, comedic. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark.",
+   "shake": true
+  },
+  {
+   "say": "Проверим на Саше. Утро. Он берёт телефон и идёт по делам.",
+   "image": "assets/img/toiletphone/s1.png",
+   "audio": "assets/audio/toiletphone/s1.mp3",
+   "hl": [
+    "Саше"
+   ],
+   "sfx": [
+    "whoosh"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Early morning, Sasha in his hoodie yawning, walking down a hallway toward a bathroom door, holding his smartphone, warm sunrise light. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark."
+  },
+  {
+   "say": "Дела закончились за минуту. Но в ленте ещё новости.",
+   "image": "assets/img/toiletphone/s2.png",
+   "audio": "assets/audio/toiletphone/s2.mp3",
+   "hl": [
+    "новости"
+   ],
+   "sfx": [
+    "pop"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha fully clothed sitting on a closed toilet lid scrolling a news feed on his smartphone, blue screen glow on his face, toilet paper roll on the wall next to him. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark."
+  },
+  {
+   "say": "Потом видео с котом. Потом ещё одно. Ноги уже не чувствуют пола.",
+   "image": "assets/img/toiletphone/s3.png",
+   "audio": "assets/audio/toiletphone/s3.mp3",
+   "hl": [
+    "котом"
+   ],
+   "sfx": [
+    "boing"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha fully clothed sitting on a closed toilet lid laughing at a funny cat video on his phone, his feet tingling with little sparkle lines showing numb legs, comedic. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark."
+  },
+  {
+   "say": "Выходит через двадцать минут. С красным кругом от сиденья.",
+   "image": "assets/img/toiletphone/s4.png",
+   "audio": "assets/audio/toiletphone/s4.mp3",
+   "hl": [
+    "двадцать"
+   ],
+   "sfx": [
+    "tick"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha stumbling out of a bathroom door with wobbly numb legs, holding the door frame, a wall clock behind him, comedic exaggerated pose. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark.",
+   "shake": true
+  },
+  {
+   "say": "В двадцать пятом году врачи из Бостона опросили сто двадцать пять человек перед проверкой кишечника.",
+   "image": "assets/img/toiletphone/s5.png",
+   "audio": "assets/audio/toiletphone/s5.mp3",
+   "hl": [
+    "Бостона"
+   ],
+   "sfx": [
+    "ding"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. A bright modern clinic, friendly doctors in white coats with clipboards talking to a line of diverse patients in a waiting room, no Sasha. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark."
+  },
+  {
+   "say": "Две трети признались: телефон берут с собой. Читают новости и соцсети.",
+   "image": "assets/img/toiletphone/s6.png",
+   "audio": "assets/audio/toiletphone/s6.mp3",
+   "hl": [
+    "трети"
+   ],
+   "sfx": [
+    "pop"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Three bathroom stall doors in a row seen from the front, bright phone screen light glowing from under two of the three doors, comedic, no people visible except feet. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark."
+  },
+  {
+   "say": "Больше пяти минут сидит больше трети из них. А без телефона только каждый четырнадцатый.",
+   "image": "assets/img/toiletphone/s7.png",
+   "audio": "assets/audio/toiletphone/s7.mp3",
+   "hl": [
+    "пяти"
+   ],
+   "sfx": [
+    "tick"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. A big round wall clock above a bathroom stall door, Sasha's sneakers visible under the door, phone light glowing, time passing feeling. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark."
+  },
+  {
+   "say": "И у любителей телефона риск геморроя оказался выше на сорок шесть процентов.",
+   "image": "assets/img/toiletphone/s8.png",
+   "audio": "assets/audio/toiletphone/s8.mp3",
+   "hl": [
+    "сорок"
+   ],
+   "sfx": [
+    "boom"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha standing in his bathroom wincing in discomfort, holding his lower back with one hand, a red alarm light glowing behind him, comedic but not gross. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark.",
+   "shake": true
+  },
+  {
+   "say": "Пока вы сидите, вес тела давит на вены внизу, и кровь в них застаивается.",
+   "image": "assets/img/toiletphone/s9.png",
+   "audio": "assets/audio/toiletphone/s9.mp3",
+   "hl": [
+    "давит"
+   ],
+   "sfx": [
+    "riser"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha sitting on a closed toilet lid, a stylized semi-transparent cutaway showing simple blue veins in his lower body swelling, a heavy weight icon pressing down, educational cartoon. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark."
+  },
+  {
+   "say": "Важно: это связь, а не приговор. Людей в исследовании немного.",
+   "image": "assets/img/toiletphone/s10.png",
+   "audio": "assets/audio/toiletphone/s10.mp3",
+   "hl": [
+    "связь"
+   ],
+   "sfx": [
+    "pop"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha peering through a giant magnifying glass at a small group of tiny cartoon people standing on a table, thoughtful expression. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark."
+  },
+  {
+   "say": "Врачи советуют простое правило: в туалете не дольше пяти минут.",
+   "image": "assets/img/toiletphone/s11.png",
+   "audio": "assets/audio/toiletphone/s11.mp3",
+   "hl": [
+    "пяти"
+   ],
+   "sfx": [
+    "ding"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha standing at a bathroom door holding a small kitchen timer, giving a confident thumbs up. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark."
+  },
+  {
+   "say": "Саша оставляет телефон за дверью. Сделал дела, и свободен.",
+   "image": "assets/img/toiletphone/s12.png",
+   "audio": "assets/audio/toiletphone/s12.mp3",
+   "hl": [
+    "дверью"
+   ],
+   "sfx": [
+    "whoosh"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha placing his smartphone on a small shelf outside the bathroom door before going in, determined smile, warm home light. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark."
+  },
+  {
+   "say": "Через неделю ноги не затекают, а новости никуда не делись.",
+   "image": "assets/img/toiletphone/s13.png",
+   "audio": "assets/audio/toiletphone/s13.mp3",
+   "hl": [
+    "неделю"
+   ],
+   "sfx": [
+    "pop"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha relaxed and fresh sitting on a bench in a sunny park, happily reading news on his phone, one leg stretched out comfortably. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark."
+  },
+  {
+   "say": "Признавайтесь, вы это видео сейчас смотрите в туалете?",
+   "image": "assets/img/toiletphone/s14.png",
+   "audio": "assets/audio/toiletphone/s14.mp3",
+   "hl": [
+    "туалете"
+   ],
+   "sfx": [
+    "pop"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha breaking the fourth wall, looking straight at the viewer with one raised eyebrow and a sly smirk, pointing at the camera, bathroom behind him. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark."
+  }
+ ]
+}

@@ -2236,6 +2236,60 @@ V.pulse = (e, lt, t) => { // find your pulse (neon line art). mode: "wrist" (for
   ctx.restore(); ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
 };
 // ---------------------------------------------------------------- sets (scene backdrops with depth)
+V.breath = (e, lt, t) => { // breath-hold test, doodle FRONT view (head + chest). All fields number or [[sec, v]] from the element start.
+  // hold 0..1 (cheeks puff, chest inflates), red 0..1 (face turns red), mood calm|strain|shock|happy|shut (eyes), pinch: true (fingers pinch the nose),
+  // lungs: true (two lungs in the chest, fill with hold), co2: true (grey "CO₂" bubbles rise inside the lungs, more with red), jerk: true (diaphragm twitches: body jumps every 1.4 s + red marks at the belly),
+  // exhale: sec from start (mouth opens, "ФУХ" cloud, cheeks deflate), timer: true global stopwatch M:SS (tFrom = scene index where it starts at 0:00, tTo = scene index where it freezes + tStop sec; tx, ty, tsize; red after tRed sec)
+  const sd2 = hash(e.id || 'br'), hold = clamp(kfv(e.hold, 1, lt), 0, 1), red = clamp(kfv(e.red, 0, lt), 0, 1), mood = kfv(e.mood, 'calm', lt);
+  const ex = e.exhale !== undefined && lt >= e.exhale ? clamp((lt - e.exhale) / .5) : 0, h = hold * (1 - ex);
+  const jt = e.jerk ? (t * .72) % 1 : 1, jk = e.jerk && jt < .12 ? Math.sin(jt / .12 * Math.PI) : 0;
+  if (!e.timerOnly) {
+  ctx.save(); ctx.translate(0, -jk * 18); ctx.strokeStyle = T.line; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 10;
+  // torso (shirt), chest grows with hold
+  const cw = 170 + h * 22;
+  ctx.fillStyle = e.shirt || '#8fc3f2'; ctx.beginPath(); ctx.moveTo(-55, -70); ctx.quadraticCurveTo(-cw, -55, -cw - 20, 40); ctx.lineTo(-cw + 5, 330); ctx.lineTo(cw - 5, 330); ctx.lineTo(cw + 20, 40); ctx.quadraticCurveTo(cw, -55, 55, -70); ctx.closePath(); ctx.fill();
+  wobbleLine([[-55, -70], [-cw + 30, -55], [-cw - 20, 40], [-cw + 5, 330]], sd2 + 'tl', t); ctx.stroke();
+  wobbleLine([[55, -70], [cw - 30, -55], [cw + 20, 40], [cw - 5, 330]], sd2 + 'tr', t); ctx.stroke();
+  if (e.lungs) { const ls = .8 + h * .3; for (const sg of [-1, 1]) { ctx.save(); ctx.translate(sg * 68, 110); ctx.scale(sg * ls, ls);
+      ctx.beginPath(); ctx.moveTo(-12, -110); ctx.quadraticCurveTo(-95, -80, -88, 40); ctx.quadraticCurveTo(-80, 110, -10, 95); ctx.quadraticCurveTo(10, 0, -12, -110); ctx.closePath();
+      ctx.fillStyle = lerpCol('#f59aa8', '#b9a7b0', red * .8); ctx.fill(); ctx.lineWidth = 8; ctx.stroke(); ctx.restore(); }
+    ctx.lineWidth = 8; wobbleLine([[0, -60], [0, 0]], sd2 + 'tc', t); ctx.stroke(); wobbleLine([[0, 0], [-30, 30]], sd2 + 'b1', t); ctx.stroke(); wobbleLine([[0, 0], [30, 30]], sd2 + 'b2', t); ctx.stroke(); ctx.lineWidth = 10;
+    if (e.co2) { const n = Math.round(3 + red * 7); for (let q = 0; q < n; q++) { const r0 = rng(sd2 + 'c' + q), sg = q % 2 ? 1 : -1, f = (t * (.25 + r0() * .2) + r0()) % 1;
+        const x = sg * (40 + r0() * 70), y = 190 - f * 200; ctx.globalAlpha = Math.min(1, (1 - f) * 2.5); ctx.fillStyle = '#7d7a86'; ctx.beginPath(); ctx.arc(x, y, 20, 0, 7); ctx.fill();
+        font('Hand', 20); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText('CO₂', x, y + 7); ctx.globalAlpha = 1; } } }
+  if (e.jerk && jk > .05) { ctx.save(); ctx.strokeStyle = '#e0452b'; ctx.lineWidth = 7; for (const sg of [-1, 1]) for (let q = 0; q < 3; q++) { const y = 230 + q * 26; ctx.beginPath(); ctx.moveTo(sg * (cw + 30), y); ctx.lineTo(sg * (cw + 75), y - 12); ctx.stroke(); } ctx.restore(); }
+  // neck + head
+  ctx.fillStyle = e.skin || '#f6d2b0'; ctx.beginPath(); ctx.rect(-30, -110, 60, 50); ctx.fill(); wobbleLine([[-30, -110], [-30, -62]], sd2 + 'n1', t); ctx.stroke(); wobbleLine([[30, -110], [30, -62]], sd2 + 'n2', t); ctx.stroke();
+  const hx = 0, hy = -230, b = Math.floor(t * 8), r2 = rng(sd2 + b), hw = 112 + h * 16;
+  ctx.beginPath(); ctx.ellipse(hx + r2() * 3, hy, hw, 125, 0, 0, 7); ctx.fillStyle = lerpCol(e.skin || '#f6d2b0', '#ef6b5a', red * .85); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = e.hair || '#3a2f2a'; ctx.beginPath(); ctx.ellipse(hx, hy - 70, 112, 62, 0, Math.PI, 0); ctx.quadraticCurveTo(40, hy - 95, -112, hy - 70); ctx.fill();
+  // cheeks
+  if (h > .15) { ctx.save(); ctx.fillStyle = alphaCol('#e0452b', .25 + red * .4); for (const sg of [-1, 1]) { ctx.beginPath(); ctx.ellipse(hx + sg * (62 + h * 14), hy + 40, 30 + h * 16, 24 + h * 12, 0, 0, 7); ctx.fill(); } ctx.restore();
+    ctx.lineWidth = 6; for (const sg of [-1, 1]) { ctx.beginPath(); ctx.arc(hx + sg * (66 + h * 16), hy + 40, 36 + h * 14, sg > 0 ? -1 : Math.PI - .2, sg > 0 ? .2 : Math.PI + 1); ctx.stroke(); } ctx.lineWidth = 10; }
+  // eyes
+  const ey = hy - 18; ctx.fillStyle = T.line;
+  if (mood === 'shut' || mood === 'strain') { ctx.lineWidth = 7; for (const sg of [-1, 1]) { ctx.beginPath(); if (mood === 'shut') { ctx.moveTo(hx + sg * 25, ey); ctx.lineTo(hx + sg * 55, ey); } else { ctx.moveTo(hx + sg * 22, ey - 10); ctx.lineTo(hx + sg * 52, ey); ctx.lineTo(hx + sg * 22, ey + 10); } ctx.stroke(); } ctx.lineWidth = 10; }
+  else if (mood === 'shock') { for (const sg of [-1, 1]) { ctx.beginPath(); ctx.arc(hx + sg * 40, ey, 20, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 6; ctx.stroke(); ctx.fillStyle = T.line; ctx.beginPath(); ctx.arc(hx + sg * 40, ey, 9, 0, 7); ctx.fill(); } ctx.lineWidth = 10; }
+  else { for (const sg of [-1, 1]) { ctx.beginPath(); ctx.arc(hx + sg * 38, ey, 9, 0, 7); ctx.fill(); } if (mood === 'happy') { ctx.lineWidth = 6; for (const sg of [-1, 1]) { ctx.beginPath(); ctx.arc(hx + sg * 38, ey - 2, 16, Math.PI + .4, -.4); ctx.stroke(); } ctx.lineWidth = 10; } }
+  if (red > .5) { ctx.save(); ctx.strokeStyle = '#e0452b'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(hx - 70, hy - 75); ctx.lineTo(hx - 50, hy - 60); ctx.lineTo(hx - 70, hy - 50); ctx.stroke(); ctx.restore(); }
+  // mouth
+  ctx.beginPath(); const my = hy + 62;
+  if (ex > 0) { ctx.ellipse(hx, my, 20, 26 * ex + 4, 0, 0, 7); ctx.fillStyle = '#6b1d1d'; ctx.fill(); ctx.stroke(); }
+  else if (mood === 'happy') { ctx.arc(hx, my - 10, 22, .2, Math.PI - .2); ctx.stroke(); }
+  else { ctx.ellipse(hx, my, 10 - h * 3, 7, 0, 0, 7); ctx.stroke(); }
+  if (e.pinch) { ctx.save(); ctx.fillStyle = e.skin || '#f6d2b0'; const px = hx + 4, py = hy + 22;
+    ctx.lineWidth = 34; ctx.strokeStyle = T.line; wobbleLine([[cw - 10, 20], [120, -30], [px + 22, py + 8]], sd2 + 'ar', t); ctx.stroke(); ctx.lineWidth = 20; ctx.strokeStyle = e.skin || '#f6d2b0'; wobbleLine([[cw - 10, 20], [120, -30], [px + 22, py + 8]], sd2 + 'ar', t); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(px + 14, py, 26, 20, -.4, 0, 7); ctx.fill(); ctx.strokeStyle = T.line; ctx.lineWidth = 7; ctx.stroke(); ctx.restore(); }
+  if (ex > 0) { const f = clamp((lt - e.exhale) / 1.4); ctx.save(); ctx.globalAlpha *= 1 - Math.max(0, f - .6) / .4; ctx.fillStyle = '#ffffff'; ctx.lineWidth = 7;
+    const cx = hx + 175 + f * 60, cy = my - 10 - f * 40, R = 46 + f * 30; ctx.beginPath(); for (let q = 0; q < 5; q++) ctx.arc(cx + Math.cos(q * 1.26) * R * .6, cy + Math.sin(q * 1.26) * R * .45, R * .5, 0, 7); ctx.fill();
+    font('Hand', 64); ctx.fillStyle = T.line; ctx.textAlign = 'center'; ctx.fillText('ФУХ!', cx, cy + 20); ctx.restore(); }
+  ctx.restore(); }
+  if (e.timer) { const s0 = e.tFrom !== undefined && SC[e.tFrom] ? SC[e.tFrom].t0 : t - lt, s1 = e.tTo !== undefined && SC[e.tTo] ? SC[e.tTo].t0 + (e.tStop || 0) : 1e9;
+    const sec = Math.max(0, Math.min(t, s1) - s0), m = Math.floor(sec / 60), ss = Math.floor(sec % 60), on = t >= s0;
+    font('Hand', e.tsize || 170); ctx.textAlign = 'center'; ctx.fillStyle = sec >= (e.tRed ?? 1e9) ? '#e0452b' : T.line;
+    ctx.fillText(on ? m + ':' + String(ss).padStart(2, '0') : '0:00', e.tx ?? 0, e.ty ?? -440);
+    if (on && t < s1) { ctx.save(); ctx.fillStyle = '#e0452b'; ctx.globalAlpha = .5 + .5 * Math.sin(t * 6); ctx.beginPath(); ctx.arc((e.tx ?? 0) - (e.tsize || 170) * 1.25, (e.ty ?? -440) - (e.tsize || 170) * .32, 16, 0, 7); ctx.fill(); ctx.restore(); } }
+};
 function drawSet(s, t) {
   const k = s.set; if (!k) return; const light = D.theme === 'light' || D.theme === 'doodle';
   if (k === 'space') {
