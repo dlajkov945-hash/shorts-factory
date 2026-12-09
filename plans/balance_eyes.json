@@ -1,0 +1,672 @@
+{
+ "id": "balance_eyes",
+ "engine": "motion",
+ "theme": "doodle",
+ "title": "Закройте глаза и встаньте на одну ногу. Сколько секунд простоите?",
+ "description": "Тест прямо сейчас: встаньте рядом со стеной, поднимите одну ногу и закройте глаза. Таймер в ролике идёт вместе с вами.\n\nРавновесие держат три системы: зрение, вестибулярный аппарат во внутреннем ухе и датчики в стопах и мышцах. Закрыв глаза, вы выключаете одну из них.\n\nВ исследовании Springer и соавторов (Journal of Geriatric Physical Therapy, 2007, 549 человек) с закрытыми глазами лучшая из трёх попыток в среднем: 18–39 лет около 15 секунд, 40–49 около 13, 50–59 около 8, 60–69 около 4. С открытыми глазами снижение гораздо меньше.\n\nДелайте тест только рядом со стеной или опорой. Если кружится голова, сразу опустите ногу.\n\nСколько секунд простояли вы и сколько вам лет?\n\n#тест #равновесие #баланс #здоровье #тело #shorts",
+ "format": "тест «проверь себя», дудл, таймер на 6 сцен, датчики равновесия",
+ "music": "dreamy",
+ "voice": "eleven",
+ "voice_name": "Dmitry D",
+ "voice_id": "hU3rD0Yk7DoiYULTX1pD",
+ "voice_engine": "elevenlabs:hU3rD0Yk7DoiYULTX1pD:eleven_multilingual_v2",
+ "scenes": [
+  {
+   "hl": [
+    "закройте"
+   ],
+   "tint": "#2f6fd6",
+   "sfx": [
+    "whoosh"
+   ],
+   "els": [
+    {
+     "v": "breath",
+     "timerOnly": true,
+     "timer": true,
+     "tFrom": 0,
+     "tTo": 5,
+     "tStop": 1.4,
+     "tRed": 15,
+     "x": 0.5,
+     "y": 0.13,
+     "tx": 0,
+     "ty": 60,
+     "tsize": 150,
+     "from": "none"
+    },
+    {
+     "v": "balance",
+     "x": 0.5,
+     "y": 0.4,
+     "s": 1.2,
+     "wall": true,
+     "from": "none",
+     "eyes": [
+      [
+       0,
+       "open"
+      ],
+      [
+       3.3,
+       "shut"
+      ]
+     ],
+     "amp": [
+      [
+       0,
+       0.5
+      ],
+      [
+       3.3,
+       0.5
+      ],
+      [
+       4.5,
+       1
+      ]
+     ]
+    },
+    {
+     "v": "sfx",
+     "on": "закройте",
+     "sfx": "pop"
+    },
+    {
+     "v": "sfx",
+     "on": "Засекаем",
+     "sfx": "ding"
+    }
+   ],
+   "say": "Встаньте у стены, поднимите одну ногу и закройте глаза. Засекаем!",
+   "audio": "assets/audio/balance_eyes/s0.mp3"
+  },
+  {
+   "hl": [
+    "поплыл"
+   ],
+   "tint": "#7a4fd6",
+   "els": [
+    {
+     "v": "breath",
+     "timerOnly": true,
+     "timer": true,
+     "tFrom": 0,
+     "tTo": 5,
+     "tStop": 1.4,
+     "tRed": 15,
+     "x": 0.5,
+     "y": 0.13,
+     "tx": 0,
+     "ty": 60,
+     "tsize": 150,
+     "from": "none"
+    },
+    {
+     "v": "balance",
+     "x": 0.5,
+     "y": 0.4,
+     "s": 1.2,
+     "wall": true,
+     "from": "none",
+     "eyes": [
+      [
+       0,
+       "open"
+      ],
+      [
+       2.5,
+       "shut"
+      ]
+     ],
+     "amp": [
+      [
+       0,
+       0.4
+      ],
+      [
+       2.5,
+       0.4
+      ],
+      [
+       4.2,
+       1.5
+      ]
+     ],
+     "mood": [
+      [
+       0,
+       "happy"
+      ],
+      [
+       2.5,
+       "calm"
+      ],
+      [
+       4.1,
+       "strain"
+      ]
+     ],
+     "ghost": true
+    },
+    {
+     "v": "sfx",
+     "on": "поплыл",
+     "sfx": "boing"
+    }
+   ],
+   "say": "С открытыми глазами стоять легко. А сейчас пол будто поплыл, правда?",
+   "audio": "assets/audio/balance_eyes/s1.mp3"
+  },
+  {
+   "hl": [
+    "глаза",
+    "уши",
+    "стопы"
+   ],
+   "tint": "#18b85a",
+   "exit": "whip",
+   "els": [
+    {
+     "v": "breath",
+     "timerOnly": true,
+     "timer": true,
+     "tFrom": 0,
+     "tTo": 5,
+     "tStop": 1.4,
+     "tRed": 15,
+     "x": 0.5,
+     "y": 0.13,
+     "tx": 0,
+     "ty": 60,
+     "tsize": 150,
+     "from": "none"
+    },
+    {
+     "v": "balance",
+     "x": 0.5,
+     "y": 0.4,
+     "s": 1.2,
+     "wall": true,
+     "from": "none",
+     "eyes": "shut",
+     "amp": 1.2,
+     "sensors": true,
+     "hi": [
+      [
+       0,
+       ""
+      ],
+      [
+       2.2,
+       "eye"
+      ],
+      [
+       2.9,
+       "ear"
+      ],
+      [
+       3.55,
+       "foot"
+      ]
+     ]
+    },
+    {
+     "v": "sfx",
+     "on": "глаза",
+     "sfx": "pop"
+    },
+    {
+     "v": "sfx",
+     "on": "уши",
+     "sfx": "pop"
+    },
+    {
+     "v": "sfx",
+     "on": "стопы",
+     "sfx": "pop"
+    }
+   ],
+   "say": "Равновесие держат три датчика: глаза, уши и стопы.",
+   "audio": "assets/audio/balance_eyes/s2.mp3"
+  },
+  {
+   "hl": [
+    "выключили",
+    "ухе",
+    "стопах"
+   ],
+   "tint": "#e8a317",
+   "els": [
+    {
+     "v": "breath",
+     "timerOnly": true,
+     "timer": true,
+     "tFrom": 0,
+     "tTo": 5,
+     "tStop": 1.4,
+     "tRed": 15,
+     "x": 0.5,
+     "y": 0.13,
+     "tx": 0,
+     "ty": 60,
+     "tsize": 150,
+     "from": "none"
+    },
+    {
+     "v": "balance",
+     "x": 0.5,
+     "y": 0.4,
+     "s": 1.2,
+     "wall": true,
+     "from": "none",
+     "eyes": "shut",
+     "amp": 1.4,
+     "mood": "strain",
+     "sensors": true,
+     "off": [
+      [
+       0,
+       []
+      ],
+      [
+       0.5,
+       [
+        "eye"
+       ]
+      ]
+     ],
+     "hi": [
+      [
+       0,
+       ""
+      ],
+      [
+       2.6,
+       "ear"
+      ],
+      [
+       4.0,
+       "foot"
+      ]
+     ]
+    },
+    {
+     "v": "sfx",
+     "at": 0.5,
+     "sfx": "glitch"
+    },
+    {
+     "v": "sfx",
+     "on": "ухе",
+     "sfx": "ding"
+    },
+    {
+     "v": "sfx",
+     "on": "стопах",
+     "sfx": "ding"
+    }
+   ],
+   "say": "Глаза вы выключили. Остались жидкость во внутреннем ухе и датчики в стопах.",
+   "audio": "assets/audio/balance_eyes/s3.mp3"
+  },
+  {
+   "hl": [
+    "туда-сюда",
+    "падение"
+   ],
+   "tint": "#e0452b",
+   "els": [
+    {
+     "v": "breath",
+     "timerOnly": true,
+     "timer": true,
+     "tFrom": 0,
+     "tTo": 5,
+     "tStop": 1.4,
+     "tRed": 15,
+     "x": 0.5,
+     "y": 0.13,
+     "tx": 0,
+     "ty": 60,
+     "tsize": 150,
+     "from": "none"
+    },
+    {
+     "v": "balance",
+     "x": 0.5,
+     "y": 0.4,
+     "s": 1.2,
+     "wall": true,
+     "from": "none",
+     "eyes": "shut",
+     "amp": [
+      [
+       0,
+       1.4
+      ],
+      [
+       5,
+       2.0
+      ]
+     ],
+     "mood": "strain",
+     "sweat": true,
+     "ghost": true
+    },
+    {
+     "v": "sfx",
+     "on": "туда-сюда",
+     "sfx": "swish"
+    },
+    {
+     "v": "note",
+     "text": "ДЕРЖИТЕСЬ!",
+     "x": 0.5,
+     "y": 0.8,
+     "rot": -3,
+     "size": 84,
+     "on": "мышцы",
+     "sfx": "boing",
+     "from": "pop"
+    }
+   ],
+   "say": "Чувствуете, как стопа сама ходит туда-сюда? Это мышцы ловят каждое падение.",
+   "audio": "assets/audio/balance_eyes/s4.mp3"
+  },
+  {
+   "hl": [
+    "открывайте"
+   ],
+   "tint": "#18b85a",
+   "sfx": [
+    "ding"
+   ],
+   "els": [
+    {
+     "v": "breath",
+     "timerOnly": true,
+     "timer": true,
+     "tFrom": 0,
+     "tTo": 5,
+     "tStop": 1.4,
+     "tRed": 15,
+     "x": 0.5,
+     "y": 0.13,
+     "tx": 0,
+     "ty": 60,
+     "tsize": 150,
+     "from": "none"
+    },
+    {
+     "v": "balance",
+     "x": 0.5,
+     "y": 0.4,
+     "s": 1.2,
+     "wall": true,
+     "from": "none",
+     "eyes": [
+      [
+       0,
+       "shut"
+      ],
+      [
+       0.8,
+       "open"
+      ]
+     ],
+     "amp": [
+      [
+       0,
+       1.6
+      ],
+      [
+       0.8,
+       0.3
+      ]
+     ],
+     "mood": [
+      [
+       0,
+       "strain"
+      ],
+      [
+       0.8,
+       "happy"
+      ]
+     ]
+    },
+    {
+     "v": "note",
+     "text": "СТОП!",
+     "x": 0.5,
+     "y": 0.8,
+     "rot": 3,
+     "size": 96,
+     "at": 1.3,
+     "sfx": "boom",
+     "from": "slam"
+    }
+   ],
+   "say": "Всё, открывайте глаза! Сколько секунд на таймере?",
+   "audio": "assets/audio/balance_eyes/s5.mp3"
+  },
+  {
+   "hl": [
+    "пятисот"
+   ],
+   "tint": "#2f6fd6",
+   "exit": "whip",
+   "sfx": [
+    "whoosh"
+   ],
+   "els": [
+    {
+     "v": "bignum",
+     "from": 0,
+     "to": 549,
+     "label": "ЧЕЛОВЕК",
+     "y": 0.4,
+     "s": 1.1,
+     "dur": 4.0,
+     "sfx": "tick"
+    },
+    {
+     "v": "tag",
+     "text": "ТЕСТ|ГЛАЗА ЗАКРЫТЫ",
+     "y": 0.2,
+     "s": 1.2,
+     "size": 44,
+     "from": "down",
+     "sfx": "pop"
+    }
+   ],
+   "say": "Американские врачи проверили так больше пятисот человек разного возраста.",
+   "audio": "assets/audio/balance_eyes/s6.mp3"
+  },
+  {
+   "hl": [
+    "пятнадцать"
+   ],
+   "tint": "#18b85a",
+   "els": [
+    {
+     "v": "bignum",
+     "from": 0,
+     "to": 15,
+     "suffix": " сек",
+     "label": "ДО 40 ЛЕТ",
+     "y": 0.4,
+     "s": 1.2,
+     "dur": 4.2,
+     "sfx": "tick"
+    },
+    {
+     "v": "sfx",
+     "on": "пятнадцать",
+     "sfx": "ding"
+    }
+   ],
+   "say": "До сорока лет люди стояли с закрытыми глазами в среднем пятнадцать секунд.",
+   "audio": "assets/audio/balance_eyes/s7.mp3"
+  },
+  {
+   "hl": [
+    "тринадцать",
+    "восемь",
+    "четыре"
+   ],
+   "tint": "#e0452b",
+   "els": [
+    {
+     "v": "bars",
+     "y": 0.36,
+     "hi": 3,
+     "from": "up",
+     "sfx": "swish",
+     "items": [
+      {
+       "label": "ДО 40",
+       "value": 15,
+       "text": "15 с"
+      },
+      {
+       "label": "40+",
+       "value": 13,
+       "text": "13 с"
+      },
+      {
+       "label": "50+",
+       "value": 8,
+       "text": "8 с"
+      },
+      {
+       "label": "60+",
+       "value": 4,
+       "text": "4 с"
+      }
+     ]
+    },
+    {
+     "v": "sfx",
+     "on": "четыре",
+     "sfx": "scratch"
+    }
+   ],
+   "say": "После сорока тринадцать. После пятидесяти восемь. А после шестидесяти всего четыре.",
+   "audio": "assets/audio/balance_eyes/s8.mp3"
+  },
+  {
+   "hl": [
+    "втрое"
+   ],
+   "tint": "#7a4fd6",
+   "exit": "whip",
+   "els": [
+    {
+     "v": "versus",
+     "a": {
+      "label": "ГЛАЗА ОТКРЫТЫ",
+      "value": "−28%"
+     },
+     "b": {
+      "label": "ГЛАЗА ЗАКРЫТЫ",
+      "value": "−71%"
+     },
+     "y": 0.4,
+     "s": 1.15,
+     "from": "pop",
+     "sfx": "whoosh"
+    },
+    {
+     "v": "sfx",
+     "on": "втрое",
+     "sfx": "boom"
+    }
+   ],
+   "say": "С открытыми глазами разница небольшая. А с закрытыми время падает больше чем втрое.",
+   "audio": "assets/audio/balance_eyes/s9.mp3"
+  },
+  {
+   "hl": [
+    "тренируется",
+    "зубы"
+   ],
+   "tint": "#18b85a",
+   "els": [
+    {
+     "v": "balance",
+     "x": 0.5,
+     "y": 0.4,
+     "s": 1.2,
+     "wall": false,
+     "from": "none",
+     "eyes": "open",
+     "amp": 0.4,
+     "mood": "happy"
+    },
+    {
+     "v": "note",
+     "text": "пока чистите зубы",
+     "x": 0.5,
+     "y": 0.13,
+     "rot": -3,
+     "size": 80,
+     "on": "пока",
+     "sfx": "ding",
+     "from": "pop"
+    }
+   ],
+   "say": "Хорошая новость: равновесие тренируется. Стойте на одной ноге, пока чистите зубы.",
+   "audio": "assets/audio/balance_eyes/s10.mp3"
+  },
+  {
+   "hl": [
+    "комментариях",
+    "возраст"
+   ],
+   "tint": "#2f6fd6",
+   "els": [
+    {
+     "v": "breath",
+     "timerOnly": true,
+     "timer": true,
+     "tFrom": 0,
+     "tTo": 5,
+     "tStop": 1.4,
+     "tRed": 15,
+     "x": 0.5,
+     "y": 0.13,
+     "tx": 0,
+     "ty": 60,
+     "tsize": 150,
+     "from": "none"
+    },
+    {
+     "v": "balance",
+     "x": 0.5,
+     "y": 0.4,
+     "s": 1.2,
+     "wall": true,
+     "from": "none",
+     "eyes": "shut",
+     "amp": 1.2,
+     "mood": "calm"
+    },
+    {
+     "v": "note",
+     "text": "сек + возраст?",
+     "x": 0.5,
+     "y": 0.8,
+     "rot": 3,
+     "size": 80,
+     "on": "Напишите",
+     "sfx": "pop",
+     "from": "pop"
+    }
+   ],
+   "say": "Сколько секунд простояли вы? Напишите в комментариях и свой возраст.",
+   "audio": "assets/audio/balance_eyes/s11.mp3"
+  }
+ ]
+}

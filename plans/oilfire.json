@@ -1,0 +1,172 @@
+{
+ "id": "oilfire",
+ "title": "Масло на сковороде загорелось. Что делать? 🔥🍳",
+ "description": "Без слов: что будет, если залить горящее масло водой, и как потушить правильно.\n\nВода тяжелее масла, она сразу уходит на дно раскалённой сковороды и мгновенно вскипает. Пар занимает примерно в 1700 раз больше места, чем вода, и выбрасывает вверх горящие капли масла: получается огненный шар до потолка.\n\nПравильно: выключить плиту, накрыть сковороду металлической крышкой или противнем и оставить накрытой, пока не остынет. Сковороду не переносить. Если огонь не гаснет, уходите и звоните 112.\n\n#масло #пожар #кухня #безопасность #лайфхак #мультик #shorts",
+ "format": "без слов, v3 2D ситком (Саша), ошибка и перемотка",
+ "style": "2d_sitcom",
+ "palette": "fire",
+ "music": "tense",
+ "voice": "none",
+ "captions": false,
+ "hook": "",
+ "image_style": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting.",
+ "hero": "Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants.",
+ "scenes": [
+  {
+   "image": "assets/img/oilfire/s0.png",
+   "dur": 3.0,
+   "cam": "in",
+   "sfx": [
+    "pop"
+   ],
+   "text": ""
+  },
+  {
+   "image": "assets/img/oilfire/s1.png",
+   "dur": 3.0,
+   "cam": "pan",
+   "sfx": [
+    "notify"
+   ],
+   "text": ""
+  },
+  {
+   "image": "assets/img/oilfire/s2.png",
+   "dur": 2.6,
+   "cam": "in",
+   "sfx": [
+    "whoosh"
+   ],
+   "text": "",
+   "shake": true,
+   "flash": [
+    0.05
+   ]
+  },
+  {
+   "image": "assets/img/oilfire/s3.png",
+   "dur": 2.8,
+   "cam": "out",
+   "sfx": [
+    "scratch"
+   ],
+   "text": "",
+   "shake": true
+  },
+  {
+   "image": "assets/img/oilfire/s4.png",
+   "dur": 2.8,
+   "cam": "in",
+   "sfx": [
+    "riser"
+   ],
+   "text": ""
+  },
+  {
+   "image": "assets/img/oilfire/s5.png",
+   "dur": 2.4,
+   "cam": "in",
+   "sfx": [
+    "swish"
+   ],
+   "text": ""
+  },
+  {
+   "image": "assets/img/oilfire/s6.png",
+   "dur": 3.2,
+   "cam": "out",
+   "sfx": [
+    "boom"
+   ],
+   "text": "",
+   "shake": true,
+   "flash": [
+    0.0,
+    0.25
+   ]
+  },
+  {
+   "image": "assets/img/oilfire/s7.png",
+   "dur": 3.6,
+   "cam": "in",
+   "sfx": [
+    "boing"
+   ],
+   "text": ""
+  },
+  {
+   "image": "assets/img/oilfire/s8.png",
+   "dur": 4.2,
+   "cam": "in",
+   "sfx": [
+    "heart"
+   ],
+   "text": ""
+  },
+  {
+   "image": "assets/img/oilfire/s9.png",
+   "dur": 2.8,
+   "cam": "out",
+   "sfx": [
+    "glitch"
+   ],
+   "text": "",
+   "flash": [
+    0.0
+   ]
+  },
+  {
+   "image": "assets/img/oilfire/s10.png",
+   "dur": 2.8,
+   "cam": "in",
+   "sfx": [
+    "tick"
+   ],
+   "text": ""
+  },
+  {
+   "image": "assets/img/oilfire/s11.png",
+   "dur": 3.0,
+   "cam": "in",
+   "sfx": [
+    "swish"
+   ],
+   "text": ""
+  },
+  {
+   "image": "assets/img/oilfire/s12.png",
+   "dur": 3.2,
+   "cam": "out",
+   "sfx": [
+    "ding"
+   ],
+   "text": ""
+  },
+  {
+   "image": "assets/img/oilfire/s13.png",
+   "dur": 3.0,
+   "cam": "pan",
+   "sfx": [
+    "tick"
+   ],
+   "text": ""
+  },
+  {
+   "image": "assets/img/oilfire/s14.png",
+   "dur": 3.0,
+   "cam": "in",
+   "sfx": [
+    "cash"
+   ],
+   "text": ""
+  },
+  {
+   "image": "assets/img/oilfire/s15.png",
+   "dur": 4.4,
+   "sfx": [
+    "ding"
+   ],
+   "text": ""
+  }
+ ]
+}

@@ -2290,6 +2290,38 @@ V.breath = (e, lt, t) => { // breath-hold test, doodle FRONT view (head + chest)
     ctx.fillText(on ? m + ':' + String(ss).padStart(2, '0') : '0:00', e.tx ?? 0, e.ty ?? -440);
     if (on && t < s1) { ctx.save(); ctx.fillStyle = '#e0452b'; ctx.globalAlpha = .5 + .5 * Math.sin(t * 6); ctx.beginPath(); ctx.arc((e.tx ?? 0) - (e.tsize || 170) * 1.25, (e.ty ?? -440) - (e.tsize || 170) * .32, 16, 0, 7); ctx.fill(); ctx.restore(); } }
 };
+V.balance = (e, lt, t) => { // doodle balance test: stands on one leg (reuses jumprope oneleg). amp (sway, number or [[sec, v]]), eyes: open|shut (or [[sec, v]]), mood, sweat, fall + fallAt,
+  // wall: true (wall on the left to lean on), sensors: true three balance sensors around the figure: eye (ГЛАЗА), ear (УХО, inner ear with fluid), foot (СТОПЫ, pressure dots);
+  // off: ["eye"] (or [[sec, [...]]]) sensor greyed with red cross, hi: "ear" (or [[sec, name]]) sensor glows; ghost: true faint copies of the sway (how far the body drifts)
+  const amp = kfv(e.amp, 1, lt), eyes = kfv(e.eyes, 'open', lt), G = 260, sd2 = hash(e.id || 'bal');
+  if (e.wall) { ctx.save(); ctx.strokeStyle = T.line; ctx.lineWidth = 10; ctx.lineCap = 'round'; wobbleLine([[-290, -360], [-290, G + 8]], sd2 + 'w', t); ctx.stroke(); ctx.lineWidth = 5; ctx.strokeStyle = alphaCol(T.line, .45);
+    for (let r = 0; r < 9; r++) { const y = -340 + r * 66; ctx.beginPath(); ctx.moveTo(-290, y); ctx.lineTo(-360, y); ctx.stroke(); const x = -290 - (r % 2 ? 22 : 50); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 66); ctx.stroke(); } ctx.restore(); }
+  if (e.ghost) { ctx.save(); for (let k = 1; k <= 2; k++) { ctx.globalAlpha *= .22; const tt = t - k * .35; V.jumprope({ ...e, id: e.id, mode: 'oneleg', amp, eyes, timer: false, ground: false, sweat: false }, lt, tt); } ctx.restore(); }
+  V.jumprope({ ...e, mode: 'oneleg', amp, eyes, timer: false }, lt, t);
+  if (!e.sensors) return;
+  const off = kfv(e.off, [], lt) || [], hi = kfv(e.hi, '', lt);
+  const S = [{ k: 'eye', p: [-250, -330], to: [-14, -130], l: 'ГЛАЗА' }, { k: 'ear', p: [250, -330], to: [44, -122], l: 'УХО' }, { k: 'foot', p: [255, 120], to: [-30, 252], l: 'СТОПЫ' }];
+  ctx.save(); ctx.lineCap = 'round';
+  for (const s of S) {
+    const isOff = off.includes(s.k), isHi = hi === s.k, pop = clamp((lt - (S.indexOf(s) * .25)) / .3); if (pop <= 0) continue;
+    ctx.setLineDash([10, 14]); ctx.strokeStyle = alphaCol(T.line, isOff ? .25 : .6); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(s.p[0] + (s.to[0] - s.p[0]) * .3, s.p[1] + (s.to[1] - s.p[1]) * .3); ctx.lineTo(s.to[0], s.to[1]); ctx.stroke(); ctx.setLineDash([]);
+    ctx.save(); ctx.translate(s.p[0], s.p[1]); const sc = easeOut(pop) * (isHi ? 1.12 + .05 * Math.sin(t * 7) : 1); ctx.scale(sc, sc);
+    if (isHi) { ctx.fillStyle = alphaCol('#ffb21a', .35 + .2 * Math.sin(t * 7)); ctx.beginPath(); ctx.arc(0, 0, 98, 0, 7); ctx.fill(); }
+    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = T.line; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(0, 0, 76, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.lineWidth = 7;
+    if (s.k === 'eye') { ctx.beginPath(); ctx.moveTo(-48, 0); ctx.quadraticCurveTo(0, -42, 48, 0); ctx.quadraticCurveTo(0, 42, -48, 0); ctx.closePath(); ctx.fillStyle = '#fff'; ctx.fill(); ctx.stroke();
+      if (isOff) { ctx.beginPath(); ctx.moveTo(-48, 0); ctx.quadraticCurveTo(0, 30, 48, 0); ctx.stroke(); }
+      else { const lx = Math.sin(t * 1.7) * 8; ctx.fillStyle = '#2f6fd6'; ctx.beginPath(); ctx.arc(lx, 0, 18, 0, 7); ctx.fill(); ctx.fillStyle = T.line; ctx.beginPath(); ctx.arc(lx, 0, 8, 0, 7); ctx.fill(); } }
+    else if (s.k === 'ear') { ctx.beginPath(); ctx.arc(4, -6, 38, Math.PI * .85, Math.PI * 2.35); ctx.quadraticCurveTo(30, 40, 6, 46); ctx.stroke(); ctx.beginPath(); ctx.arc(6, -6, 18, Math.PI, Math.PI * 2.2); ctx.stroke();
+      const lvl = Math.sin(t * 2.6) * 8 * amp; ctx.fillStyle = alphaCol('#2f6fd6', .8); ctx.beginPath(); ctx.ellipse(-8, 22 + lvl * .3, 12, 7, lvl * .04, 0, 7); ctx.fill(); }
+    else { ctx.save(); ctx.rotate(-.25); ctx.beginPath(); ctx.ellipse(0, 10, 26, 48, 0, 0, 7); ctx.fillStyle = '#f6d2b0'; ctx.fill(); ctx.stroke(); for (let q = 0; q < 5; q++) { ctx.beginPath(); ctx.arc(-20 + q * 10, -46 + Math.abs(q - 1) * 3, 6 - Math.abs(q - 1) * .6, 0, 7); ctx.fill(); ctx.stroke(); }
+      if (!isOff) for (let q = 0; q < 4; q++) { const a = .4 + .6 * Math.abs(Math.sin(t * 4 + q * 1.3)); ctx.fillStyle = alphaCol('#e0452b', a); ctx.beginPath(); ctx.arc(q % 2 ? 9 : -9, -12 + q * 16, 7, 0, 7); ctx.fill(); } ctx.restore(); }
+    if (isOff) { ctx.fillStyle = alphaCol('#7d7a86', .45); ctx.beginPath(); ctx.arc(0, 0, 72, 0, 7); ctx.fill(); dCross([0, 0], 42); }
+    font('Hand', 44); ctx.textAlign = 'center'; ctx.fillStyle = isOff ? alphaCol(T.line, .45) : isHi ? '#e0452b' : T.line; ctx.fillText(s.l, 0, 128);
+    ctx.restore();
+  }
+  ctx.restore();
+};
 function drawSet(s, t) {
   const k = s.set; if (!k) return; const light = D.theme === 'light' || D.theme === 'doodle';
   if (k === 'space') {
