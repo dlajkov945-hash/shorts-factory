@@ -277,7 +277,7 @@ V.door = (e, lt, t) => {
 };
 V.bignum = (e, lt, t) => {
   const k = easeOut(lt / (e.dur || 1.4)), v = lerp(e.from || 0, e.to, k);
-  const s = (e.fmt === 'raw' ? String(Math.round(v)) : Math.round(v).toLocaleString('ru-RU').replace(/,/g, ' ')) + (e.suffix || '');
+  const s = (e.fmt === '1' ? v.toFixed(1).replace('.', ',') : e.fmt === 'raw' ? String(Math.round(v)) : Math.round(v).toLocaleString('ru-RU').replace(/,/g, ' ')) + (e.suffix || '');
   font(e.font || (D.theme === 'neon' ? 'Unb' : 'IDB'), e.size || 220, 800); ctx.textAlign = 'center';
   ctx.fillStyle = e.color || T.acc; if (D.theme !== 'light') glow(alphaCol(e.color || T.acc, .55), 60);
   ctx.fillText((e.prefix || '') + s, 0, 60); noGlow();
@@ -2484,6 +2484,108 @@ V.pen = (e, lt, t) => { // ballpoint pen (light theme). mode pen (default): hori
   font('IDX', 44); ctx.fillStyle = '#8a8378'; ctx.textAlign = 'center'; ctx.fillText(block ? 'ДЫРКА ЗАКЛЕЕНА' : 'ВОЗДУХ', 200, -300);
   markBadge(e, lt, 330, -260); ctx.restore();
 };
+V.lungs = (e, lt, t) => { // neon lungs that breathe. bpm (breaths/min, 14; number or [[sec, v]]), pace: [inSec, outSec] fixed rhythm instead of bpm (e.g. [5, 5]) + paceLabel: true (ВДОХ / ВЫДОХ under the lungs with a seconds count),
+  // count: true counter "×N" of finished breaths (n0, cx, cy, csize), ring: true countdown ring (ringAt, len 30, rx, ry, rr) with "СТОП" at the end, ticks shown as dots on the ring,
+  // air: true (particles flow in on inhale, out on exhale), fast: true (red tint, jittery), color, hot. Put at y 0.47, s 1.15 (with ring y 0.55, ry -330, rr 115).
+  const c = e.color || T.acc, c2 = e.color2 || T.acc2, hot = e.hot || '#ff2b55', sd = hash(e.id || 'lg');
+  let ph, bIdx; // ph 0..1 inside one breath: 0..ri inhale, ri..1 exhale
+  let ri = .42;
+  if (e.pace) { const [pi, po] = e.pace, per = pi + po; ri = pi / per; const tt = Math.max(0, lt - (e.paceAt || 0)); ph = (tt % per) / per; bIdx = Math.floor(tt / per); }
+  else { const bpm = kfv(e.bpm, 14, lt), per = 60 / bpm; const tt = Math.max(0, lt - (e.countAt || 0)); ph = (tt % per) / per; bIdx = Math.floor(tt / per); }
+  const inh = ph < ri ? easeIO(ph / ri) : 1 - easeIO((ph - ri) / (1 - ri)); // 0 empty .. 1 full
+  const fast = e.fast ? 1 : 0, lc = fast ? hot : c;
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (e.fast) ctx.translate(Math.sin(t * 47) * 3, Math.cos(t * 39) * 3);
+  // trachea + bronchi
+  ctx.strokeStyle = c2; ctx.lineWidth = 12; glow(alphaCol(c2, .9), 26);
+  ctx.beginPath(); ctx.moveTo(0, -330); ctx.lineTo(0, -110); ctx.moveTo(0, -110); ctx.quadraticCurveTo(-30, -80, -95, -60); ctx.moveTo(0, -110); ctx.quadraticCurveTo(30, -80, 95, -60); ctx.stroke();
+  ctx.lineWidth = 5; for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.moveTo(-16, -310 + k * 34); ctx.lineTo(16, -310 + k * 34); ctx.stroke(); }
+  noGlow();
+  // lungs
+  const s = .86 + .2 * inh;
+  for (const sg of [-1, 1]) {
+    ctx.save(); ctx.translate(sg * 40, -90); ctx.scale(sg * s, s);
+    ctx.beginPath(); ctx.moveTo(30, -20); ctx.bezierCurveTo(60, -170, 210, -150, 245, 40); ctx.bezierCurveTo(275, 200, 260, 330, 170, 350); ctx.bezierCurveTo(90, 365, 40, 330, 45, 250);
+    ctx.bezierCurveTo(70, 200, 20, 170, 40, 120); ctx.closePath();
+    const g = ctx.createLinearGradient(0, 360, 0, -150); g.addColorStop(0, alphaCol(lc, .15 + .45 * inh)); g.addColorStop(clamp(inh * .95 + .02), alphaCol(lc, .08 + .3 * inh)); g.addColorStop(1, alphaCol(lc, .03));
+    ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = lc; ctx.lineWidth = 9; glow(alphaCol(lc, .9), 30 + 30 * inh); ctx.stroke(); noGlow();
+    ctx.strokeStyle = alphaCol(c2, .55); ctx.lineWidth = 4; // inner branches
+    for (const [a, b, d] of [[55, -40, [[110, 60], [170, 30]]], [55, -40, [[120, 150], [190, 170]]], [55, -40, [[100, 240], [150, 300]]]]) { ctx.beginPath(); ctx.moveTo(a, b); for (const p of d) ctx.lineTo(p[0], p[1]); ctx.stroke(); }
+    ctx.restore();
+  }
+  // air particles
+  if (e.air !== false) { const goingIn = ph < ri; for (let q = 0; q < 10; q++) { const r0 = rng(sd + 'a' + q), f = ((ph < ri ? ph / ri : (ph - ri) / (1 - ri)) + r0()) % 1;
+      const y = goingIn ? -460 + f * 330 : -130 - f * 330, x = (r0() - .5) * 60; ctx.globalAlpha = Math.sin(f * Math.PI) * .9;
+      ctx.fillStyle = goingIn ? c : '#b9b4d6'; glow(alphaCol(goingIn ? c : '#ffffff', .8), 14); ctx.beginPath(); ctx.arc(x, y, 7 + r0() * 5, 0, 7); ctx.fill(); noGlow(); ctx.globalAlpha = 1; } }
+  if (e.pace && e.paceLabel !== false) { const [pi, po] = e.pace, per = pi + po, inPh = ph < ri, secIn = inPh ? ph * per : ph * per - pi, left = Math.ceil((inPh ? pi : po) - secIn - 1e-6);
+    font('Unb', 74, 800); ctx.textAlign = 'center'; ctx.fillStyle = inPh ? c : c2; glow(alphaCol(inPh ? c : c2, .8), 30); ctx.fillText((inPh ? 'ВДОХ ' : 'ВЫДОХ ') + left, 0, e.ly ?? 380); noGlow(); }
+  if (e.count) { const n = (e.n0 || 0) + Math.max(0, bIdx); font('Unb', e.csize || 120, 800); ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff'; glow(alphaCol(c, .8), 30); ctx.fillText('×' + n, e.cx ?? 330, e.cy ?? -330); noGlow(); }
+  if (e.ring) { const at = e.ringAt || 0, len = e.len || 30, el = lt - at, R = e.rr || 120, rx = e.rx ?? 0, ry = e.ry ?? -470;
+    if (el > -0.01) { const left = Math.max(0, len - el), fr = left / len, done = left <= 0;
+      ctx.strokeStyle = alphaCol(c, .18); ctx.lineWidth = 22; ctx.beginPath(); ctx.arc(rx, ry, R, 0, 7); ctx.stroke();
+      ctx.strokeStyle = done ? hot : left <= 5 ? '#ffb21a' : c; glow(alphaCol(done ? hot : c, .9), 30); ctx.beginPath(); ctx.arc(rx, ry, R, -Math.PI / 2, -Math.PI / 2 + fr * Math.PI * 2); ctx.stroke(); noGlow();
+      font('Unb', done ? 70 : 120, 800); ctx.textAlign = 'center'; ctx.fillStyle = done ? hot : '#ffffff'; ctx.fillText(done ? 'СТОП' : String(Math.ceil(left - 1e-6)), rx, ry + (done ? 26 : 43)); } }
+  ctx.restore(); ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+};
+function walnutShell(r, sd, t, open) { // whole walnut (or one half when open) centered 0,0, radius r
+  ctx.save(); ctx.fillStyle = '#c99a5b'; ctx.strokeStyle = T.line; ctx.lineWidth = 9;
+  ctx.beginPath(); ctx.ellipse(0, 0, r * .92, r, 0, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = alphaCol('#6b4520', .75); ctx.lineWidth = 5; const R = rng(sd);
+  for (let k = 0; k < 9; k++) { const a = R() * 6.28, rr0 = r * (.25 + R() * .5); ctx.beginPath(); ctx.moveTo(Math.cos(a) * rr0, Math.sin(a) * rr0);
+    for (let j = 1; j < 4; j++) ctx.lineTo(Math.cos(a + j * .35) * rr0 * (1 + (R() - .5) * .3), Math.sin(a + j * .35) * rr0 * (1 + (R() - .5) * .3)); ctx.stroke(); }
+  if (!open) { ctx.strokeStyle = T.line; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(0, -r); ctx.quadraticCurveTo(r * .1, 0, 0, r); ctx.stroke(); }
+  ctx.restore();
+}
+function walnutKernel(r, sd, t) { // brain-like kernel half, centered
+  ctx.save(); ctx.fillStyle = '#e8c48a'; ctx.strokeStyle = T.line; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.ellipse(0, 0, r * .8, r * .88, 0, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = '#9a6a35'; ctx.lineWidth = 6; ctx.lineCap = 'round'; const R = rng(sd);
+  ctx.beginPath(); ctx.moveTo(0, -r * .85); ctx.lineTo(0, r * .85); ctx.stroke();
+  for (const sg of [-1, 1]) for (let k = 0; k < 5; k++) { const y = -r * .62 + k * r * .3; ctx.beginPath(); ctx.moveTo(sg * r * .1, y);
+    ctx.bezierCurveTo(sg * r * .3, y - r * .14 * (R() + .4), sg * r * .45, y + r * .14 * (R() + .4), sg * r * .68 * (1 - Math.abs(k - 2) * .12), y - r * .05); ctx.stroke(); }
+  ctx.restore();
+}
+V.walnut = (e, lt, t) => { // doodle walnut. mode "nut" (default): crack 0..1 or [[sec, v]] (shell splits, halves fly apart, brain-like kernel shows; crackAt sec → "КРАК!" burst + jump),
+  // brain: 0..1 or [[sec, v]] (pink doodle brain appears on the right with "≈"), r (radius 170). mode "pile": a palm with nuts falling one by one: n (or [[sec, n]]), every (sec between nuts 0.35, start sec),
+  // count: true "×N" counter (cx, cy), too: true (pile overflows, plate turns red), kcal: "185 ккал" label under the palm (kcalAt / kcalAt_on). mark + markAt (shared badge). Put nut at y 0.42, s 1.15; pile at y 0.45, s 1.0.
+  const sd = hash(e.id || 'wn'), r = e.r || 170;
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if ((e.mode || 'nut') === 'nut') {
+    const cr = clamp(kfv(e.crack, 0, lt)), br = clamp(kfv(e.brain, 0, lt));
+    const bk = br > 0 ? easeIO(br) : 0, shiftX = -230 * bk; ctx.translate(shiftX, 0); ctx.scale(1 - .3 * bk, 1 - .3 * bk);
+    const jump = e.crackAt !== undefined && lt > e.crackAt && lt < e.crackAt + .35 ? Math.sin((lt - e.crackAt) / .35 * Math.PI) * 30 : 0;
+    ctx.translate(0, -jump);
+    if (cr < .05) { ctx.save(); ctx.rotate(Math.sin(t * 2) * .04); walnutShell(r, sd, t, false); ctx.restore(); }
+    else { const sp = easeOut(cr) * r * 1.15;
+      ctx.save(); ctx.translate(-sp, 30 * cr); ctx.rotate(-.5 * cr); walnutShell(r, sd + 1, t, true); ctx.translate(0, 0); ctx.scale(.86, .86); walnutKernel(r, sd + 3, t); ctx.restore();
+      ctx.save(); ctx.translate(sp, 30 * cr); ctx.rotate(.5 * cr); walnutShell(r, sd + 2, t, true); ctx.scale(.86, .86); walnutKernel(r, sd + 4, t); ctx.restore(); }
+    if (e.crackAt !== undefined && lt > e.crackAt && lt < e.crackAt + .9) { const k = (lt - e.crackAt) / .9; ctx.save(); ctx.globalAlpha = 1 - k; ctx.translate(0, -r - 80 - k * 60); ctx.rotate(-.12); ctx.scale(.8 + k * .4, .8 + k * .4);
+      font('Hand', 110); ctx.textAlign = 'center'; ctx.fillStyle = '#e0452b'; ctx.fillText('КРАК!', 0, 0); ctx.restore();
+      ctx.save(); ctx.strokeStyle = alphaCol('#e0452b', 1 - k); ctx.lineWidth = 8; for (let q = 0; q < 8; q++) { const a = q / 8 * 6.28; ctx.beginPath(); ctx.moveTo(Math.cos(a) * (r + 20 + k * 40), Math.sin(a) * (r + 20 + k * 40)); ctx.lineTo(Math.cos(a) * (r + 60 + k * 60), Math.sin(a) * (r + 60 + k * 60)); ctx.stroke(); } ctx.restore(); }
+    if (br > 0) { ctx.save(); ctx.setTransform(ctx.getTransform().scale(1 / (1 - .3 * bk), 1 / (1 - .3 * bk))); ctx.translate(-shiftX + 140, 0); ctx.globalAlpha = clamp(br * 2); const bs = .3 + .7 * spring(br * 1.2);
+      font('Hand', 120); ctx.textAlign = 'center'; ctx.fillStyle = T.line; ctx.fillText('≈', -95 - shiftX * 0, 40);
+      ctx.translate(90, 0); ctx.scale(bs * .85, bs * .85); ctx.fillStyle = '#f7a8c0'; ctx.strokeStyle = T.line; ctx.lineWidth = 9;
+      ctx.beginPath(); ctx.ellipse(0, -10, 150, 120, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.ellipse(30, 115, 45, 30, .3, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#c45a7c'; ctx.lineWidth = 6; const R = rng(sd + 'b'); ctx.beginPath(); ctx.moveTo(-10, -125); ctx.quadraticCurveTo(10, -10, -10, 100); ctx.stroke();
+      for (let k = 0; k < 7; k++) { const x = -120 + R() * 240, y = -80 + R() * 130; ctx.beginPath(); ctx.moveTo(x, y); ctx.bezierCurveTo(x + 20, y - 30, x + 40, y + 30, x + 60, y); ctx.stroke(); }
+      ctx.restore(); }
+  } else { // pile on a palm
+    const every = e.every || .35, start = e.start || 0, nMax = typeof e.n === 'number' ? e.n : kfv(e.n, 7, lt), too = e.too ? 1 : 0;
+    const shown = Math.min(nMax, Math.max(0, Math.floor((lt - start) / every) + 1));
+    // palm (open hand from below)
+    ctx.save(); ctx.fillStyle = '#ffd9b8'; ctx.strokeStyle = T.line; ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.moveTo(-300, 60); ctx.quadraticCurveTo(-320, 220, -150, 260); ctx.lineTo(150, 260); ctx.quadraticCurveTo(320, 220, 300, 60); ctx.quadraticCurveTo(0, 130, -300, 60); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-120, 260); ctx.lineTo(-110, 420); ctx.moveTo(120, 260); ctx.lineTo(110, 420); ctx.stroke(); ctx.restore();
+    const R = rng(sd + 'p'); const pos = []; for (let q = 0; q < 40; q++) { const row = q < 4 ? 0 : q < 7 ? 1 : q < 9 ? 2 : 3 + Math.floor((q - 9) / 4); const inRow = q < 4 ? q : q < 7 ? q - 4 : q < 9 ? q - 7 : (q - 9) % 4;
+      const cnt = row === 0 ? 4 : row === 1 ? 3 : row === 2 ? 2 : 4; pos.push([(inRow - (cnt - 1) / 2) * 120 + (R() - .5) * 20, 40 - row * 85 + (R() - .5) * 10, (R() - .5) * 1.2]); }
+    for (let q = 0; q < shown; q++) { const d = lt - start - q * every, fall = clamp(d / .3), p = pos[q % pos.length];
+      ctx.save(); ctx.translate(p[0], p[1] - (1 - easeOut(fall)) * 700 - (q >= 40 ? 0 : 0)); ctx.rotate(p[2]); walnutShell(62, sd + q, t, false); ctx.restore(); }
+    if (e.count) { font('Hand', e.csize || 130); ctx.textAlign = 'center'; ctx.fillStyle = too ? '#e0452b' : T.line; ctx.fillText('×' + shown, e.cx ?? 0, e.cy ?? -440); }
+    if (e.kcal && lt >= (e.kcalAt || 0)) { const k = spring(lt - (e.kcalAt || 0)); ctx.save(); ctx.translate(0, e.ky ?? 340); ctx.scale(k, k); font('Hand', 76); const w = textW(e.kcal) + 60;
+      ctx.fillStyle = too ? '#e0452b' : '#ffffff'; ctx.strokeStyle = T.line; ctx.lineWidth = 7; rr(-w / 2, -60, w, 92, 20); ctx.fill(); ctx.stroke(); ctx.fillStyle = too ? '#ffffff' : T.line; ctx.textAlign = 'center'; ctx.fillText(e.kcal, 0, 10); ctx.restore(); }
+  }
+  markBadge(e, lt, 300, -300); ctx.restore(); ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+};
 function drawSet(s, t) {
   const k = s.set; if (!k) return; const light = D.theme === 'light' || D.theme === 'doodle';
   if (k === 'space') {
@@ -2561,7 +2663,7 @@ function captions(t) {
   if (!CH.length || D.captions === false || D.captions === 'none' || D.captions === 'off') return;
   const cs = SC[sceneAt(t)]; if ((cs.els || []).some((e) => e.v === 'text' && !e.keepCaps && t >= cs.t0 + (e._at ?? e.at ?? 0))) return;
   let ci = -1; for (let k = 0; k < CH.length; k++) if (t >= CH[k][0].t0 - .06) ci = k;
-  if (ci < 0) return; const c = CH[ci], end = (CH[ci + 1] ? CH[ci + 1][0].t0 - .06 : c[c.length - 1].t1 + .6);
+  if (ci < 0) return; const c = CH[ci], end = Math.min(CH[ci + 1] ? CH[ci + 1][0].t0 - .06 : 1e9, c[c.length - 1].t1 + (CH[ci + 1] ? 1.2 : .6)); // long pauses (tests) hide the caption
   if (t > end) return;
   const lt = t - c[0].t0 + .06, k = spring(lt, 16, 9), sc = .7 + .3 * k;
   const y = (SC[sceneAt(t)].capY || T.capY);
