@@ -2586,6 +2586,185 @@ V.walnut = (e, lt, t) => { // doodle walnut. mode "nut" (default): crack 0..1 or
   }
   markBadge(e, lt, 300, -300); ctx.restore(); ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
 };
+// ---------------------------------------------------------------- 12.12: eye age test + toothpaste eye mark
+const INKC = () => (D.theme === 'light' ? '#1d1a22' : T.line);
+V.eyechart = (e, lt, t) => { // doodle eye-test card the viewer reads on THEIR screen: rows of letters shrinking.
+  // blur 0..1 or [[sec, v]] (letters go soft; only for demo scenes, never during the real test), rows (7), w (820), h (760),
+  // timer: true ring countdown above the card (t0 = seconds already elapsed at scene start, limit 20, last 5 sec red; ty, tr),
+  // done: true (ring full green «СТОП»). Put y 0.44, s 1.0.
+  const w = e.w || 820, h = e.h || 760, rows = e.rows || 7, blur = clamp(kfv(e.blur, 0, lt));
+  const sizes = [118, 86, 64, 48, 36, 27, 20, 15].slice(0, rows);
+  const R = rng(hash(e.seed || 'eyechart')), AB = 'ШБМНКЫВХАРОСЕД';
+  ctx.save(); ctx.lineJoin = 'round';
+  ctx.fillStyle = 'rgba(0,0,0,0.10)'; rr(-w / 2 + 12, -h / 2 + 16, w, h, 34); ctx.fill();
+  ctx.fillStyle = '#ffffff'; ctx.strokeStyle = INKC(); ctx.lineWidth = 8; rr(-w / 2, -h / 2, w, h, 34); ctx.fill(); ctx.stroke();
+  if (blur > 0) ctx.filter = `blur(${(blur * 9).toFixed(1)}px)`;
+  let y = -h / 2 + 40; ctx.fillStyle = '#16130f'; ctx.textAlign = 'center';
+  for (let r = 0; r < rows; r++) { const sz = sizes[r], n = Math.min(9, 3 + r); let s = ''; for (let k = 0; k < n; k++) s += AB[Math.floor(R() * AB.length)] + (k < n - 1 ? ' ' : '');
+    y += sz * 1.22 + (r ? 18 : 0); font('IDB', sz); ctx.fillText(s, 0, y); }
+  ctx.filter = 'none';
+  if (e.timer) { const lim = e.limit || 20, el = (e.t0 || 0) + lt, rem = Math.max(0, lim - el), done = e.done || rem <= 0;
+    const ty = e.ty ?? (-h / 2 - 150), tr = e.tr || 110, red = !done && rem <= 5;
+    ctx.save(); ctx.translate(0, ty); ctx.fillStyle = '#fbf7ee'; ctx.strokeStyle = INKC(); ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(0, 0, tr, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = done ? '#18b85a' : red ? '#e0452b' : '#2f6fd6'; ctx.lineWidth = 20; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(0, 0, tr - 22, -Math.PI / 2, -Math.PI / 2 + 6.283 * (done ? 1 : rem / lim)); ctx.stroke();
+    const pulse = red ? 1 + .08 * Math.max(0, Math.sin((rem % 1) * Math.PI)) : 1; ctx.scale(pulse, pulse);
+    ctx.fillStyle = done ? '#18b85a' : red ? '#e0452b' : INKC(); ctx.textAlign = 'center';
+    if (done) { font('Hand', 72, 700); ctx.fillText('СТОП', 0, 24); } else { font('IDB', 96); ctx.fillText(String(Math.ceil(rem)), 0, 34); }
+    ctx.restore(); }
+  ctx.restore();
+};
+function eyeHead(mood) { // doodle head in profile facing right, eye at (40, -20)
+  ctx.fillStyle = '#ffd9b8'; ctx.strokeStyle = INKC(); ctx.lineWidth = 9;
+  ctx.beginPath(); ctx.moveTo(-110, 120); ctx.bezierCurveTo(-150, 40, -150, -120, -40, -150); ctx.bezierCurveTo(60, -170, 110, -100, 100, -40);
+  ctx.lineTo(132, 10); ctx.lineTo(102, 22); ctx.quadraticCurveTo(110, 60, 90, 80); ctx.quadraticCurveTo(60, 110, 20, 105); ctx.lineTo(10, 150); ctx.lineTo(-90, 150); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = INKC(); ctx.beginPath(); ctx.moveTo(-40, -150); ctx.bezierCurveTo(-150, -130, -150, 0, -112, 40); ctx.quadraticCurveTo(-60, -60, 40, -120); ctx.closePath(); ctx.fill();
+  if (mood === 'squint') { ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(25, -22); ctx.lineTo(62, -18); ctx.stroke(); ctx.beginPath(); ctx.moveTo(22, -48); ctx.lineTo(60, -40); ctx.stroke(); }
+  else { ctx.beginPath(); ctx.arc(45, -22, 11, 0, 7); ctx.fill(); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(25, -52); ctx.lineTo(62, -46); ctx.stroke(); }
+  ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(60, 70); ctx.quadraticCurveTo(75, 76, 88, 68); ctx.stroke();
+}
+V.eyedist = (e, lt, t) => { // doodle side view: head (left) + phone held at distance d cm (number or [[sec, cm]]), arm from below.
+  // np: near point cm (letters on the phone blur when d < np, bubble shows sharp/blurry «АБВ»), ruler: true (cm ruler + «N см»),
+  // palms: N or [[sec, N]] (palm icons laid between eye and phone, 1 palm = 10 cm, label «≈ N ладони»), mood: squint. px per cm: k (11). Put y 0.42, s 1.0.
+  const k = e.k || 10, d = kfv(e.d, 30, lt), hx = -280, ex = hx + 45, px = ex + d * k, py = -22;
+  const dmax = Array.isArray(e.d) ? Math.max(...e.d.map(q => q[1])) : (e.d ?? 30), pmax = Array.isArray(e.palms) ? Math.max(...e.palms.map(q => q[1])) : (e.palms || 0);
+  const span = Math.max(dmax, pmax * 10, e.ruler ? dmax + 8 : 0);
+  ctx.save(); ctx.translate(-((hx - 150) + (ex + span * k + 60)) / 2, 0); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.save(); ctx.translate(hx, 0); eyeHead(e.mood || (e.np && d < e.np ? 'squint' : '')); ctx.restore();
+  // arm from shoulder to phone
+  ctx.strokeStyle = INKC(); ctx.lineWidth = 34; ctx.beginPath(); ctx.moveTo(hx - 40, 170); ctx.quadraticCurveTo((hx + px) / 2, 260, px - 10, py + 90); ctx.stroke();
+  ctx.strokeStyle = '#ffd9b8'; ctx.lineWidth = 22; ctx.stroke();
+  // phone side view
+  ctx.fillStyle = '#2a2622'; rr(px - 14, py - 120, 28, 240, 10); ctx.fill(); ctx.fillStyle = '#6fd0ff'; rr(px - 18, py - 110, 6, 220, 3); ctx.fill();
+  ctx.fillStyle = '#ffd9b8'; ctx.strokeStyle = INKC(); ctx.lineWidth = 6; ctx.beginPath(); ctx.ellipse(px + 4, py + 80, 30, 40, 0, 0, 7); ctx.fill(); ctx.stroke();
+  // sight line
+  ctx.setLineDash([14, 14]); ctx.strokeStyle = alphaCol('#2f6fd6', .7); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(ex + 20, py); ctx.lineTo(px - 22, py); ctx.stroke(); ctx.setLineDash([]);
+  // bubble with letters (sharp or blurry)
+  if (e.np) { const bl = clamp((e.np - d) / 4); ctx.save(); ctx.translate(Math.min(px, 210), -260); ctx.fillStyle = '#fff'; ctx.strokeStyle = INKC(); ctx.lineWidth = 7; rr(-140, -70, 280, 120, 26); ctx.fill(); ctx.stroke();
+    if (bl > 0) ctx.filter = `blur(${(bl * 7).toFixed(1)}px)`; font('IDB', 74); ctx.textAlign = 'center'; ctx.fillStyle = INKC(); ctx.fillText('АБВ', 0, 18); ctx.filter = 'none';
+    ctx.fillStyle = bl > .5 ? '#e0452b' : '#18b85a'; ctx.beginPath(); ctx.arc(130, -60, 26, 0, 7); ctx.fill(); ctx.restore(); }
+  if (e.ruler) { const ry = 440; ctx.fillStyle = '#ffe07a'; ctx.strokeStyle = INKC(); ctx.lineWidth = 6; rr(ex - 10, ry - 34, Math.max(60, d * k + 20), 68, 10); ctx.fill(); ctx.stroke();
+    ctx.lineWidth = 4; for (let c = 0; c <= d; c += 1) { const x = ex + c * k, L = c % 10 === 0 ? 30 : c % 5 === 0 ? 20 : 10; ctx.beginPath(); ctx.moveTo(x, ry - 34); ctx.lineTo(x, ry - 34 + L); ctx.stroke(); }
+    font('Hand', 76, 700); ctx.textAlign = 'center'; ctx.fillStyle = INKC(); ctx.fillText(Math.round(d) + ' см', ex + d * k / 2 + (d < 15 ? 90 : 0), ry + 100); }
+  const pv = kfv(e.palms, 0, lt);
+  if (pv > 0) { const full = Math.floor(pv + 1e-6), frac = pv - full, pw = 10 * k;
+    for (let q = 0; q < Math.ceil(pv - 1e-6); q++) { const part = q < full ? 1 : frac; ctx.save(); ctx.translate(ex + q * pw + pw / 2, py + 170); ctx.beginPath(); ctx.rect(-pw / 2, -200, pw * part, 400); ctx.clip();
+      ctx.fillStyle = q % 2 ? '#ffc79c' : '#ffd9b8'; ctx.strokeStyle = INKC(); ctx.lineWidth = 6; rr(-pw / 2 + 4, -70, pw - 8, 140, 30); ctx.fill(); ctx.stroke();
+      for (let f = 0; f < 3; f++) { ctx.beginPath(); ctx.moveTo(-pw / 2 + 18, -36 + f * 36); ctx.lineTo(pw / 2 - 18, -36 + f * 36); ctx.stroke(); } ctx.restore(); }
+    const lbl = pv <= 1.01 ? '1 ладонь' : pv < 1.9 ? '1,5 ладони' : pv < 4.5 ? '≈ ' + (Math.round(pv * 2) / 2).toString().replace('.', ',') + ' ладони' : 'вытянутая рука';
+    font('Hand', 80, 700); ctx.textAlign = 'center'; ctx.fillStyle = '#e0452b'; ctx.fillText(e.label || lbl, Math.max(-200, ex + pv * pw / 2), py + 310); }
+  markBadge(e, lt, 300, -300); ctx.restore();
+};
+V.eyelens = (e, lt, t) => { // doodle eye cross-section: lens (thick 0..1 or [[sec, v]]: 1 round young lens, 0 flat old lens),
+  // rays from a near object on the left focus: on the retina when focus 1 (green dot), behind it when 0 (red smear). age: label under («20 лет»). Put y 0.42, s 1.0.
+  const th = clamp(kfv(e.thick, 1, lt)), fo = clamp(kfv(e.focus, th, lt)), R0 = 260;
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.fillStyle = '#ffffff'; ctx.strokeStyle = INKC(); ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(60, 0, R0, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = '#e0452b'; ctx.lineWidth = 14; ctx.beginPath(); ctx.arc(60, 0, R0 - 12, -1.1, 1.1); ctx.stroke(); // retina
+  ctx.fillStyle = '#7fb3e8'; ctx.beginPath(); ctx.ellipse(-190, 0, 40, 120, 0, 0, 7); ctx.fill(); // cornera bulge
+  ctx.strokeStyle = INKC(); ctx.lineWidth = 8; ctx.beginPath(); ctx.ellipse(-190, 0, 40, 120, 0, Math.PI * .5, Math.PI * 1.5); ctx.stroke();
+  const lw = 28 + 52 * th, wob = Math.sin(t * 3) * 3 * th;
+  ctx.fillStyle = th > .5 ? '#bfe6ff' : '#e8d7a0'; ctx.strokeStyle = INKC(); ctx.lineWidth = 8; ctx.beginPath(); ctx.ellipse(-110, 0, lw + wob, 130, 0, 0, 7); ctx.fill(); ctx.stroke();
+  // object and rays
+  const ox = -470; ctx.fillStyle = '#2a2622'; rr(ox - 12, -90, 24, 180, 8); ctx.fill();
+  const fx = 60 + R0 - 14 + (1 - fo) * 170, col = fo > .8 ? '#18b85a' : '#e0452b';
+  ctx.strokeStyle = alphaCol('#e8a317', .95); ctx.lineWidth = 6;
+  for (const yy of [-80, -40, 40, 80]) { ctx.beginPath(); ctx.moveTo(ox + 14, 0); ctx.lineTo(-110, yy); ctx.lineTo(fx, 0); ctx.stroke(); }
+  ctx.save(); ctx.beginPath(); ctx.arc(60, 0, R0 - 6, 0, 7); ctx.clip(); ctx.restore();
+  ctx.fillStyle = col; if (fo > .8) { ctx.beginPath(); ctx.arc(60 + R0 - 14, 0, 18, 0, 7); ctx.fill(); } else { ctx.globalAlpha = .7; ctx.beginPath(); ctx.ellipse(60 + R0 - 14, 0, 16, 40 + 60 * (1 - fo), 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
+  if (e.age) { font('Hand', 84, 700); ctx.textAlign = 'center'; ctx.fillStyle = INKC(); ctx.fillText(typeof e.age === 'string' ? e.age : kfv(e.age, '', lt), 60, R0 + 120); }
+  markBadge(e, lt, 300, -300); ctx.restore();
+};
+function pasteTube(len, col, mark, opts = {}) { // horizontal toothpaste tube centered at 0,0: cap on the left, crimped end on the right, mark square near crimp
+  const L = len, hh = 120; ctx.save(); ctx.lineJoin = 'round';
+  ctx.fillStyle = '#f2f2f2'; ctx.strokeStyle = INKC(); ctx.lineWidth = 8; rr(-L / 2 - 90, -60, 100, 120, 18); ctx.fill(); ctx.stroke(); // cap
+  ctx.beginPath(); ctx.moveTo(-L / 2, -hh * .62); ctx.quadraticCurveTo(-L / 2 + 60, -hh, -L / 2 + 140, -hh); ctx.lineTo(L / 2 - 40, -hh * .9); ctx.lineTo(L / 2 - 40, hh * .9); ctx.lineTo(-L / 2 + 140, hh); ctx.quadraticCurveTo(-L / 2 + 60, hh, -L / 2, hh * .62); ctx.closePath();
+  const g = ctx.createLinearGradient(0, -hh, 0, hh); g.addColorStop(0, col.body2 || '#ffffff'); g.addColorStop(.5, col.body || '#f4f7fb'); g.addColorStop(1, col.body3 || '#c9d3df'); ctx.fillStyle = g; ctx.fill(); ctx.stroke();
+  ctx.fillStyle = col.stripe || '#2f6fd6'; ctx.beginPath(); ctx.moveTo(-L / 2 + 150, -40); ctx.lineTo(L / 2 - 120, -40); ctx.lineTo(L / 2 - 120, 40); ctx.lineTo(-L / 2 + 150, 40); ctx.closePath(); ctx.fill();
+  font('IDB', 54); ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff'; ctx.fillText(col.brand || 'ПАСТА', -40, 19);
+  ctx.fillStyle = col.crimp || '#e8edf3'; ctx.strokeStyle = INKC(); ctx.lineWidth = 8; rr(L / 2 - 50, -hh * .95, 100, hh * 1.9, 6); ctx.fill(); ctx.stroke(); // crimp
+  ctx.lineWidth = 4; for (let q = 0; q < 6; q++) { const x = L / 2 - 30 + q * 14; ctx.beginPath(); ctx.moveTo(x, -hh * .95); ctx.lineTo(x, hh * .95); ctx.stroke(); }
+  if (mark) { ctx.fillStyle = mark; ctx.fillRect(L / 2 - 108, hh * .5, 46, 46); }
+  if (opts.text) { ctx.fillStyle = alphaCol('#2a2622', .55); for (let q = 0; q < 4; q++) { ctx.fillRect(-L / 2 + 160, 58 + q * 14, 380 - q * 40, 6); } }
+  ctx.restore(); return { mx: L / 2 - 85, my: hh * .5 + 23 };
+}
+V.tube = (e, lt, t) => { // light/doodle toothpaste tube lying horizontally. sq: color of the square (or [[sec, color]] cycling), len (760),
+  // hl: true + hlAt (pulsing ring around the square), zoom 0..1 or [[sec, v]] (camera pushes into the square), dark: true (dark tube, light mark),
+  // text: true (small ingredient lines on the tube), lens: true + lensAt (magnifier over the ingredient lines «СОСТАВ»), mark2 + markAt (badge). Put y 0.42, s 1.0.
+  const mk = kfv(e.sq, '#16130f', lt), z = clamp(kfv(e.zoom, 0, lt)), L = e.len || 760;
+  const col = e.dark ? { body: '#2b3a55', body2: '#43577c', body3: '#18233a', stripe: '#ffcc33', brand: 'ПАСТА', crimp: '#c7cfda' } : {};
+  ctx.save(); const ez = easeIO(z), mx = L / 2 - 85, my = 83; const Sz = 1 + 1.6 * ez; ctx.translate(-mx * ez * Sz, -my * ez * Sz); ctx.scale(Sz, Sz);
+  ctx.rotate(-.05 + Math.sin(t * .8) * .01);
+  pasteTube(L, col, mk, { text: e.text });
+  if (e.hl && lt >= (e.hlAt || 0)) { const q = (lt - (e.hlAt || 0)), pr = 50 + 12 * Math.sin(q * 6); ctx.strokeStyle = '#e0452b'; ctx.lineWidth = 9; ctx.beginPath(); ctx.arc(mx, my, pr, 0, 7); ctx.stroke(); }
+  if (e.lens && lt >= (e.lensAt || 0)) { const q = spring(lt - (e.lensAt || 0)); ctx.save(); ctx.translate(-L / 2 + 300, 110); ctx.scale(q, q);
+    ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.strokeStyle = INKC(); ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(0, 0, 130, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.lineWidth = 26; ctx.beginPath(); ctx.moveTo(92, 92); ctx.lineTo(190, 190); ctx.stroke(); font('IDB', 40); ctx.textAlign = 'center'; ctx.fillStyle = INKC(); ctx.fillText('СОСТАВ:', 0, -40);
+    ctx.fillStyle = alphaCol('#2a2622', .6); for (let r = 0; r < 4; r++) ctx.fillRect(-90, -10 + r * 28, 180 - (r % 2) * 40, 10); ctx.restore(); }
+  ctx.restore(); markBadge(e, lt, 300, -260);
+};
+V.legend = (e, lt) => { // myth legend: rows [{c: color, t: text}], rowAt: [sec, ...] when each row appears, strike + strikeAt: red line through all rows. Put y 0.40.
+  const rows = e.rows || [], w = e.w || 860, rh = 150; const h = rows.length * rh + 60;
+  ctx.save(); ctx.fillStyle = '#ffffff'; ctx.strokeStyle = INKC(); ctx.lineWidth = 7; rr(-w / 2, -h / 2, w, h, 30); ctx.fill(); ctx.stroke();
+  rows.forEach((r, i) => { const a = (e.rowAt || [])[i] ?? 0; if (lt < a) return; const k = spring(lt - a); const y = -h / 2 + 30 + i * rh + rh / 2;
+    ctx.save(); ctx.translate(-w / 2 + 110, y); ctx.scale(k, k); ctx.fillStyle = r.c; ctx.strokeStyle = INKC(); ctx.lineWidth = 5; rr(-48, -48, 96, 96, 10); ctx.fill(); ctx.stroke(); ctx.restore();
+    ctx.globalAlpha = clamp((lt - a) * 4); font('IDX', 62); ctx.textAlign = 'left'; ctx.fillStyle = INKC(); ctx.fillText(r.t, -w / 2 + 200, y + 20); ctx.globalAlpha = 1; });
+  if (e.strike && lt >= (e.strikeAt || 0)) { const k = easeOut((lt - e.strikeAt) / .35); ctx.strokeStyle = '#e0452b'; ctx.lineWidth = 22; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-w / 2 + 30, -h / 2 + 30); ctx.lineTo(-w / 2 + 30 + (w - 60) * k, -h / 2 + 30 + (h - 60) * k); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(w / 2 - 30, -h / 2 + 30); ctx.lineTo(w / 2 - 30 - (w - 60) * k, -h / 2 + 30 + (h - 60) * k); ctx.stroke(); }
+  ctx.restore();
+};
+function standTube(h, fill, mark, cut) { // vertical tube on the line: cap at the bottom, open (or sealed) end on top. fill 0..1 paste level
+  ctx.save(); ctx.lineJoin = 'round'; const w = 120;
+  ctx.fillStyle = '#f2f2f2'; ctx.strokeStyle = INKC(); ctx.lineWidth = 7; rr(-46, h / 2 - 10, 92, 70, 12); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2); ctx.lineTo(w / 2, -h / 2); ctx.lineTo(w / 2, h / 2 - 40); ctx.quadraticCurveTo(w / 2, h / 2, 46, h / 2 - 6); ctx.lineTo(-46, h / 2 - 6); ctx.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - 40); ctx.closePath();
+  ctx.fillStyle = '#f4f7fb'; ctx.fill(); ctx.save(); ctx.clip();
+  if (fill > 0) { ctx.fillStyle = 'rgba(120,200,255,0.55)'; ctx.fillRect(-w / 2, h / 2 - (h - 30) * fill, w, h); }
+  ctx.fillStyle = '#2f6fd6'; ctx.fillRect(-w / 2, -40, w, 80);
+  ctx.restore(); ctx.strokeStyle = INKC(); ctx.lineWidth = 7; ctx.stroke();
+  if (mark) { ctx.fillStyle = mark; ctx.fillRect(-20, -h / 2 + 34, 40, 40); }
+  if (cut) { ctx.fillStyle = '#e8edf3'; rr(-w / 2 - 4, -h / 2 - 6, w + 8, 34, 4); ctx.fill(); ctx.stroke(); ctx.lineWidth = 3; for (let q = 0; q < 7; q++) { ctx.beginPath(); ctx.moveTo(-w / 2 + 8 + q * 17, -h / 2 - 6); ctx.lineTo(-w / 2 + 8 + q * 17, -h / 2 + 28); ctx.stroke(); } }
+  else { ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(0, -h / 2, w / 2, 10, 0, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+V.factory = (e, lt, t) => { // light factory line. mode "fill": belt with standing tubes moving right-to-left (speed px/s, 160), nozzle drops paste into the centre tube;
+  // mode "seal": one big tube spins (mark slides across, phase) until the sensor beam finds the mark at foundAt (beam green, «МЕТКА!»),
+  // clampAt (jaws close on the top end, heat glow), cutAt (knife cuts the strip, crimp appears). Put y 0.42, s 1.0.
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const beltY = 230; ctx.fillStyle = '#5b6472'; rr(-560, beltY, 1120, 60, 30); ctx.fill(); ctx.strokeStyle = INKC(); ctx.lineWidth = 7; ctx.stroke();
+  const sp = e.speed ?? 160, off = (e.mode === 'seal' ? 0 : lt * sp) % 60; ctx.strokeStyle = '#9aa3b0'; ctx.lineWidth = 5;
+  for (let x = -540 - off + 60; x < 540; x += 60) { ctx.beginPath(); ctx.moveTo(x, beltY + 10); ctx.lineTo(x - 18, beltY + 50); ctx.stroke(); }
+  if ((e.mode || 'fill') === 'fill') {
+    const gap = 260, shift = (lt * sp) % gap; const th = 380;
+    for (let q = -3; q <= 3; q++) { const x = q * gap - shift + gap / 2; const dc = Math.abs(x); const fl = x < 0 ? 1 : dc < 60 ? 1 - dc / 60 : 0;
+      ctx.save(); ctx.translate(x, beltY - th / 2 + 10); standTube(th, Math.min(1, x < -30 ? .85 : fl * .85), null, false); ctx.restore(); }
+    ctx.fillStyle = '#c9d0da'; ctx.strokeStyle = INKC(); ctx.lineWidth = 8; rr(-90, -480, 180, 150, 18); ctx.fill(); ctx.stroke(); rr(-30, -335, 60, 90, 8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(120,200,255,0.8)'; const drip = (lt * 3) % 1; rr(-14, -240, 28, 60 + 40 * Math.sin(drip * Math.PI), 14); ctx.fill();
+  } else {
+    const th = 520, fa = e.foundAt ?? 2, ca = e.clampAt ?? 3, cu = e.cutAt ?? 4;
+    const spinEnd = fa; const ph = lt < spinEnd ? (lt * 1.3) % 1 : 1; const found = lt >= fa;
+    ctx.save(); ctx.translate(0, beltY - th / 2 + 10);
+    standTube(th, .85, null, lt >= cu);
+    // mark slides across the face while the tube spins; stops centred when found
+    if (lt < cu) { const mxp = found ? 0 : (ph - .5) * 160; const vis = found ? 1 : Math.cos((ph - .5) * Math.PI); ctx.globalAlpha = clamp(vis); ctx.fillStyle = e.sq || '#16130f'; ctx.fillRect(mxp - 22 * vis, -th / 2 + 40, 44 * vis, 44); ctx.globalAlpha = 1; }
+    // spin arrows
+    if (!found) { ctx.strokeStyle = '#2f6fd6'; ctx.lineWidth = 8; ctx.beginPath(); ctx.ellipse(0, th / 2 - 40, 110, 26, 0, .3, 2.8); ctx.stroke(); }
+    ctx.restore();
+    // sensor on the left with beam to the mark height
+    const sy = beltY - th + 10 + 62; ctx.fillStyle = '#3a4150'; ctx.strokeStyle = INKC(); ctx.lineWidth = 7; rr(-470, sy - 60, 150, 120, 16); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = found ? '#18b85a' : '#ff3b30'; ctx.beginPath(); ctx.arc(-330, sy, 18, 0, 7); ctx.fill();
+    const blink = found ? 1 : .55 + .45 * Math.sin(t * 20); ctx.strokeStyle = alphaCol(found ? '#18b85a' : '#ff3b30', .8 * blink); ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(-320, sy); ctx.lineTo(-22, sy); ctx.stroke();
+    font('IDX', 34); ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.fillText('ДАТЧИК', -395, sy + 12);
+    if (found && lt < fa + 1.4) { const k = spring(lt - fa); ctx.save(); ctx.translate(180, sy - 120); ctx.scale(k, k); font('Hand', 96, 700); ctx.fillStyle = '#18b85a'; ctx.fillText('МЕТКА!', 0, 0); ctx.restore(); }
+    // jaws
+    const jk = lt < ca ? 0 : lt < cu + .6 ? easeOut((lt - ca) / .25) : 1 - easeOut((lt - cu - .6) / .4); const jy = beltY - th + 10 - 10;
+    ctx.fillStyle = '#8a94a4'; ctx.strokeStyle = INKC(); ctx.lineWidth = 7; rr(-300 + 230 * jk, jy - 30, 220, 60, 10); ctx.fill(); ctx.stroke(); rr(80 - 230 * jk + 0, jy - 30, 220, 60, 10); ctx.fill(); ctx.stroke();
+    if (jk > .9 && lt < cu) { ctx.fillStyle = alphaCol('#ff8a1a', .5 + .3 * Math.sin(t * 25)); ctx.beginPath(); ctx.ellipse(0, jy, 120, 50, 0, 0, 7); ctx.fill(); }
+    if (lt >= cu) { const fk = clamp((lt - cu) / .8); ctx.save(); ctx.translate(140 + 120 * fk, jy - 60 + 500 * fk * fk); ctx.rotate(fk * 2); ctx.fillStyle = '#e8edf3'; ctx.strokeStyle = INKC(); ctx.lineWidth = 5; rr(-60, -10, 120, 20, 4); ctx.fill(); ctx.stroke(); ctx.restore();
+      if (lt < cu + .25) { ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(-200, jy - 44); ctx.lineTo(200, jy - 44); ctx.stroke(); } }
+  }
+  markBadge(e, lt, 300, -300); ctx.restore();
+};
 function drawSet(s, t) {
   const k = s.set; if (!k) return; const light = D.theme === 'light' || D.theme === 'doodle';
   if (k === 'space') {
@@ -2618,11 +2797,11 @@ function contactShadow(e, sc) { // soft ellipse under grounded objects
 // ---------------------------------------------------------------- scene
 function drawScene(t, i) {
   const s = SC[i], next = SC[i + 1];
-  const outK = next ? clamp((t - (next.t0 - .14)) / .26) : 0; if (outK >= 1) return;
+  const outK = next ? (s.exit === 'cut' ? (t >= next.t0 ? 1 : 0) : clamp((t - (next.t0 - .14)) / .26)) : 0; if (outK >= 1) return;
   const sd = s.t1 - s.t0, p = clamp((t - s.t0) / Math.max(1, sd));
   ctx.save();
   // camera: slow push, exit = zoom-through or whip
-  const cz = 1 + (s.cam === 'out' ? .06 * (1 - p) : .045 * p) + .25 * easeIO(outK) * (s.exit === 'whip' ? 0 : 1);
+  const cz = 1 + (s.cam === 'still' ? 0 : s.cam === 'out' ? .06 * (1 - p) : .045 * p) + .25 * easeIO(outK) * (s.exit === 'whip' ? 0 : 1);
   const wx = s.exit === 'whip' ? -W * 1.1 * easeIO(outK) : 0;
   const sway = D.sway === false ? 0 : 1;
   ctx.translate(W / 2 + wx + sway * noise1(t * .25, 'cx') * 10, 900 + sway * noise1(t * .2, 'cy') * 8); ctx.rotate(sway * noise1(t * .15, 'cr') * .004); ctx.scale(cz, cz); ctx.translate(-W / 2, -900);
