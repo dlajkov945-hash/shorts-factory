@@ -1622,6 +1622,111 @@ V.cuff = (e, lt, t) => { // close-up of a shirt sleeve end (side view) with a tw
     if (e.mark === 'check') { ctx.moveTo(-28, 2); ctx.lineTo(-6, 24); ctx.lineTo(32, -20); } else { ctx.moveTo(-24, -24); ctx.lineTo(24, 24); ctx.moveTo(24, -24); ctx.lineTo(-24, 24); } ctx.stroke(); ctx.restore(); }
   ctx.restore();
 };
+function hexMix(a, b, k) { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16); const c = (sh) => Math.round(lerp((pa >> sh) & 255, (pb >> sh) & 255, k)); return '#' + ((1 << 24) + (c(16) << 16) + (c(8) << 8) + c(0)).toString(16).slice(1); }
+function pompomBall(x, y, r, col, sq, t, seed) { // fluffy yarn ball made of short strands; sq 0..1 squash (flattened against something above)
+  if (r <= 1) return; ctx.save(); ctx.translate(x, y); ctx.scale(1 + .55 * sq, 1 - .45 * sq);
+  const rg = rng(seed), dk = hexMix(col, '#5a4a3a', .18), lt2 = hexMix(col, '#ffffff', .6);
+  ctx.fillStyle = col; ctx.beginPath(); for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI * 2, rj = r * (1 + .06 * Math.sin(i * 2.7 + seed)); ctx.lineTo(Math.cos(a) * rj, Math.sin(a) * rj); } ctx.closePath(); ctx.fill();
+  ctx.lineCap = 'round';
+  for (let k = 0; k < 150; k++) { const a = rg() * 7, d = r * Math.sqrt(rg()) * .95, len = r * (.12 + .14 * rg()), da = a + (rg() - .5) * .8, sway = Math.sin(t * 2.5 + k) * .05;
+    const px = Math.cos(a) * d, py = Math.sin(a) * d, shade = py / r; // lighter on top, darker at the bottom
+    ctx.strokeStyle = shade < -.2 ? alphaCol(lt2, .9) : shade > .45 ? alphaCol(dk, .4) : alphaCol(rg() < .5 ? lt2 : dk, .25);
+    ctx.lineWidth = Math.max(2, r * .045); ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + Math.cos(da + sway) * len, py + Math.sin(da + sway) * len); ctx.stroke(); }
+  ctx.strokeStyle = alphaCol(dk, .35); ctx.lineWidth = Math.max(2, r * .03); for (let k = 0; k < 36; k++) { const a = k / 36 * Math.PI * 2 + rg() * .1; ctx.beginPath(); ctx.moveTo(Math.cos(a) * r * .93, Math.sin(a) * r * .93); ctx.lineTo(Math.cos(a) * r * 1.1, Math.sin(a) * r * 1.1); ctx.stroke(); }
+  ctx.restore();
+}
+function beanieShape(w, h, col, t, opts = {}) { // knitted hat centered with brim bottom at y=0, crown top at y=-h
+  const ink = INKC(), dk = hexMix(col, '#000000', .25), rib = opts.rib ?? h * .26;
+  ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.fillStyle = col; ctx.strokeStyle = ink; ctx.lineWidth = Math.max(4, w * .018);
+  ctx.beginPath(); ctx.moveTo(-w / 2, -rib); ctx.bezierCurveTo(-w / 2, -h * 1.05, w / 2, -h * 1.05, w / 2, -rib); ctx.closePath(); ctx.fill(); ctx.stroke();
+  // knit V stitches
+  ctx.save(); ctx.beginPath(); ctx.moveTo(-w / 2, -rib); ctx.bezierCurveTo(-w / 2, -h * 1.05, w / 2, -h * 1.05, w / 2, -rib); ctx.closePath(); ctx.clip();
+  ctx.strokeStyle = alphaCol(dk, .55); ctx.lineWidth = Math.max(2, w * .008); const st = w / 11;
+  for (let y = -rib - st * .3; y > -h * 1.05; y -= st * .8) for (let x = -w / 2; x < w / 2; x += st) { ctx.beginPath(); ctx.moveTo(x, y - st * .3); ctx.lineTo(x + st / 2, y); ctx.lineTo(x + st, y - st * .3); ctx.stroke(); }
+  ctx.restore();
+  // ribbed brim
+  ctx.fillStyle = hexMix(col, '#000000', .1); ctx.strokeStyle = ink; ctx.lineWidth = Math.max(4, w * .018); rr(-w / 2 - w * .03, -rib, w * 1.06, rib, rib * .3); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = alphaCol(dk, .7); ctx.lineWidth = Math.max(2, w * .01); for (let x = -w / 2 + w * .04; x < w / 2; x += w / 16) { ctx.beginPath(); ctx.moveTo(x, -rib + 6); ctx.lineTo(x, -6); ctx.stroke(); }
+  ctx.restore();
+}
+V.beanie = (e, lt, t) => { // knitted winter hat with a pompom, close-up. Values number or [[sec, v]]:
+  // pom 0..1 (pompom size; 0 = none), knot 0..1 (ugly yarn knot on the crown), hit 0..1 (pompom squashed by something above, «ПУФ»), red 0..1 (pompom turns from pomCol to red),
+  // bounce (wobble amp, .6), head: true (cartoon face under the hat), mood happy|shock|calm, hl + hlAt (glow ring on the pompom), color (hat), pomCol, ceiling: true (plank above that the pompom hits), mark
+  const col = e.color || '#e2553f', pomCol = e.pomCol || '#f6f1e6', ink = INKC();
+  const pom = kfv(e.pom, 1, lt), knot = kfv(e.knot, 0, lt), hit = kfv(e.hit, 0, lt), red = kfv(e.red, 0, lt), bounce = e.bounce ?? .6;
+  const W = 560, H = 430, by = e.head ? 40 : 200;
+  ctx.save();
+  if (e.head) { const hy = by + 150; ctx.fillStyle = '#f2c4a8'; ctx.strokeStyle = ink; ctx.lineWidth = 8; ctx.beginPath(); ctx.ellipse(0, hy, 250, 230, 0, 0, 7); ctx.fill(); ctx.stroke();
+    const mood = kfv(e.mood, 'happy', lt), bl = (t % 3.7) < .12; ctx.fillStyle = ink;
+    if (mood === 'shock') { ctx.beginPath(); ctx.arc(-85, hy + 40, 26, 0, 7); ctx.arc(85, hy + 40, 26, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(0, hy + 140, 30, 40, 0, 0, 7); ctx.fill(); }
+    else { if (bl) { ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-105, hy + 40); ctx.lineTo(-65, hy + 40); ctx.moveTo(65, hy + 40); ctx.lineTo(105, hy + 40); ctx.stroke(); } else { ctx.beginPath(); ctx.arc(-85, hy + 40, 20, 0, 7); ctx.arc(85, hy + 40, 20, 0, 7); ctx.fill(); }
+      ctx.lineWidth = 9; ctx.beginPath(); if (mood === 'happy') ctx.arc(0, hy + 100, 60, .25, Math.PI - .25); else { ctx.moveTo(-40, hy + 130); ctx.lineTo(40, hy + 130); } ctx.stroke(); }
+    ctx.fillStyle = 'rgba(240,120,110,.35)'; ctx.beginPath(); ctx.arc(-150, hy + 100, 34, 0, 7); ctx.arc(150, hy + 100, 34, 0, 7); ctx.fill(); }
+  ctx.translate(0, by); beanieShape(W, H, col, t);
+  // crown knot (gathered yarn)
+  const topY = -H * .82;
+  if (knot > 0) { ctx.save(); ctx.globalAlpha *= clamp(knot); const rg = rng(hash('knot')); ctx.strokeStyle = lerpCol(col, '#000000', .35); ctx.lineWidth = 7;
+    for (let k = 0; k < 14; k++) { ctx.beginPath(); const a0 = rg() * 7; ctx.ellipse((rg() - .5) * 110, topY - 20 + (rg() - .5) * 60, 40 + rg() * 50, 18 + rg() * 26, a0, 0, 5 + rg() * 2); ctx.stroke(); }
+    ctx.lineWidth = 8; for (let k = 0; k < 7; k++) { const a = -Math.PI / 2 + (rg() - .5) * 2.4; ctx.beginPath(); ctx.moveTo(0, topY - 20); ctx.quadraticCurveTo(Math.cos(a) * 110, topY - 20 + Math.sin(a) * 110 + 30, Math.cos(a) * 170, topY + Math.sin(a) * 150); ctx.stroke(); } ctx.restore(); }
+  // ceiling plank
+  const r = 150 * pom, wob = Math.sin(t * 5.2) * bounce * 10 * (1 - hit);
+  if (e.ceiling) { const cy = topY - 2 * 150 + 10; ctx.fillStyle = '#a8703f'; ctx.strokeStyle = ink; ctx.lineWidth = 8; rr(-W * .9, cy - 120, W * 1.8, 120, 10); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(60,30,10,.35)'; ctx.lineWidth = 5; for (const yy of [cy - 80, cy - 40]) { ctx.beginPath(); ctx.moveTo(-W * .85, yy); ctx.lineTo(W * .85, yy + 6); ctx.stroke(); } }
+  const pc = hexMix(pomCol, '#d81e2c', clamp(red));
+  pompomBall(wob * .6, topY - r * .78 + wob + hit * r * .4, r, pc, clamp(hit), t, hash('pom'));
+  if (hit > .5) { const k = clamp((hit - .5) * 2); ctx.save(); ctx.globalAlpha *= k; font('IDB', 84); ctx.fillStyle = '#18b85a'; ctx.textAlign = 'center'; ctx.fillText('ПУФ', W * .55, topY - 150); ctx.restore(); }
+  const ha = e.hlAt ?? 0; if (e.hl && lt >= ha && r > 5) { const pu = .5 + .5 * Math.sin((lt - ha) * 6), hk = clamp((lt - ha) / .4); ctx.save(); ctx.globalAlpha *= hk; ctx.strokeStyle = alphaCol(T.acc, .55 + .45 * pu); ctx.lineWidth = 12; glow(alphaCol(T.acc, .8), 30); ctx.beginPath(); ctx.arc(wob * .6, topY - r * .78 + wob, r + 34 + 10 * pu, 0, 7); ctx.stroke(); noGlow(); ctx.restore(); }
+  ctx.restore();
+  markBadge(e, lt, 330, -300);
+};
+V.deck = (e, lt, t) => { // below deck of an old wooden ship (cross-section): low ceiling beam, porthole with sea, swinging lantern; stick sailor in a knitted hat.
+  // up 0 bent .. 1 standing straight (number or [[sec, v]]), pom: true (hat has a pompom), hitAt (sec: ship lurches, head/pompom meets the beam), rock (tilt amp, 1), mark + markAt
+  const ink = INKC(), sd2 = hash(e.id || 'deck'), rockA = (e.rock ?? 1) * .035;
+  const hitAt = e.hitAt ?? 99, dh = lt - hitAt, lurch = dh > 0 && dh < .5 ? Math.sin(dh * Math.PI * 2) * .05 : 0;
+  ctx.save(); ctx.rotate(Math.sin(t * 1.3) * rockA + lurch); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  // hull wall
+  ctx.fillStyle = '#e7c79a'; rr(-520, -420, 1040, 780, 30); ctx.fill();
+  ctx.strokeStyle = 'rgba(120,70,30,.28)'; ctx.lineWidth = 5; for (let y = -380; y < 340; y += 70) { ctx.beginPath(); ctx.moveTo(-510, y); ctx.lineTo(510, y + 4); ctx.stroke(); }
+  // porthole
+  ctx.save(); ctx.beginPath(); ctx.arc(-330, -60, 82, 0, 7); ctx.clip(); ctx.fillStyle = '#9fd3f2'; ctx.fillRect(-420, -150, 180, 180); ctx.fillStyle = '#2f7fc0';
+  const sea = Math.sin(t * 1.3) * 30; ctx.beginPath(); ctx.moveTo(-420, -40 + sea); for (let x = -420; x <= -240; x += 10) ctx.lineTo(x, -40 + sea + Math.sin(x * .08 + t * 3) * 6); ctx.lineTo(-240, 40); ctx.lineTo(-420, 40); ctx.fill(); ctx.restore();
+  ctx.strokeStyle = '#b8892f'; ctx.lineWidth = 16; ctx.beginPath(); ctx.arc(-330, -60, 86, 0, 7); ctx.stroke(); ctx.strokeStyle = ink; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(-330, -60, 95, 0, 7); ctx.stroke();
+  // floor
+  ctx.fillStyle = '#9a6234'; ctx.fillRect(-520, 300, 1040, 60); ctx.strokeStyle = ink; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-520, 300); ctx.lineTo(520, 300); ctx.stroke();
+  // ceiling beam (low)
+  const beamY = -300; ctx.fillStyle = '#8a5428'; ctx.fillRect(-520, -420, 1040, 70); ctx.fillStyle = '#7a4520'; rr(-140, -360, 380, 64, 8); ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 7; ctx.stroke();
+  ctx.strokeStyle = 'rgba(30,15,5,.35)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-120, -335); ctx.lineTo(220, -330); ctx.stroke();
+  // lantern
+  const la = Math.sin(t * 1.3 + .6) * .35 + lurch * 4; ctx.save(); ctx.translate(380, -350); ctx.rotate(la); ctx.strokeStyle = ink; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 90); ctx.stroke();
+  glow('rgba(255,190,60,.8)', 50); ctx.fillStyle = '#ffd36b'; rr(-34, 90, 68, 90, 12); ctx.fill(); noGlow(); ctx.stroke(); ctx.fillStyle = '#5a3a20'; rr(-40, 80, 80, 16, 6); ctx.fill(); rr(-40, 176, 80, 14, 6); ctx.fill(); ctx.restore();
+  // sailor (stick, side-ish), feet at floor, head rises with `up`
+  const up = kfv(e.up, 1, lt), hx = 50, headR = 52, footY = 296, neck = lerp(-10, -150, up), headY = neck - headR - 6;
+  const hitK = dh > 0 ? Math.max(0, 1 - dh / .7) : 0, wob = dh > 0 && !e.pom ? Math.sin(dh * 18) * 8 * Math.max(0, 1 - dh / 1.6) : 0;
+  ctx.save(); ctx.translate(wob, 0); ctx.strokeStyle = ink; ctx.lineWidth = 10;
+  const hip = [hx, lerp(120, 90, up)]; wobbleLine([[hx - 40, footY], [hip[0] - 8, lerp(210, 200, up)], hip], sd2 + 'l1', t); ctx.stroke(); wobbleLine([[hx + 50, footY], [hip[0] + 12, lerp(210, 200, up)], hip], sd2 + 'l2', t); ctx.stroke();
+  wobbleLine([hip, [hx + lerp(80, 0, up), neck]], sd2 + 'b', t); ctx.stroke();
+  const sh = [hx + lerp(72, 0, up), neck + 30], armUp = dh > 0 && !e.pom && dh < 1.8;
+  wobbleLine([sh, armUp ? [hx + 60, headY - 40] : [hx - 70, lerp(60, 40, up)]], sd2 + 'a1', t); ctx.stroke(); wobbleLine([sh, [hx + 90, lerp(70, 50, up)]], sd2 + 'a2', t); ctx.stroke();
+  const mood = dh > 0 ? (e.pom ? 'happy' : 'strain') : 'calm';
+  ctx.fillStyle = '#fffaf0'; ctx.beginPath(); ctx.arc(hx + lerp(95, 0, up), headY, headR, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.save(); ctx.translate(hx + lerp(95, 0, up), headY); ctx.fillStyle = ink;
+  if (mood === 'strain') { ctx.lineWidth = 6; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s * 20 - 8, -14); ctx.lineTo(s * 20 + 8, -2); ctx.moveTo(s * 20 + 8, -14); ctx.lineTo(s * 20 - 8, -2); ctx.stroke(); } ctx.beginPath(); ctx.ellipse(0, 24, 10, 13, 0, 0, 7); ctx.fill(); }
+  else { ctx.beginPath(); ctx.arc(-18, -8, 6, 0, 7); ctx.arc(18, -8, 6, 0, 7); ctx.fill(); ctx.lineWidth = 6; ctx.beginPath(); if (mood === 'happy') ctx.arc(0, 12, 16, .2, Math.PI - .2); else { ctx.moveTo(-12, 22); ctx.lineTo(12, 22); } ctx.stroke(); }
+  // hat on the head
+  ctx.translate(0, -headR * .45); beanieShape(122, 92, e.color || '#2f4f8f', t, { rib: 26 });
+  if (e.pom) { const sq = hitK > 0 ? hitK : 0; pompomBall(0, -88 + sq * 14, 34, '#d81e2c', sq, t, hash('dpom')); }
+  ctx.restore(); ctx.restore();
+  // impact
+  if (dh > 0 && dh < 1.4) { const k = clamp(dh / .15), fade = 1 - clamp((dh - 1) / .4), cx = hx + 10, cy = beamY + 4; ctx.save(); ctx.globalAlpha *= fade; ctx.textAlign = 'center';
+    if (e.pom) { ctx.fillStyle = '#18b85a'; font('IDB', 96); ctx.fillText('ПУФ', cx + 250, cy + 70); }
+    else { ctx.translate(cx, cy + 10); ctx.scale(k * 1.5, k * 1.5); ctx.fillStyle = '#ffd23f'; ctx.strokeStyle = ink; ctx.lineWidth = 6; ctx.beginPath(); for (let i = 0; i < 20; i++) { const a = i / 20 * Math.PI * 2, rr4 = i % 2 ? 50 : 120; ctx.lineTo(Math.cos(a) * rr4 * 1.3, Math.sin(a) * rr4 * .7); } ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#e0452b'; font('IDB', 70); ctx.fillText('БАХ!', 0, 24);
+      for (let i = 0; i < 3; i++) { const a = t * 4 + i * 2.1; ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(Math.cos(a) * 110, 110 + Math.sin(a) * 30, 14, 0, 7); ctx.fill(); } }
+    ctx.restore(); }
+  ctx.restore();
+  markBadge(e, lt, 330, 150);
+};
 V.bed = (e, lt, t) => { // doodle bed, side view: stick figure sleeps under a blanket, nightstand with a digital alarm clock.
   // clock: "04:00" text, mood: sleep|tired|happy|wake (or [[sec, mood]]), ring: true (alarm rings, clock shakes) + ringAt, zzz: false, night: true (moon in a window), bags (dark circles)
   const sd2 = hash(e.id || 'bed'); let mood = e.mood || 'sleep'; if (Array.isArray(mood)) { let m = mood[0][1]; for (const [ts, v] of mood) if (lt >= ts) m = v; mood = m; }

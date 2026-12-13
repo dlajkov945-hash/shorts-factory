@@ -1,0 +1,189 @@
+{
+ "id": "soda",
+ "title": "Что будет, если каждый день пить сладкую газировку? 🥤",
+ "description": "Проверили на Саше: одна банка в обед, каждый день. В банке сладкой газировки до 40 граммов сахара, около 10 чайных ложек, а ВОЗ советует взрослому меньше 50 граммов свободного сахара в день, лучше около 25. В обзоре 2010 года (Diabetes Care, 310 819 человек) у тех, кто пил 1–2 порции сладких напитков в день, риск диабета 2 типа был выше на 26%. В Гарвардском исследовании (Circulation, 2019, 118 363 человека, около 30 лет наблюдения) при 2 и больше порциях в день риск ранней смерти был выше на 21%, от болезней сердца на 31%. Это связь, а не доказательство.\n\n#газировка #сахар #здоровье #наука #мультик #shorts",
+ "format": "science_character",
+ "style": "2d_sitcom",
+ "palette": "clean",
+ "music": "funny",
+ "voice": "eleven",
+ "voice_name": "Dmitry D",
+ "voice_id": "hU3rD0Yk7DoiYULTX1pD",
+ "voice_engine": "elevenlabs:hU3rD0Yk7DoiYULTX1pD:eleven_multilingual_v2",
+ "hook": "Газировка каждый день",
+ "captions": "pop",
+ "cap_y": 1180,
+ "image_style": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting.",
+ "hero": "Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants.",
+ "scenes": [
+  {
+   "say": "Что будет, если каждый день пить сладкую газировку?",
+   "hl": [
+    "газировку"
+   ],
+   "sfx": [
+    "boom"
+   ],
+   "shake": true,
+   "prompt": "Sasha holds a giant ice-cold red soda can covered in drops close to camera, the can is fizzing over with foam, he looks at it with wide tempted eyes, bright kitchen background",
+   "audio": "assets/audio/soda/s0.mp3",
+   "image": "assets/img/soda/s0.png"
+  },
+  {
+   "say": "Проверим на Саше. Обед. Он открывает холодную банку. Пшшш.",
+   "hl": [
+    "Пшшш"
+   ],
+   "sfx": [
+    "whoosh"
+   ],
+   "prompt": "Sasha at an office desk at lunchtime pulls the tab of a red soda can, a burst of fizz and spray flies out, he smiles happily",
+   "audio": "assets/audio/soda/s1.mp3",
+   "image": "assets/img/soda/s1.png"
+  },
+  {
+   "say": "В одной банке до сорока граммов сахара. Это десять чайных ложек.",
+   "hl": [
+    "десять"
+   ],
+   "sfx": [
+    "pop"
+   ],
+   "prompt": "Sasha stares in shock at a table where a tall pile of ten white sugar teaspoons is lined up next to one red soda can, each spoon heaped with sugar",
+   "audio": "assets/audio/soda/s2.mp3",
+   "image": "assets/img/soda/s2.png"
+  },
+  {
+   "say": "Всемирная организация здравоохранения советует взрослому меньше пятидесяти граммов такого сахара в день. А лучше двадцать пять.",
+   "hl": [
+    "двадцать"
+   ],
+   "sfx": [
+    "ding"
+   ],
+   "prompt": "Sasha holds a big glass measuring jar of sugar, a red line marks the halfway level, the jar is already almost full to the line after one soda can poured in, he scratches his head",
+   "audio": "assets/audio/soda/s3.mp3",
+   "image": "assets/img/soda/s3.png"
+  },
+  {
+   "say": "Сахар в жидком виде всасывается очень быстро. Саша на подъёме, всё успевает.",
+   "hl": [
+    "быстро"
+   ],
+   "sfx": [
+    "riser"
+   ],
+   "prompt": "Sasha full of energy typing super fast at a laptop with motion lines, papers flying, a big grin, a soda can on the desk",
+   "audio": "assets/audio/soda/s4.mp3",
+   "image": "assets/img/soda/s4.png"
+  },
+  {
+   "say": "А потом сахар в крови падает. Глаза слипаются, и снова тянет на сладкое.",
+   "hl": [
+    "падает"
+   ],
+   "sfx": [
+    "boing"
+   ],
+   "prompt": "Sasha slumped over his desk exhausted with heavy droopy eyelids in the afternoon, his hand slowly reaching toward a vending machine full of soda cans",
+   "audio": "assets/audio/soda/s5.mp3",
+   "image": "assets/img/soda/s5.png"
+  },
+  {
+   "say": "И главная ловушка. Сто сорок калорий выпил, а сытости ноль. Есть хочется так же.",
+   "hl": [
+    "ноль"
+   ],
+   "sfx": [
+    "glitch"
+   ],
+   "prompt": "Sasha with an empty soda can in one hand and a growling stomach, looking hungrily at a big burger, an empty plate in front of him",
+   "audio": "assets/audio/soda/s6.mp3",
+   "image": "assets/img/soda/s6.png"
+  },
+  {
+   "say": "А теперь каждый день. Учёные свели вместе исследования больше трёхсот тысяч человек.",
+   "hl": [
+    "трёхсот"
+   ],
+   "sfx": [
+    "whoosh"
+   ],
+   "prompt": "Sasha stands in front of a huge wall of a calendar with every day marked by a red soda can icon, a long row of empty cans along the floor",
+   "audio": "assets/audio/soda/s7.mp3",
+   "image": "assets/img/soda/s7.png"
+  },
+  {
+   "say": "У тех, кто пил одну или две порции сладких напитков в день, риск диабета второго типа был выше на двадцать шесть процентов.",
+   "hl": [
+    "двадцать"
+   ],
+   "sfx": [
+    "ding"
+   ],
+   "prompt": "Sasha at a doctor's office looking worried at a large glucose meter showing a high red reading, a friendly cartoon doctor points at it",
+   "audio": "assets/audio/soda/s8.mp3",
+   "image": "assets/img/soda/s8.png"
+  },
+  {
+   "say": "А в Гарварде почти за ста двадцатью тысячами людей следили около тридцати лет.",
+   "hl": [
+    "тридцати"
+   ],
+   "sfx": [
+    "tick"
+   ],
+   "prompt": "Sasha looking at a giant wall clock and a big book of years with pages flying, a university building with columns in the background",
+   "audio": "assets/audio/soda/s9.mp3",
+   "image": "assets/img/soda/s9.png"
+  },
+  {
+   "say": "У тех, кто пил две порции и больше каждый день, риск ранней смерти был выше на двадцать один процент. От болезней сердца на тридцать один. Это связь, а не доказательство.",
+   "hl": [
+    "тридцать"
+   ],
+   "sfx": [
+    "heart"
+   ],
+   "prompt": "Sasha holding his chest with one hand, a big glowing cartoon heart icon cracked slightly floating above him, two soda cans in his other hand, serious face",
+   "audio": "assets/audio/soda/s10.mp3",
+   "image": "assets/img/soda/s10.png"
+  },
+  {
+   "say": "Хорошая новость: сами авторы советуют простую замену. Лучше всего на воду.",
+   "hl": [
+    "воду"
+   ],
+   "sfx": [
+    "pop"
+   ],
+   "prompt": "Sasha happily swapping a red soda can for a tall glass of sparkling water with lemon slices and bubbles, bright light, relief on his face",
+   "audio": "assets/audio/soda/s11.mp3",
+   "image": "assets/img/soda/s11.png"
+  },
+  {
+   "say": "Правило гарвардских диетологов: сладкой газировки не больше одного стакана в неделю. Пусть будет праздником.",
+   "hl": [
+    "неделю"
+   ],
+   "sfx": [
+    "ding"
+   ],
+   "prompt": "Sasha at a small party with confetti, raising one single glass of soda in celebration, a calendar on the wall with only Saturday circled",
+   "audio": "assets/audio/soda/s12.mp3",
+   "image": "assets/img/soda/s12.png"
+  },
+  {
+   "say": "А вы сколько банок газировки выпиваете за неделю? Пишите в комментариях.",
+   "hl": [
+    "сколько"
+   ],
+   "sfx": [
+    "pop"
+   ],
+   "prompt": "Sasha sitting on a couch facing the viewer, holding up fingers as if counting, a few soda cans on the coffee table, curious friendly expression",
+   "audio": "assets/audio/soda/s13.mp3",
+   "image": "assets/img/soda/s13.png"
+  }
+ ]
+}
