@@ -1,0 +1,216 @@
+{
+ "id": "bedphone",
+ "title": "Что будет, если каждый день засыпать с телефоном? 📱😴",
+ "description": "Проверили на Саше: лёг на пять минут, а на часах час ночи. В 2025 году учёные Норвежского института общественного здоровья (журнал Frontiers in Psychiatry) опросили 45 202 студента 18–28 лет: каждый лишний час с экраном после того, как лёг в кровать, был связан с риском симптомов бессонницы выше на 59% и минус 24 минутами сна, и соцсети не хуже и не лучше остального. В опыте врачей Brigham and Women's Hospital (Гарвардская медицинская школа, PNAS) 12 человек пять вечеров читали перед сном с планшета или бумажную книгу: с планшетом засыпали дольше, мелатонина было меньше, внутренние часы сдвигались больше чем на час, а утром было труднее проснуться. Это связь, а не доказанная причина. Совет учёных: убирать экран за 30–60 минут до сна и выключать уведомления.\n\n#сон #телефон #бессонница #здоровье #привычки #наука #мультик #shorts",
+ "format": "science_character",
+ "style": "2d_sitcom",
+ "palette": "night",
+ "music": "dreamy",
+ "voice": "eleven",
+ "voice_name": "Dmitry D",
+ "voice_id": "hU3rD0Yk7DoiYULTX1pD",
+ "voice_engine": "elevenlabs:hU3rD0Yk7DoiYULTX1pD:eleven_multilingual_v2",
+ "hook": "Телефон в кровати",
+ "captions": "pop",
+ "cap_y": 1180,
+ "image_style": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting.",
+ "hero": "Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants.",
+ "scenes": [
+  {
+   "say": "Что будет, если каждый день засыпать с телефоном в руке?",
+   "hl": [
+    "телефоном"
+   ],
+   "sfx": [
+    "boom"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha lying in bed under a blanket in a dark bedroom, face lit bright blue by the smartphone held right above his face, eyes wide and hypnotized, comedic. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark.",
+   "audio": "assets/audio/bedphone/s0.mp3",
+   "image": "assets/img/bedphone/s0.png",
+   "shake": true
+  },
+  {
+   "say": "Проверим на Саше. Одиннадцать вечера. Он ложится и берёт телефон. На пять минут.",
+   "hl": [
+    "Саше"
+   ],
+   "sfx": [
+    "whoosh"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha in pajama-like hoodie climbing into a cozy bed at night, holding his smartphone, innocent confident smile, warm lamp light, bedroom with window and moon. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark.",
+   "audio": "assets/audio/bedphone/s1.mp3",
+   "image": "assets/img/bedphone/s1.png"
+  },
+  {
+   "say": "Одно видео. Второе. Сто пятидесятое. На часах уже час ночи.",
+   "hl": [
+    "час"
+   ],
+   "sfx": [
+    "tick"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha in bed scrolling his phone with red tired eyes, a glowing bedside digital alarm clock blurred next to him, many floating colorful video thumbnails around him without any text, dark blue night. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark.",
+   "audio": "assets/audio/bedphone/s2.mp3",
+   "image": "assets/img/bedphone/s2.png"
+  },
+  {
+   "say": "И тут телефон падает ему прямо на лицо. Знакомо?",
+   "hl": [
+    "лицо"
+   ],
+   "sfx": [
+    "boing"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha in bed with a smartphone that just fell on his face, comedic impact stars and motion lines, his arms flailing, funny cartoon moment. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark.",
+   "audio": "assets/audio/bedphone/s3.mp3",
+   "image": "assets/img/bedphone/s3.png",
+   "shake": true
+  },
+  {
+   "say": "Учёные из Норвегии опросили сорок пять тысяч студентов.",
+   "hl": [
+    "Норвегии"
+   ],
+   "sfx": [
+    "ding"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. A big university lecture hall full of diverse young students each holding a phone and filling a survey, a friendly Scandinavian scientist with a clipboard at the front, snowy fjord visible through tall windows, no Sasha. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark.",
+   "audio": "assets/audio/bedphone/s4.mp3",
+   "image": "assets/img/bedphone/s4.png"
+  },
+  {
+   "say": "Каждый лишний час с телефоном в кровати повышал риск бессонницы на пятьдесят девять процентов.",
+   "hl": [
+    "пятьдесят"
+   ],
+   "sfx": [
+    "boom"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha lying wide awake in bed at night staring at the ceiling with huge sleepless eyes, dark circles, sheep jumping over a fence above him giving up, a dim red alarm glow. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark.",
+   "audio": "assets/audio/bedphone/s5.mp3",
+   "image": "assets/img/bedphone/s5.png",
+   "shake": true
+  },
+  {
+   "say": "И отнимал двадцать четыре минуты сна.",
+   "hl": [
+    "двадцать"
+   ],
+   "sfx": [
+    "tick"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. A giant cartoon smartphone with a big mouth eating a fluffy cloud-shaped pillow made of sleep, Sasha watching from the bed in shock, comedic. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark.",
+   "audio": "assets/audio/bedphone/s6.mp3",
+   "image": "assets/img/bedphone/s6.png"
+  },
+  {
+   "say": "Причём неважно, соцсети это, сериал или игра. Экран просто съедает время, когда вы могли бы спать.",
+   "hl": [
+    "съедает"
+   ],
+   "sfx": [
+    "pop"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha in bed surrounded by three floating glowing screens: a cartoon game controller icon, a tv series scene, chat bubbles, all pulling at his blanket, night bedroom. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark.",
+   "audio": "assets/audio/bedphone/s7.mp3",
+   "image": "assets/img/bedphone/s7.png"
+  },
+  {
+   "say": "А врачи из Гарварда устроили опыт. Двенадцать человек пять вечеров подряд читали перед сном.",
+   "hl": [
+    "Гарварда"
+   ],
+   "sfx": [
+    "whoosh"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. A cozy sleep laboratory with beds, two volunteers reading in bed, one with a glowing tablet and one with a paper book, scientists observing through a window with monitors, no Sasha. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark.",
+   "audio": "assets/audio/bedphone/s8.mp3",
+   "image": "assets/img/bedphone/s8.png"
+  },
+  {
+   "say": "Одни с планшета, другие бумажную книгу.",
+   "hl": [
+    "книгу"
+   ],
+   "sfx": [
+    "pop"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Split composition: left side a person in bed lit by cold blue tablet light, right side a person in bed reading a paper book under warm yellow lamp light, calm, no Sasha. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark.",
+   "audio": "assets/audio/bedphone/s9.mp3",
+   "image": "assets/img/bedphone/s9.png"
+  },
+  {
+   "say": "С планшетом засыпали дольше, гормона сна было меньше, а внутренние часы сдвинулись больше чем на час.",
+   "hl": [
+    "часы"
+   ],
+   "sfx": [
+    "riser"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha in bed and a big cartoon clock inside his head shown in a semi-transparent cutaway, the clock hands spinning backwards, a small sleepy moon character running away from blue light rays, educational cartoon. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark.",
+   "audio": "assets/audio/bedphone/s10.mp3",
+   "image": "assets/img/bedphone/s10.png"
+  },
+  {
+   "say": "И утром, проспав те же восемь часов, они были более сонными.",
+   "hl": [
+    "сонными"
+   ],
+   "sfx": [
+    "boing"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Morning, Sasha at a kitchen table half asleep with his face almost in a cup of coffee, messy hair, sunlight through the window, comedic zombie pose. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark.",
+   "audio": "assets/audio/bedphone/s11.mp3",
+   "image": "assets/img/bedphone/s11.png",
+   "shake": true
+  },
+  {
+   "say": "Это связь, а не приговор. Но совет учёных простой: убрать экран за полчаса или час до сна.",
+   "hl": [
+    "полчаса"
+   ],
+   "sfx": [
+    "ding"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha sitting on the edge of his bed holding a small hourglass and his phone, thoughtful nod, warm dim lamp light. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark.",
+   "audio": "assets/audio/bedphone/s12.mp3",
+   "image": "assets/img/bedphone/s12.png"
+  },
+  {
+   "say": "Саша кладёт телефон на зарядку подальше от кровати. Будильник никуда не делся.",
+   "hl": [
+    "подальше"
+   ],
+   "sfx": [
+    "whoosh"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha placing his smartphone on a charger on a dresser across the room far from the bed, determined smile, night bedroom, bed visible in the background. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark.",
+   "audio": "assets/audio/bedphone/s13.mp3",
+   "image": "assets/img/bedphone/s13.png"
+  },
+  {
+   "say": "Через неделю он засыпает раньше и встаёт без трёх будильников.",
+   "hl": [
+    "неделю"
+   ],
+   "sfx": [
+    "pop"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Bright morning, Sasha waking up fresh and happy, stretching in bed with sunlight streaming in, birds outside the window. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark.",
+   "audio": "assets/audio/bedphone/s14.mp3",
+   "image": "assets/img/bedphone/s14.png"
+  },
+  {
+   "say": "Признавайтесь, вы это видео сейчас смотрите лёжа в кровати?",
+   "hl": [
+    "кровати"
+   ],
+   "sfx": [
+    "pop"
+   ],
+   "prompt": "Vertical 9:16 high quality 2D cartoon illustration, modern adult animated sitcom style, clean bold outlines, soft cel shading, vibrant colors, cinematic lighting. Sasha: a 25-year-old guy with messy wavy blond hair, big expressive eyes, dark green hoodie, grey sweatpants. Sasha lying in bed under a blanket breaking the fourth wall, looking straight at the viewer with one raised eyebrow and a sly smirk, pointing at the camera, dark bedroom. Character in the lower half of the frame, the top third is calm empty background. No text, no letters, no numbers, no watermark.",
+   "audio": "assets/audio/bedphone/s15.mp3",
+   "image": "assets/img/bedphone/s15.png"
+  }
+ ]
+}
