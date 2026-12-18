@@ -1,0 +1,390 @@
+{
+ "date": "2026-12-18",
+ "subs": 350,
+ "note": "11:54 Костанай. Сравнение с 17.12 11:54. Точные счётчики 42 роликов (video_details 25 + счётчики <1000 со страницы Shorts), прочие перенесены (carried). Новые с 17.12: walnut7 1218 (~16 ч), resp30 5 (~23 ч, показов нет). Прирост старых по измеренным 329, с новыми 1552. Подписчики 350 (текст страницы канала).",
+ "videos": [
+  {
+   "id": "xZohaB6lIuw",
+   "title": "Что будет, если каждый день съедать 7 грецких орехов? 🌰",
+   "views": 1218,
+   "exact": true,
+   "likes": 18,
+   "new": true
+  },
+  {
+   "id": "8tL3UEERiVQ",
+   "title": "Посчитайте свои вдохи за 30 секунд. Что это говорит о ваших лёгких? 🫁",
+   "views": 5,
+   "exact": true,
+   "new": true
+  },
+  {
+   "id": "Uaa2zXdJt6w",
+   "title": "Зачем в колпачке ручки эта дырка? 🖊",
+   "views": 1384,
+   "exact": true,
+   "likes": 26,
+   "delta": 146
+  },
+  {
+   "id": "ewoWuk_-evg",
+   "title": "Что будет, если каждый день хрустеть пальцами? 🖐",
+   "views": 8,
+   "exact": true,
+   "delta": 2
+  },
+  {
+   "id": "k0RqDEK_Ci0",
+   "title": "Масло на сковороде загорелось. Что делать? 🔥🍳",
+   "views": 113,
+   "exact": true,
+   "delta": 4
+  },
+  {
+   "id": "38lutwOjmio",
+   "title": "Закройте глаза и встаньте на одну ногу. Сколько секунд простоите?",
+   "views": 1433,
+   "exact": true,
+   "likes": 15,
+   "delta": 23
+  },
+  {
+   "id": "GtQNU23_u1U",
+   "title": "Что будет, если каждый день сидеть в телефоне в туалете? 🚽📱",
+   "views": 2652,
+   "exact": true,
+   "likes": 96,
+   "delta": 21
+  },
+  {
+   "id": "Zab_YqtzWzU",
+   "title": "Задержите дыхание. Сколько секунд продержитесь? 🫁",
+   "views": 1498,
+   "exact": true,
+   "likes": 20,
+   "delta": 14
+  },
+  {
+   "id": "TTbOrm2oZd0",
+   "title": "Сцепите пальцы за спиной. Получится? Тест за 10 секунд 🤚",
+   "views": 3632,
+   "exact": true,
+   "likes": 63,
+   "delta": 38
+  },
+  {
+   "id": "0KdHJqjo3Q4",
+   "title": "Что будет, если каждый день ходить в наушниках? 🎧",
+   "views": 2362,
+   "exact": true,
+   "likes": 69,
+   "delta": 2
+  },
+  {
+   "id": "ycsUvFmY590",
+   "title": "Зачем на джинсах сзади этот кусочек кожи? 👖",
+   "views": 4921,
+   "exact": true,
+   "likes": 57,
+   "delta": 6
+  },
+  {
+   "id": "RIBfOElh9QU",
+   "title": "Что будет, если каждый день пить 3 чашки кофе? ☕",
+   "views": 3865,
+   "exact": true,
+   "likes": 58,
+   "delta": 3
+  },
+  {
+   "id": "-d4IjrZd25w",
+   "title": "Зачем на манжете рубашки две пуговицы? 👔",
+   "views": 4307,
+   "exact": true,
+   "likes": 52,
+   "delta": 2
+  },
+  {
+   "id": "LF10F56naPA",
+   "title": "Во сколько вы ложитесь? В 22, в 00 или в 2 ночи? 😴",
+   "views": 1282,
+   "exact": true,
+   "likes": 27,
+   "delta": 0
+  },
+  {
+   "id": "vO1cVWWWpsc",
+   "title": "Сколько лет вашим ногам? Встаньте со стула за 30 секунд 🪑",
+   "views": 3982,
+   "exact": true,
+   "likes": 119,
+   "delta": 2
+  },
+  {
+   "id": "MYuoRNHxc5Y",
+   "title": "Найдите пульс и считайте 10 секунд. Что он говорит о вашем сердце? ❤️",
+   "views": 6142,
+   "exact": true,
+   "likes": 81,
+   "delta": 38
+  },
+  {
+   "id": "CNThFF5DUa8",
+   "title": "Почему шнурки развязываются сами? 👟",
+   "views": 1505,
+   "exact": true,
+   "likes": 17,
+   "delta": 1
+  },
+  {
+   "id": "OQbPX9LP-wg",
+   "title": "Что будет, если каждый день принимать холодный душ? 🥶",
+   "views": 1758,
+   "exact": true,
+   "likes": 38,
+   "delta": 9
+  },
+  {
+   "id": "rAOasjsh0cs",
+   "title": "Что будет, если месяц не пить алкоголь? 🍷",
+   "views": 56,
+   "exact": true,
+   "delta": 1
+  },
+  {
+   "id": "0vns2hn7hL8",
+   "title": "Присядьте у стены. Сколько секунд простоите? 🧱",
+   "views": 68,
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "0fWipxKS-Z0",
+   "title": "Тест за 5 секунд: дотянетесь до пальцев ног? Он расскажет о ваших сосудах",
+   "views": 14,
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "h_8eYxKtw-s",
+   "title": "Сядьте на пол и встаньте без рук. Сколько баллов из 10?",
+   "views": 1396,
+   "exact": true,
+   "likes": 11,
+   "delta": 0
+  },
+  {
+   "id": "MtuBAWQxLTY",
+   "title": "Поднимитесь на 4 этажа за минуту? Что будет, если каждый день ходить по лестнице",
+   "views": 1717,
+   "exact": true,
+   "likes": 28,
+   "delta": 0
+  },
+  {
+   "id": "TFObwZV_SXw",
+   "title": "Что будет, если каждый день прыгать на скакалке 10 минут?",
+   "views": 1855,
+   "exact": true,
+   "likes": 31,
+   "delta": 3
+  },
+  {
+   "id": "BMjuE9n2ye4",
+   "title": "Что будет, если упасть на рельсы в метро? 🚇",
+   "views": 1095,
+   "exact": true,
+   "likes": 9,
+   "delta": 0
+  },
+  {
+   "id": "inb9eGxgoXA",
+   "title": "Что будет, если сидеть 8 часов в день? 🪑",
+   "views": 3152,
+   "exact": true,
+   "likes": 60,
+   "delta": 0
+  },
+  {
+   "id": "ITKZa4c0LvM",
+   "title": "Зачем на рубашке сзади эта петелька? 👔",
+   "views": 2095,
+   "exact": true,
+   "likes": 17,
+   "delta": 0
+  },
+  {
+   "id": "acb94j3UPfQ",
+   "title": "Что будет, если спать 4 часа? А 6? А 10? 😴",
+   "views": 2257,
+   "exact": true,
+   "likes": 34,
+   "delta": 1
+  },
+  {
+   "id": "vXMfv9-JF68",
+   "title": "Что будет, если открыть дверь самолёта на высоте? ✈️",
+   "views": 443,
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "aYS4RVHnXmY",
+   "title": "Что будет, если 2 недели не сидеть в телефоне? 📵",
+   "views": 1096,
+   "exact": true,
+   "likes": 26,
+   "delta": 1
+  },
+  {
+   "id": "oL2o4qifDzs",
+   "title": "Зачем на кроссовках эта лишняя дырка? 👟",
+   "views": 1194,
+   "exact": false,
+   "carried": true,
+   "delta": 0
+  },
+  {
+   "id": "oxW3vYAGW30",
+   "title": "Что будет, если каждый день делать 50 отжиманий?",
+   "views": 1376,
+   "exact": false,
+   "carried": true,
+   "delta": 0
+  },
+  {
+   "id": "pEIYWFTxBek",
+   "title": "Что будет, если каждый день проходить 10 000 шагов? 🚶",
+   "views": 1157,
+   "exact": false,
+   "carried": true,
+   "delta": 0
+  },
+  {
+   "id": "jIm-7bBOT-g",
+   "title": "Что будет, если каждый день стоять в планке 5 минут?",
+   "views": 1330,
+   "exact": false,
+   "carried": true,
+   "delta": 0
+  },
+  {
+   "id": "Kacy46w3qaU",
+   "title": "Что будет, если месяц не есть сахар? 🍬",
+   "views": 59,
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "R_IitoHioF8",
+   "title": "Что будет, если приседать 100 раз каждый день?",
+   "views": 5093,
+   "exact": true,
+   "likes": 74,
+   "delta": 7
+  },
+  {
+   "id": "IfP2_GpljQ8",
+   "title": "Бессмертие, невидимость или телепорт? У каждой силы подвох. Какую нажмёте?",
+   "views": 415,
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "BNMiDdGF2og",
+   "title": "Что будет, если неделю ничего не есть? 🍽️",
+   "views": 734,
+   "exact": true,
+   "delta": 4
+  },
+  {
+   "id": "MwISGmHyCDA",
+   "title": "Что будет, если тебя накроет лавина? ❄️",
+   "views": 256,
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "Ty3uJ6AvX6Y",
+   "title": "Комната наполняется дымом. А все сидят спокойно. Вы встанете? 💨",
+   "views": 236,
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "mHm4XQOEtLM",
+   "title": "Что будет, если у лифта лопнут все тросы? 🛗",
+   "views": 1247,
+   "exact": false,
+   "carried": true,
+   "delta": 0
+  },
+  {
+   "id": "RFhhBD0_nSE",
+   "title": "Все вокруг говорят неправду. Вы скажете как все? 👀",
+   "views": 1075,
+   "exact": false,
+   "carried": true,
+   "delta": 0
+  },
+  {
+   "id": "LJ9tSoDhjNU",
+   "title": "Разница в возрасте 😂",
+   "views": 21787,
+   "exact": true,
+   "likes": 62,
+   "delta": 0
+  },
+  {
+   "id": "piLij7T6G7s",
+   "title": "Что будет, если провалиться под лёд? 🧊",
+   "views": 862,
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "XgX0fpof9YM",
+   "title": "Как корабль поднимается по реке в гору? 🚢",
+   "views": 976,
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "g0QJ1p9Yisk",
+   "title": "Вам приказали бить человека током. Где вы остановитесь? ⚡",
+   "views": 883,
+   "exact": true,
+   "delta": 1
+  },
+  {
+   "id": "ySZ3lJSGQM4",
+   "title": "Зачем на джинсах этот маленький карман? 👖",
+   "views": 1430,
+   "exact": false,
+   "carried": true,
+   "delta": 0
+  },
+  {
+   "id": "mBWDwX-RHgs",
+   "title": "Что будет, если завтра во всём мире пропадёт электричество? ⚡",
+   "views": 1444,
+   "exact": false,
+   "carried": true,
+   "delta": 0
+  },
+  {
+   "id": "5tcGOVLsFHU",
+   "title": "Садик видео байболат 33",
+   "views": 16,
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "gekc_YfQcUM",
+   "title": "ВОПРОСЫ - ОТВЕТЫ с бабушкой",
+   "views": 14,
+   "exact": true,
+   "delta": 0
+  }
+ ]
+}
