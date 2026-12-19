@@ -70,6 +70,14 @@ def main(plan_path, out_path, stills=False):
         s = int(t0 * SR); vo[s:s + len(a)] += a[:max(0, n - s)]
     mus = AU.music(total, plan.get("music", "mystery"), seed=abs(hash(plan["id"])) % 1000)[:n]
     if len(mus) < n: mus = np.pad(mus, (0, n - len(mus)))
+    # scenes with "mute_music": true (hearing test tones): music fades out for the whole scene incl. its pause
+    for k, sc in enumerate(scenes):
+        if sc.get("mute_music"):
+            a0 = int((sc["t0"] - 0.15) * SR); b0 = int(((scenes[k + 1]["t0"] if k + 1 < len(scenes) else total) - 0.05) * SR); fd = int(0.25 * SR)
+            gate = np.ones(n); gate[max(0, a0):max(0, b0)] = 0
+            ramp = np.linspace(1, 0, fd); s0 = max(0, a0 - fd); gate[s0:a0] = np.minimum(gate[s0:a0], ramp[-(a0 - s0):] if a0 > s0 else 1)
+            e1 = min(n, b0 + fd); gate[b0:e1] = np.minimum(gate[b0:e1], np.linspace(0, 1, fd)[:e1 - b0])
+            mus = mus * gate
     env = np.convolve((np.abs(vo) > 0.02).astype(float), np.ones(int(0.3 * SR)) / (0.3 * SR), "same")
     mlevel = 0.55 if voice == "none" else 0.30 - 0.16 * np.clip(env * 3, 0, 1)
     mix = vo + mus * mlevel
@@ -81,6 +89,9 @@ def main(plan_path, out_path, stills=False):
         if i > 0: add(AU.sfx("whoosh", i), sc["t0"] - 0.25, 0.5)
         for k, name in enumerate(sc.get("sfx", [])): add(AU.sfx(name, i * 10 + k), sc["t0"] + 0.1 * k, 0.8)
         for e in sc.get("els", []):
+            if e.get("tone"):  # pure sine test tone: {"v": "sfx", "at": 0.2, "tone": 8000, "len": 2.6, "gain": 0.09}
+                ln = float(e.get("len", 2.5)); tt = np.arange(int(ln * SR)) / SR; fade = np.minimum(1, np.minimum(tt, ln - tt) / 0.12)
+                add(np.sin(2 * np.pi * float(e["tone"]) * tt) * fade, sc["t0"] + e.get("_at", e.get("at", 0)), float(e.get("gain", 0.09)))
             if e.get("sfx"): add(AU.sfx(e["sfx"], i * 7 + 3), sc["t0"] + e.get("_at", e.get("at", 0)), 0.7)
             if e.get("press_sfx") and e.get("press") is not None: add(AU.sfx(e["press_sfx"], i * 7 + 5), sc["t0"] + e.get("_at", e.get("at", 0)) + e["press"], 0.8)
     mix = mix / max(1e-6, np.abs(mix).max()) * 0.92

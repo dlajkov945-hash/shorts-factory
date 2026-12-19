@@ -3348,6 +3348,120 @@ V.parka = (e, lt, t) => { // winter parka hood around a face, front view (light 
 };
 
 
+// ---------------------------------------------------------------- ear + puffer (19.12.2026)
+function doodleEar(o, t) { // big doodle ear, canal at (-20, 0), ~460 x 640. o: {ink, glow 0..1}
+  const ink = o.ink; ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.fillStyle = '#ffd2b0'; ctx.strokeStyle = ink; ctx.lineWidth = 11;
+  ctx.beginPath(); ctx.moveTo(-120, -250); ctx.bezierCurveTo(-60, -340, 200, -340, 220, -120); ctx.bezierCurveTo(235, 20, 150, 90, 110, 170);
+  ctx.bezierCurveTo(80, 230, 90, 300, 20, 320); ctx.bezierCurveTo(-60, 345, -120, 280, -110, 210); ctx.bezierCurveTo(-100, 150, -160, 120, -170, 40); ctx.bezierCurveTo(-180, -60, -170, -180, -120, -250); ctx.fill(); ctx.stroke();
+  ctx.lineWidth = 8; ctx.strokeStyle = alphaCol(ink, .75); ctx.beginPath(); ctx.moveTo(-90, -190); ctx.bezierCurveTo(-30, -265, 150, -250, 150, -110); ctx.bezierCurveTo(150, -10, 80, 40, 60, 110); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-60, 210); ctx.bezierCurveTo(-30, 170, 20, 190, 30, 240); ctx.stroke();
+  ctx.fillStyle = '#e9a98a'; ctx.beginPath(); ctx.ellipse(-30, 20, 70, 95, -.2, 0, 7); ctx.fill();
+  ctx.fillStyle = '#3a2420'; ctx.beginPath(); ctx.ellipse(-35, 25, 34, 46, -.2, 0, 7); ctx.fill();
+  if (o.glow > .01) { ctx.strokeStyle = alphaCol('#18b85a', .8 * o.glow); ctx.lineWidth = 10; glow('rgba(24,184,90,.8)', 24); ctx.beginPath(); ctx.ellipse(-35, 25, 60 + 8 * Math.sin(t * 8), 78 + 8 * Math.sin(t * 8), -.2, 0, 7); ctx.stroke(); noGlow(); }
+  ctx.restore();
+}
+V.ear = (e, lt, t) => { // doodle hearing test. mode 'ear' (default): big ear on the left, phone on the right, sine wave travels from the phone into the ear canal.
+  // freq Hz (number or [[sec, f]]): wave gets denser, label «8 000 Гц» (label: false hides; lx, ly, lsize), play 0..1 (or [[sec, v]]): wave + speaker rings on, glow green ring in the canal,
+  // step 1..steps (dots row under the ear, current one red; steps 5, sy), vol 0..1: volume slider on the phone («50%»), phones: true (headphones band over the ear),
+  // mode 'cochlea': unrolled cochlea strip: entrance (high pitch, red) on the left .. far end (low, blue) on the right, hair tufts; age 0..1 (or [[sec, v]]) bends and drops the tufts from the entrance first,
+  // wave: true (a sound wave runs in from the left), labels: false hides «ВХОД / ВЫСОКИЕ» and «НИЗКИЕ». hl + hlAt, mark + markAt. Put y 0.42, s 1.0.
+  const ink = INKC(), pu = .5 + .5 * Math.sin(t * 6), mode = e.mode || 'ear';
+  if (mode === 'cochlea') { const age = clamp(kfv(e.age, 0, lt)), x0 = -440, x1 = 470, n = 15, sd = hash(e.id || 'coch'); ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    // snail at the far left, strip unrolled to the right
+    ctx.strokeStyle = ink; ctx.lineWidth = 10; ctx.fillStyle = '#ffd9c4'; ctx.beginPath(); ctx.moveTo(x0, -40); ctx.lineTo(x1, -10); ctx.quadraticCurveTo(x1 + 40, 20, x1, 50); ctx.lineTo(x0, 80); ctx.closePath(); ctx.fill(); ctx.stroke();
+    const g = ctx.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, '#e0452b'); g.addColorStop(.5, '#e8a317'); g.addColorStop(1, '#2f6fd6'); ctx.fillStyle = g; rr(x0 + 10, 40, x1 - x0 - 30, 22, 10); ctx.fill();
+    const r = rng(sd);
+    for (let i = 0; i < n; i++) { const u = i / (n - 1), x = lerp(x0 + 40, x1 - 40, u), yb = lerp(-30, -14, u), dead = age * 1.25 - u * 1.1, bend = clamp(dead * 2.2), gone = dead > .55; if (gone) continue;
+      ctx.strokeStyle = lerpCol('#e0452b', '#2f6fd6', u); ctx.lineWidth = 9; for (let k = -1; k <= 1; k++) { const sw = Math.sin(t * 5 + i + k) * .08 * (1 - bend), a = -Math.PI / 2 + k * .3 + sw + bend * 1.25, L = lerp(95, 70, u) * (1 - .35 * bend);
+        ctx.beginPath(); ctx.moveTo(x + k * 8, yb); ctx.quadraticCurveTo(x + k * 8 + Math.cos(a) * L * .5 - bend * 20, yb + Math.sin(a) * L * .5, x + k * 8 + Math.cos(a) * L, yb + Math.sin(a) * L); ctx.stroke(); }
+      ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(x, yb, 8, 0, 7); ctx.fill(); }
+    // fallen bits
+    if (age > .2) { const rr2 = rng(sd + 3); ctx.strokeStyle = alphaCol('#e0452b', .7); ctx.lineWidth = 7; for (let i = 0; i < Math.round(8 * age); i++) { const x = x0 + 40 + rr2() * 320 * age, y = 150 + rr2() * 40; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 26, y + 10); ctx.stroke(); } }
+    // spiral at the entrance
+    ctx.save(); ctx.translate(x0 - 20, 20); ctx.strokeStyle = ink; ctx.lineWidth = 10; ctx.beginPath(); for (let a = 0; a < 12.6; a += .1) { const rad = 90 - a * 6.2; ctx.lineTo(Math.cos(a + Math.PI) * rad, Math.sin(a + Math.PI) * rad); } ctx.stroke(); ctx.restore();
+    if (e.wave) { const ph = (lt * .8) % 1, hx = lerp(x0 - 120, x1, ph); ctx.strokeStyle = alphaCol('#7a5cff', .9); ctx.lineWidth = 8; ctx.beginPath(); for (let x = Math.max(x0 - 200, hx - 260); x <= hx; x += 6) ctx.lineTo(x, -170 + Math.sin(x * .09 - t * 20) * 26 * (1 - Math.abs(x - hx + 130) / 160)); ctx.stroke(); }
+    if (e.labels !== false) { font('Hand', 62, 700); ctx.textAlign = 'center'; ctx.fillStyle = '#e0452b'; ctx.fillText('высокие', x0 + 140, 260); ctx.fillStyle = '#2f6fd6'; ctx.fillText('низкие', x1 - 110, 260);
+      font('Hand', 58, 700); ctx.fillStyle = alphaCol(ink, .85); ctx.fillText('вход', x0 - 20, -140); }
+    if (e.hl && lt >= (e.hlAt || 0)) { const k = clamp((lt - (e.hlAt || 0)) / .4); ctx.globalAlpha *= k; ctx.strokeStyle = alphaCol('#ff5a1f', .55 + .45 * pu); ctx.lineWidth = 10; glow('rgba(255,90,31,.8)', 24); ctx.beginPath(); ctx.ellipse(x0 + 120, -20, 190, 150, 0, 0, 7); ctx.stroke(); noGlow(); }
+    ctx.restore(); markBadge(e, lt, 330, -260); return; }
+  // ---- ear mode
+  const f = kfv(e.freq, 8000, lt), play = clamp(kfv(e.play, 0, lt)), vol = e.vol !== undefined ? kfv(e.vol, .5, lt) : null; ctx.save();
+  ctx.save(); ctx.translate(-230, 0); doodleEar({ ink, glow: play }, t); ctx.restore();
+  if (e.phones) { ctx.save(); ctx.translate(-230, 0); ctx.strokeStyle = ink; ctx.lineWidth = 12; ctx.fillStyle = '#2a2622'; ctx.beginPath(); ctx.arc(0, -40, 330, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke(); ctx.fillStyle = '#e0452b'; rr(-60, -90, 120, 230, 50); ctx.globalAlpha *= .0; ctx.fill(); ctx.restore(); }
+  // phone on the right
+  ctx.save(); ctx.translate(330, 20); ctx.rotate(-.08); ctx.fillStyle = '#2a2622'; ctx.strokeStyle = ink; ctx.lineWidth = 9; rr(-110, -210, 220, 420, 34); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fbf7ee'; rr(-92, -185, 184, 370, 20); ctx.fill();
+  ctx.fillStyle = '#2a2622'; ctx.beginPath(); ctx.moveTo(-40, -50); ctx.lineTo(-10, -50); ctx.lineTo(25, -85); ctx.lineTo(25, 85); ctx.lineTo(-10, 50); ctx.lineTo(-40, 50); ctx.closePath(); ctx.fill();
+  if (play > .01) { ctx.strokeStyle = alphaCol('#e0452b', play); ctx.lineWidth = 7; for (let k = 0; k < 2; k++) { ctx.beginPath(); ctx.arc(30, 0, 40 + k * 28 + 6 * Math.sin(t * 10 + k), -.7, .7); ctx.stroke(); } }
+  if (vol !== null) { ctx.fillStyle = alphaCol(ink, .2); rr(-70, 130, 140, 18, 9); ctx.fill(); ctx.fillStyle = '#2f6fd6'; rr(-70, 130, 140 * vol, 18, 9); ctx.fill(); ctx.fillStyle = '#fff'; ctx.strokeStyle = ink; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(-70 + 140 * vol, 139, 20, 0, 7); ctx.fill(); ctx.stroke();
+    font('Hand', 46, 700); ctx.fillStyle = '#2f6fd6'; ctx.textAlign = 'center'; ctx.fillText(Math.round(vol * 100) + '%', 0, 118); }
+  ctx.restore();
+  // the sine wave from the phone into the canal
+  if (play > .01) { const xa = 210, xb = -250, cyc = f / 650; ctx.save(); ctx.beginPath(); ctx.rect(xb, -200, xa - xb, 400); ctx.clip(); ctx.strokeStyle = alphaCol('#7a5cff', play); ctx.lineWidth = f > 15000 ? 5 : 7; ctx.beginPath();
+    for (let x = xb; x <= xa; x += 2) { const u = (x - xb) / (xa - xb), env = Math.sin(Math.min(1, u * 1.3) * Math.PI * .5); ctx.lineTo(x, 25 + Math.sin(u * cyc * 6.283 + t * 18) * 60 * env * play); } ctx.stroke(); ctx.restore(); }
+  // label
+  if (e.label !== false) { const s = Math.round(f).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' Гц'; ctx.save(); ctx.translate(e.lx ?? 0, e.ly ?? -420); font('Hand', e.lsize || 140, 700); ctx.textAlign = 'center';
+    ctx.lineWidth = 16; ctx.strokeStyle = '#fbf7ee'; ctx.strokeText(s, 0, 0); ctx.fillStyle = play > .5 ? '#7a5cff' : ink; ctx.fillText(s, 0, 0); ctx.restore(); }
+  // step dots
+  if (e.step) { const n = e.steps || 5, st = kfv(e.step, 1, lt); for (let i = 1; i <= n; i++) { const x = (i - (n + 1) / 2) * 110, y = e.sy ?? 430, cur = Math.round(st) === i, done = i < Math.round(st);
+      ctx.fillStyle = cur ? '#e0452b' : done ? ink : '#fbf7ee'; ctx.strokeStyle = ink; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(x, y, cur ? 34 + 4 * pu : 26, 0, 7); ctx.fill(); ctx.stroke();
+      font('Hand', 40, 700); ctx.textAlign = 'center'; ctx.fillStyle = cur || done ? '#fbf7ee' : ink; ctx.fillText(String(i), x, y + 14); } }
+  if (e.hl && lt >= (e.hlAt || 0)) { const k = clamp((lt - (e.hlAt || 0)) / .4); ctx.globalAlpha *= k; ctx.strokeStyle = alphaCol('#ff5a1f', .55 + .45 * pu); ctx.lineWidth = 10; glow('rgba(255,90,31,.8)', 24); ctx.beginPath(); ctx.ellipse(-230, 0, 280, 380, 0, 0, 7); ctx.stroke(); noGlow(); }
+  ctx.restore(); markBadge(e, lt, 330, -300);
+};
+
+function pufferTorso() { ctx.beginPath(); ctx.moveTo(-150, -440); ctx.quadraticCurveTo(-300, -420, -330, -330); ctx.lineTo(-320, 430); ctx.quadraticCurveTo(0, 470, 320, 430); ctx.lineTo(330, -330); ctx.quadraticCurveTo(300, -420, 150, -440); ctx.quadraticCurveTo(0, -400, -150, -440); ctx.closePath(); }
+V.puffer = (e, lt, t) => { // down jacket front (light theme), ~900 x 950 around (0,0). All values number or [[sec, v]]:
+  // stitch 0..1 quilting seams appear (0 = a smooth sack), quilt 'lines' (horizontal channels, default) | 'diamond' (1936 diamond quilting), xray 0..1 down clusters visible inside,
+  // slide 0..1 (needs stitch 0): the down slides to the hem: top goes flat and blue, the hem bulges; thermal 0..1: warm orange channels, blue cold stripes on the seams + heat wisps leaving at the seams,
+  // mode 'cross': two cut-away strips side by side: left sewn-through (seams pinched to zero, blue cold arrows), right box baffles (fabric walls, even down); la/lb labels, ma/mb marks at maAt/mbAt.
+  // color, hl: true (glow on one seam: hlY local y, hlAt), mark + markAt. Put y 0.44, s 0.9.
+  const ink = '#1d1a22', col = e.color || '#ff5a1f', pu = .5 + .5 * Math.sin(t * 6), sd = hash(e.id || 'puff');
+  const fluff = (x, y, r, a = 1) => { ctx.globalAlpha *= a; ctx.fillStyle = '#ffffff'; ctx.strokeStyle = alphaCol('#b9b0a2', .9); ctx.lineWidth = 3; ctx.beginPath(); for (let k = 0; k < 9; k++) { const an = k / 9 * 6.283 + t * .4; ctx.lineTo(x + Math.cos(an) * r * (k % 2 ? .65 : 1), y + Math.sin(an) * r * (k % 2 ? .65 : 1)); } ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.globalAlpha /= a; };
+  if (e.mode === 'cross') { for (const [kind, x, lab, mk, mat] of [['sewn', -255, e.la || '', e.ma, e.maAt], ['box', 255, e.lb || '', e.mb, e.mbAt]]) { ctx.save(); ctx.translate(x, 0); const w = 440, n = 3, cw = w / n; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      if (kind === 'sewn') { ctx.fillStyle = hexMix(col, '#ffffff', .15); ctx.strokeStyle = ink; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-w / 2, 0);
+        for (let i = 0; i < n; i++) ctx.quadraticCurveTo(-w / 2 + (i + .5) * cw, -150, -w / 2 + (i + 1) * cw, 0); for (let i = n - 1; i >= 0; i--) ctx.quadraticCurveTo(-w / 2 + (i + .5) * cw, 150, -w / 2 + i * cw, 0); ctx.fill(); ctx.stroke();
+        const r = rng(sd); for (let i = 0; i < n; i++) for (let k = 0; k < 7; k++) { const u = .2 + r() * .6, hy = Math.sin(u * Math.PI) * 55; fluff(-w / 2 + (i + u) * cw, (r() - .5) * 1.4 * hy, 15); }
+        for (let i = 1; i < n; i++) { const sx = -w / 2 + i * cw; ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(sx, 0, 9, 0, 7); ctx.fill(); const ph = (t * .9 + i * .3) % 1; ctx.strokeStyle = alphaCol('#2f6fd6', 1 - ph); ctx.lineWidth = 8;
+          ctx.beginPath(); ctx.moveTo(sx, -20 - ph * 140); ctx.lineTo(sx - 14, -40 - ph * 140); ctx.moveTo(sx, -20 - ph * 140); ctx.lineTo(sx + 14, -40 - ph * 140); ctx.moveTo(sx, -20); ctx.lineTo(sx, -30 - ph * 140); ctx.stroke(); } }
+      else { ctx.fillStyle = hexMix(col, '#ffffff', .15); ctx.strokeStyle = ink; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-w / 2, -95); for (let i = 0; i < n; i++) ctx.quadraticCurveTo(-w / 2 + (i + .5) * cw, -125, -w / 2 + (i + 1) * cw, -95);
+        ctx.lineTo(w / 2, 95); for (let i = n - 1; i >= 0; i--) ctx.quadraticCurveTo(-w / 2 + (i + .5) * cw, 125, -w / 2 + i * cw, 95); ctx.closePath(); ctx.fill(); ctx.stroke();
+        const r = rng(sd + 1); for (let i = 0; i < n; i++) for (let k = 0; k < 9; k++) fluff(-w / 2 + (i + .12 + r() * .76) * cw, (r() - .5) * 150, 15);
+        ctx.strokeStyle = alphaCol(ink, .8); ctx.lineWidth = 6; for (let i = 1; i < n; i++) { const sx = -w / 2 + i * cw; ctx.beginPath(); ctx.moveTo(sx, -95); ctx.lineTo(sx, 95); ctx.stroke(); } }
+      font('IDB', 50); ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.fillText(lab, 0, 250); ctx.restore(); markBadge({ mark: mk, markAt: mat || 0 }, lt, x + 150, -210); } return; }
+  const stitch = clamp(kfv(e.stitch, 1, lt)), xray = clamp(kfv(e.xray, 0, lt)), slide = clamp(kfv(e.slide, 0, lt)) * (1 - stitch), th = clamp(kfv(e.thermal, 0, lt)), quilt = e.quilt || 'lines';
+  const top = -400, bot = 440, n = 7, ys = Array.from({ length: n + 1 }, (_, i) => lerp(top, bot, i / n));
+  ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  // sleeves
+  for (const sg of [-1, 1]) { ctx.fillStyle = hexMix(col, '#000000', .12); ctx.strokeStyle = ink; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(sg * 300, -390); ctx.quadraticCurveTo(sg * 430, -330, sg * 470, 380); ctx.lineTo(sg * 340, 400); ctx.lineTo(sg * 330, -200); ctx.closePath(); ctx.fill(); ctx.stroke();
+    if (stitch > .01) { ctx.strokeStyle = alphaCol(ink, .5 * stitch); ctx.lineWidth = 5; for (let k = 1; k < 5; k++) { const y = lerp(-280, 380, k / 5); ctx.beginPath(); ctx.moveTo(sg * lerp(370, 345, k / 5), y); ctx.lineTo(sg * lerp(400, 465, k / 5), y - 10); ctx.stroke(); } } }
+  // hem bulge when the down slid down
+  if (slide > .01) { ctx.fillStyle = col; ctx.strokeStyle = ink; ctx.lineWidth = 9; ctx.beginPath(); ctx.ellipse(0, 380, 330 + 60 * slide, 60 + 90 * slide, 0, 0, Math.PI); ctx.fill(); ctx.stroke(); }
+  // torso body
+  ctx.save(); pufferTorso(); ctx.fillStyle = col; ctx.fill(); ctx.clip();
+  if (stitch < .99) { const g = ctx.createLinearGradient(0, top, 0, bot); g.addColorStop(0, hexMix(col, slide > .3 ? '#7fa6d8' : '#ffffff', .25 + .35 * slide)); g.addColorStop(1, hexMix(col, '#000000', .15)); ctx.globalAlpha = 1 - stitch; ctx.fillStyle = g; ctx.fillRect(-400, top - 60, 800, bot - top + 120); ctx.globalAlpha = 1; }
+  if (stitch > .01) { ctx.globalAlpha = stitch; for (let i = 0; i < n; i++) { const g = ctx.createLinearGradient(0, ys[i], 0, ys[i + 1]); g.addColorStop(0, hexMix(col, '#000000', .25)); g.addColorStop(.45, hexMix(col, '#ffffff', .28)); g.addColorStop(1, hexMix(col, '#000000', .3)); ctx.fillStyle = g; ctx.fillRect(-400, ys[i], 800, ys[i + 1] - ys[i]); }
+    if (quilt === 'diamond') { ctx.fillStyle = col; ctx.fillRect(-400, top - 60, 800, bot - top + 120); ctx.strokeStyle = hexMix(col, '#000000', .35); ctx.lineWidth = 7; for (let k = -10; k <= 10; k++) { ctx.beginPath(); ctx.moveTo(k * 120 - 500, top - 60); ctx.lineTo(k * 120 + 500, bot + 60); ctx.moveTo(k * 120 + 500, top - 60); ctx.lineTo(k * 120 - 500, bot + 60); ctx.stroke(); } }
+    ctx.globalAlpha = 1; }
+  // thermal overlay
+  if (th > .01) { for (let i = 0; i < n; i++) { const g = ctx.createLinearGradient(0, ys[i], 0, ys[i + 1]); g.addColorStop(0, alphaCol('#2f6fd6', .75 * th)); g.addColorStop(.18, alphaCol('#ff8a2b', .55 * th)); g.addColorStop(.5, alphaCol('#ffcf3a', .6 * th)); g.addColorStop(.82, alphaCol('#ff8a2b', .55 * th)); g.addColorStop(1, alphaCol('#2f6fd6', .75 * th)); ctx.fillStyle = g; ctx.fillRect(-400, ys[i], 800, ys[i + 1] - ys[i]); } }
+  // down clusters
+  if (xray > .01) { ctx.fillStyle = alphaCol('#1d1a22', .25 * xray); ctx.fillRect(-400, top - 60, 800, bot - top + 120); const r = rng(sd + 7);
+    for (let i = 0; i < n; i++) for (let k = 0; k < 11; k++) { const x = (r() - .5) * 560, y0 = lerp(ys[i] + 22, ys[i + 1] - 22, r()), yF = lerp(250, 440, r()) + (r() - .5) * 40, d = r() * .5, ks = easeIO(clamp((slide - d * .6) / .6)); fluff(x + Math.sin(t * 2 + k) * 2, lerp(y0, yF, ks), 16 + r() * 6, xray); } }
+  if (slide > .3) { ctx.fillStyle = alphaCol('#ffffff', .8 * (slide - .3)); for (let i = 0; i < 5; i++) { const x = -200 + i * 100, y = -260 + Math.sin(t * 3 + i) * 10; ctx.save(); ctx.translate(x, y); ctx.strokeStyle = alphaCol('#2f6fd6', .9 * (slide - .3) / .7); ctx.lineWidth = 6; for (let k = 0; k < 3; k++) { ctx.rotate(Math.PI / 3); ctx.beginPath(); ctx.moveTo(-20, 0); ctx.lineTo(20, 0); ctx.stroke(); } ctx.restore(); } }
+  ctx.restore();
+  // seams
+  if (stitch > .01 && quilt === 'lines') { ctx.strokeStyle = alphaCol(ink, .85); ctx.lineWidth = 5; ctx.setLineDash([16, 10]); for (let i = 1; i < n; i++) { const w = 340 * Math.min(1, stitch * 1.4 - (i - 1) * .05); if (w <= 0) continue; ctx.beginPath(); ctx.moveTo(-w, ys[i]); ctx.quadraticCurveTo(0, ys[i] + 12, w, ys[i]); ctx.stroke(); } ctx.setLineDash([]); }
+  if (th > .3) { for (let i = 1; i < n; i++) for (const sg of [-1, 1]) { const ph = (t * .8 + i * .21 + (sg > 0 ? .5 : 0)) % 1; ctx.strokeStyle = alphaCol('#ff8a2b', (1 - ph) * th); ctx.lineWidth = 7; ctx.beginPath(); const x0 = sg * (330 + ph * 120); ctx.moveTo(x0, ys[i]); ctx.quadraticCurveTo(x0 + sg * 20, ys[i] - 20, x0 + sg * 40, ys[i] - 5); ctx.stroke(); } }
+  // outline, zipper, collar
+  ctx.strokeStyle = ink; ctx.lineWidth = 10; pufferTorso(); ctx.stroke();
+  ctx.strokeStyle = alphaCol(ink, .8); ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(0, -410); ctx.lineTo(0, 455); ctx.stroke(); ctx.fillStyle = '#c9c2b6'; rr(-14, -380, 28, 60, 8); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = hexMix(col, '#000000', .1); ctx.lineWidth = 9; ctx.strokeStyle = ink; ctx.beginPath(); ctx.moveTo(-150, -440); ctx.quadraticCurveTo(-170, -520, -120, -540); ctx.quadraticCurveTo(0, -500, 120, -540); ctx.quadraticCurveTo(170, -520, 150, -440); ctx.quadraticCurveTo(0, -400, -150, -440); ctx.fill(); ctx.stroke();
+  if (e.hl && lt >= (e.hlAt || 0)) { const k = clamp((lt - (e.hlAt || 0)) / .4), y = e.hlY ?? ys[3]; ctx.globalAlpha *= k; ctx.strokeStyle = alphaCol('#ffcf3a', .6 + .4 * pu); ctx.lineWidth = 16; glow('rgba(255,207,58,.9)', 30); ctx.beginPath(); ctx.moveTo(-330, y); ctx.quadraticCurveTo(0, y + 12, 330, y); ctx.stroke(); noGlow(); ctx.globalAlpha /= k || 1; }
+  ctx.restore(); markBadge(e, lt, 330, -420);
+};
+
 // ---------------------------------------------------------------- post
 function post(t) {
   const fi = Math.round(t * FPS);
