@@ -3484,6 +3484,133 @@ window.seek = (t) => {
   captions(t);
   post(t);
 };
+// ---------------------------------------------------------------- nail + ferrite (20.12.2026)
+V.nail = (e, lt, t) => { // doodle capillary refill test: thumb pointing up seen from the back, big nail. All values number or [[sec, v]]:
+  // press 0..1 the other thumb comes down from the top right and squeezes the nail, white 0..1 nail blanched (pink returns from the nail base as a growing blob),
+  // timer 'down' ring (limit, t0, tx, ty, tr) | 'up' stopwatch (t0, stop, warn, tx, ty, tsize), caps 0..1 zoom circle with capillary loops (fx, fy), empty 0..1 loops drained pale,
+  // flow (dots speed, default 1), cold 0..1 bluish finger + snowflakes, warm 0..1 orange glow + heat lines, hl glow ring on the nail (hlAt / hlAt_on), mark + markAt. y 0.5, s 1.0.
+  const ink = INKC(), press = clamp(kfv(e.press, 0, lt)), white = clamp(kfv(e.white, 0, lt)), caps = clamp(kfv(e.caps, 0, lt)), empty = clamp(kfv(e.empty, 0, lt)),
+    cold = clamp(kfv(e.cold, 0, lt)), warm = clamp(kfv(e.warm, 0, lt)), pu = .5 + .5 * Math.sin(t * 6), sd = hash(e.id || 'nail');
+  const skin = lerpCol('#ffd9b8', '#c9d6ec', cold);
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (warm > .01) { const g = ctx.createRadialGradient(0, -80, 40, 0, -80, 460); g.addColorStop(0, alphaCol('#ff8a2b', .45 * warm)); g.addColorStop(1, alphaCol('#ff8a2b', 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, -80, 460, 0, 7); ctx.fill();
+    ctx.strokeStyle = alphaCol('#ff5a1f', .8 * warm); ctx.lineWidth = 8; for (const sx of [-250, 250]) for (let k = 0; k < 2; k++) { const y0 = -60 - ((t * 90 + k * 120) % 240); ctx.beginPath(); ctx.moveTo(sx + k * 30, y0); for (let j = 1; j <= 6; j++) ctx.lineTo(sx + k * 30 + (j % 2 ? 14 : -14), y0 - j * 16); ctx.stroke(); } }
+  // finger (thumb, pointing up), wobbly outline
+  const shiv = cold > .4 ? Math.sin(t * 48) * 4 * cold : 0; ctx.translate(shiv, 0);
+  ctx.fillStyle = skin; ctx.strokeStyle = ink; ctx.lineWidth = 10;
+  ctx.beginPath(); ctx.moveTo(-160, 560); ctx.lineTo(-165, -170); ctx.bezierCurveTo(-165, -400, 165, -400, 165, -170); ctx.lineTo(160, 560); ctx.fill(); ctx.stroke();
+  ctx.lineWidth = 6; ctx.strokeStyle = alphaCol(ink, .55); for (const y of [175, 205]) { ctx.beginPath(); ctx.moveTo(-70, y); ctx.quadraticCurveTo(0, y + 12, 70, y); ctx.stroke(); }
+  // nail: pink, blanched white, pink blob grows back from the base
+  const nailPath = () => { ctx.beginPath(); ctx.moveTo(-112, -40); ctx.lineTo(-115, -200); ctx.bezierCurveTo(-115, -322, 115, -322, 115, -200); ctx.lineTo(112, -40); ctx.quadraticCurveTo(0, -18, -112, -40); ctx.closePath(); };
+  const pink = lerpCol('#f39aa3', '#c3a9c9', cold);
+  ctx.save(); nailPath(); ctx.clip();
+  ctx.fillStyle = white > .02 ? '#f7f1ea' : pink; ctx.fillRect(-140, -340, 280, 340);
+  if (white > .02 && white < .999) { const R = (1 - white) * 330, wob = (a) => R * (1 + .06 * Math.sin(a * 5 + t * 4)); ctx.fillStyle = pink; ctx.beginPath(); for (let k = 0; k <= 36; k++) { const a = k / 36 * Math.PI * 2, r = wob(a); ctx.lineTo(Math.cos(a) * r * 1.15, -30 + Math.sin(a) * r); } ctx.fill(); }
+  ctx.fillStyle = alphaCol('#ffffff', .55); ctx.beginPath(); ctx.ellipse(0, -40, 70, 34, 0, Math.PI, 0); ctx.fill(); // lunula
+  ctx.fillStyle = alphaCol('#ffffff', .5); rr(-80, -265, 26, 160, 13); ctx.fill(); // shine
+  ctx.restore(); ctx.strokeStyle = ink; ctx.lineWidth = 9; nailPath(); ctx.stroke();
+  ctx.lineWidth = 6; ctx.strokeStyle = alphaCol(ink, .5); ctx.beginPath(); ctx.moveTo(-138, -30); ctx.quadraticCurveTo(0, 0, 138, -30); ctx.stroke();
+  if (white > .5 && press < .3) { ctx.save(); ctx.globalAlpha *= clamp((white - .5) * 3) * (.6 + .4 * pu); font('Hand', 56, 700); ctx.fillStyle = '#7a7064'; ctx.textAlign = 'center'; ctx.fillText('БЕЛЫЙ', 0, -120); ctx.restore(); }
+  // the other thumb presses from the top right
+  if (press > .01) { const k = easeOut(press), ox = (1 - k) * 360, oy = (1 - k) * -420; ctx.save(); ctx.translate(40 + ox, -175 + oy); ctx.rotate(-2.35); ctx.globalAlpha *= clamp(press * 3);
+    ctx.fillStyle = '#f2c4a8'; ctx.strokeStyle = ink; ctx.lineWidth = 10; rr(-95, -40, 190, 720, 95); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = alphaCol('#ffffff', .55); rr(-58, -10, 116, 120, 50); ctx.fill(); ctx.strokeStyle = alphaCol(ink, .5); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-60, 130); ctx.quadraticCurveTo(0, 145, 60, 130); ctx.stroke();
+    ctx.restore();
+    if (press > .9) { ctx.save(); ctx.strokeStyle = alphaCol('#e0452b', .7 + .3 * pu); ctx.lineWidth = 9; for (const a of [-2.6, -2.2, -.9, -.5]) { ctx.beginPath(); ctx.moveTo(Math.cos(a) * 230, -170 + Math.sin(a) * 230); ctx.lineTo(Math.cos(a) * 290, -170 + Math.sin(a) * 290); ctx.stroke(); } ctx.restore(); } }
+  if (cold > .05) { ctx.save(); ctx.strokeStyle = alphaCol('#2f6fd6', .85 * cold); ctx.lineWidth = 7; const r = rng(sd);
+    for (let i = 0; i < 9; i++) { const x = (r() - .5) * 760, y = ((r() * 900 + t * 60 * (.6 + r())) % 900) - 600, s2 = 16 + r() * 16; ctx.save(); ctx.translate(x, y); ctx.rotate(t * .8 + i);
+      for (let a = 0; a < 3; a++) { ctx.rotate(Math.PI / 3); ctx.beginPath(); ctx.moveTo(-s2, 0); ctx.lineTo(s2, 0); ctx.stroke(); } ctx.restore(); } ctx.restore(); }
+  if (e.hl && lt >= (e.hlAt || 0)) { const k = clamp((lt - (e.hlAt || 0)) / .4); ctx.save(); ctx.globalAlpha *= k; ctx.strokeStyle = alphaCol('#ff5a1f', .55 + .45 * pu); ctx.lineWidth = 10; glow('rgba(255,90,31,.8)', 26);
+    ctx.beginPath(); ctx.ellipse(0, -170, 190, 210, 0, 0, 7); ctx.stroke(); noGlow(); ctx.restore(); }
+  // zoom circle: capillary hairpin loops under the nail
+  if (caps > .01) { const cx = e.fx ?? 330, cy = e.fy ?? -560, R = 240 * spring(caps, 10, 7); ctx.save();
+    ctx.strokeStyle = alphaCol(ink, .5); ctx.lineWidth = 6; ctx.setLineDash([14, 12]); ctx.beginPath(); ctx.moveTo(60, -200); ctx.lineTo(cx - R * .6, cy + R * .8); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(cx, cy, Math.max(1, R), 0, 7); ctx.fillStyle = lerpCol('#ffd3d0', '#f6efe8', empty); ctx.fill(); ctx.save(); ctx.clip();
+    const col = lerpCol('#d8283a', '#f0c9c9', empty), fl = e.flow ?? 1;
+    for (let i = 0; i < 4; i++) { const x = cx - 150 + i * 100, top = cy - 150, bot = cy + 230; ctx.strokeStyle = col; ctx.lineWidth = 24; ctx.beginPath(); ctx.moveTo(x - 22, bot); ctx.lineTo(x - 22, top + 30); ctx.arc(x, top + 30, 22, Math.PI, 0); ctx.lineTo(x + 22, bot); ctx.stroke();
+      if (empty < .9) { ctx.fillStyle = alphaCol('#8a0f1e', 1 - empty); const L = (bot - top - 30) * 2 + 70; for (let d = 0; d < 6; d++) { let u = ((d / 6 + t * .35 * fl + i * .13) % 1) * L, px, py;
+        if (u < bot - top - 30) { px = x - 22; py = bot - u; } else if (u < bot - top - 30 + 70) { const a = Math.PI + (u - (bot - top - 30)) / 70 * Math.PI; px = x + Math.cos(a) * 22; py = top + 30 + Math.sin(a) * 22; } else { px = x + 22; py = top + 30 + (u - (bot - top - 30) - 70); }
+        ctx.beginPath(); ctx.arc(px, py, 9, 0, 7); ctx.fill(); } } }
+    ctx.restore(); ctx.strokeStyle = ink; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(cx, cy, Math.max(1, R), 0, 7); ctx.stroke(); ctx.restore(); }
+  ctx.restore();
+  if (e.timer === 'down') { const lim = e.limit || 5, rem = Math.max(0, lim - (e.t0 || 0) - lt); ctx.save(); ctx.translate(e.tx ?? -300, e.ty ?? -420); ringTimer(rem, lim, e.done || rem <= 0, e.tr || 100); ctx.restore(); }
+  if (e.timer === 'up') { let sec = Math.max(0, lt - (e.t0 || 0)); if (e.stop !== undefined) sec = Math.min(sec, e.stop); const str = sec.toFixed(1).replace('.', ',') + ' с', red = sec >= (e.warn ?? 3);
+    ctx.save(); ctx.translate(e.tx ?? 0, e.ty ?? -470); font('Hand', e.tsize || 170, 700); ctx.textAlign = 'center'; ctx.lineWidth = 16; ctx.strokeStyle = '#fbf7ee'; ctx.strokeText(str, 0, 0); ctx.fillStyle = red ? '#e0452b' : '#2f6fd6'; ctx.fillText(str, 0, 0); ctx.restore(); }
+  markBadge(e, lt, 300, -200);
+};
+
+function ferriteBead(w, h, open, hot, t, ink) { // bead centred at 0,0 around a horizontal cable; open 0..1 top shell lifts and shows the grey ferrite ring
+  ctx.save(); ctx.lineWidth = 9; ctx.strokeStyle = ink;
+  if (hot > .01) { glow(alphaCol('#ff7a1a', .9), 60 * hot); }
+  const lift = open * 170;
+  // ferrite ring (visible when open)
+  if (open > .01) { ctx.fillStyle = lerpCol('#5d5a62', '#c9561d', hot * .6); rr(-w * .38, -h * .36, w * .76, h * .72, 22); ctx.fill(); ctx.stroke(); const r = rng(77); ctx.fillStyle = alphaCol('#ffffff', .25);
+    for (let i = 0; i < 26; i++) { ctx.beginPath(); ctx.arc((r() - .5) * w * .66, (r() - .5) * h * .6, 3 + r() * 4, 0, 7); ctx.fill(); } }
+  // bottom shell
+  ctx.fillStyle = lerpCol('#2b2a30', '#7a2a10', hot * .5); ctx.beginPath(); ctx.roundRect(-w / 2, 0, w, h / 2, [0, 0, h / 2.4, h / 2.4]); ctx.fill(); ctx.stroke();
+  // top shell
+  ctx.save(); ctx.translate(0, -lift); ctx.rotate(-open * .12); ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h / 2, [h / 2.4, h / 2.4, 0, 0]); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = alphaCol('#ffffff', .18); rr(-w / 2 + 24, -h / 2 + 14, w - 48, 16, 8); ctx.fill(); ctx.restore();
+  noGlow();
+  if (hot > .01) { ctx.strokeStyle = alphaCol('#ff5a1f', .9 * hot); ctx.lineWidth = 7; for (let k = 0; k < 3; k++) { const x0 = (k - 1) * w * .28, y0 = -h / 2 - lift - 20 - ((t * 80 + k * 30) % 90); ctx.beginPath(); ctx.moveTo(x0, y0); for (let j = 1; j <= 4; j++) ctx.lineTo(x0 + (j % 2 ? 12 : -12), y0 - j * 18); ctx.stroke(); } }
+  ctx.restore();
+}
+function zig(x0, x1, y, amp, waves, phase) { ctx.beginPath(); const n = Math.max(2, Math.round((x1 - x0) / 6)); for (let i = 0; i <= n; i++) { const x = lerp(x0, x1, i / n); ctx.lineTo(x, y + Math.sin((x / (x1 - x0 || 1)) * waves * 6.283 + phase) * amp); } ctx.stroke(); }
+V.ferrite = (e, lt, t) => { // light-theme ferrite bead on a charger cable. Values number or [[sec, v]]:
+  // bead 0..1 pop in, open 0..1 shell lifts to show the grey ferrite ring, antenna 0..1 red waves radiate from the cable, inbound 0..1 waves fly into the cable from a microwave (top left),
+  // current 0..1 blue charge dots run left->right through the bead, noise 0..1 red squiggle runs along the cable, block 0..1 squiggle dies inside the bead and the bead glows hot,
+  // victims 0..1 radio + monitor + speaker above the cable, jam 0..1 they shake with red static, drop 0..1 bead falls from above onto the cable (clip-on), scissors 0..1 scissors come at the bead and get a red cross,
+  // mode 'board': a green circuit board with tiny black SMD beads glowing (hl), bx bead x (default 120), plug true draws a USB plug on the right. y 0.45, s 1.0.
+  const ink = INKC(), bead = clamp(kfv(e.bead, 1, lt)), open = clamp(kfv(e.open, 0, lt)), ant = clamp(kfv(e.antenna, 0, lt)), inb = clamp(kfv(e.inbound, 0, lt)), cur = clamp(kfv(e.current, 0, lt)),
+    noi = clamp(kfv(e.noise, 0, lt)), blk = clamp(kfv(e.block, 0, lt)), vic = clamp(kfv(e.victims, 0, lt)), jam = clamp(kfv(e.jam, 0, lt)), drop = clamp(kfv(e.drop, 1, lt)), sc = clamp(kfv(e.scissors, 0, lt)), pu = .5 + .5 * Math.sin(t * 6);
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (e.mode === 'board') { // circuit board
+    ctx.fillStyle = '#1f7a4a'; ctx.strokeStyle = ink; ctx.lineWidth = 10; rr(-430, -300, 860, 600, 30); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = alphaCol('#d9b54a', .8); ctx.lineWidth = 8; for (const [a, b, c2, d] of [[-380, -200, 380, -200], [-380, 60, -40, 60], [-40, 60, -40, 220], [60, -60, 380, -60], [60, -60, 60, 220], [-300, -200, -300, 220], [200, -200, 200, 120]]) { ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c2, d); ctx.stroke(); }
+    ctx.fillStyle = '#1d1a22'; rr(-260, -130, 200, 140, 12); ctx.fill(); rr(120, 40, 180, 180, 12); ctx.fill(); ctx.fillStyle = '#c9c4bd'; for (let i = 0; i < 6; i++) { ctx.fillRect(-250 + i * 32, -146, 12, 16); ctx.fillRect(-250 + i * 32, 10, 12, 16); }
+    font('Mono', 26, 700); ctx.fillStyle = '#8b8790'; ctx.fillText('CHIP', -205, -50);
+    const smd = [[-40, 60], [200, -60], [-300, 150], [60, 180], [300, -200]]; smd.forEach(([x, y], i) => { const k = e.hl ? clamp((lt - (e.hlAt || 0) - i * .15) / .3) : 0;
+      if (k > 0) { ctx.save(); ctx.globalAlpha *= k; ctx.strokeStyle = alphaCol('#ff5a1f', .6 + .4 * pu); ctx.lineWidth = 8; glow('rgba(255,90,31,.8)', 20); ctx.beginPath(); ctx.arc(x, y, 52, 0, 7); ctx.stroke(); noGlow(); ctx.restore(); }
+      ctx.fillStyle = '#2b2a30'; ctx.strokeStyle = ink; ctx.lineWidth = 5; rr(x - 26, y - 14, 52, 28, 6); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#c9c4bd'; ctx.fillRect(x - 30, y - 12, 8, 24); ctx.fillRect(x + 22, y - 12, 8, 24); });
+    ctx.restore(); markBadge(e, lt, 330, -260); return; }
+  const bx = e.bx ?? 0, BW = 250, BH = 170, x0 = -700, x1 = e.plug === false ? 700 : 300;
+  // victims above
+  if (vic > .01) { const items = [['radio', -250], ['monitor', 0], ['speaker', 250]]; items.forEach(([k, x], i) => { const kk = spring(clamp(vic * 3 - i * .4), 10, 7); if (kk <= 0) return;
+      const jx = jam > .01 ? (noise1(t * 30, i) * 12 * jam) : 0, jy = jam > .01 ? (noise1(t * 30 + 9, i) * 8 * jam) : 0; ctx.save(); ctx.translate(x + jx, -400 + jy); ctx.scale(kk * .72, kk * .72); ctx.fillStyle = '#ffffff'; ctx.strokeStyle = ink; ctx.lineWidth = 8;
+      if (k === 'radio') { rr(-110, -70, 220, 140, 22); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-70, -70); ctx.lineTo(-30, -150); ctx.stroke(); ctx.beginPath(); ctx.arc(-45, 5, 40, 0, 7); ctx.stroke(); ctx.fillStyle = T.acc; rr(15, -30, 70, 26, 8); ctx.fill(); }
+      else if (k === 'monitor') { rr(-130, -90, 260, 160, 16); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, 70); ctx.lineTo(0, 110); ctx.moveTo(-50, 110); ctx.lineTo(50, 110); ctx.stroke();
+        ctx.fillStyle = jam > .3 && Math.floor(t * 12) % 2 ? '#3a3640' : '#7a5cff'; rr(-108, -70, 216, 120, 8); ctx.fill(); if (jam > .3) { ctx.strokeStyle = alphaCol('#ffffff', .7); ctx.lineWidth = 4; for (let j = 0; j < 4; j++) { const yy = -60 + ((t * 300 + j * 31) % 110); ctx.beginPath(); ctx.moveTo(-104, yy); ctx.lineTo(104, yy); ctx.stroke(); } } }
+      else { rr(-70, -110, 140, 220, 20); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(0, 30, 46, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(0, -55, 22, 0, 7); ctx.stroke(); }
+      if (jam > .2) { ctx.strokeStyle = alphaCol('#e0452b', .9); ctx.lineWidth = 6; for (const sg of [-1, 1]) zig(sg * 150 - 20, sg * 150 + 20, -100, 10, 3, t * 30); font('IDB', 40); ctx.fillStyle = '#e0452b'; ctx.textAlign = 'center'; if (k === 'speaker') ctx.fillText('ЖЖЖ', 0, -140); if (k === 'radio') ctx.fillText('ТРЕСК', 60, -110); }
+      ctx.restore(); }); }
+  // microwave (inbound source)
+  if (inb > .01) { const kk = spring(clamp(inb * 2), 10, 7); ctx.save(); ctx.translate(-190, -430); ctx.scale(kk * .8, kk * .8); ctx.fillStyle = '#ffffff'; ctx.strokeStyle = ink; ctx.lineWidth = 8; rr(-150, -95, 300, 190, 20); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#2b2a30'; rr(-125, -70, 180, 140, 12); ctx.fill(); ctx.fillStyle = alphaCol('#ffd36b', .5 + .5 * pu); rr(-112, -57, 154, 114, 8); ctx.fill(); ctx.fillStyle = ink; for (let j = 0; j < 3; j++) { ctx.beginPath(); ctx.arc(100, -45 + j * 40, 9, 0, 7); ctx.fill(); } ctx.restore();
+    ctx.save(); ctx.strokeStyle = alphaCol('#e0452b', .85 * inb); ctx.lineWidth = 7; for (let k = 0; k < 3; k++) { const f = ((t * .9 + k / 3) % 1); ctx.globalAlpha = (1 - f) * inb; ctx.save(); ctx.translate(lerp(-170, -120, f), lerp(-330, -40, f)); ctx.rotate(1.2); zig(-60, 60, 0, 12, 3, t * 20); ctx.restore(); } ctx.restore(); }
+  // antenna waves from the cable
+  if (ant > .01) { ctx.save(); const segR = blk > .5 ? bx - BW / 2 : x1; for (let k = 0; k < 3; k++) { const f = (t * .7 + k / 3) % 1; ctx.globalAlpha = (1 - f) * ant; ctx.strokeStyle = '#e0452b'; ctx.lineWidth = 7;
+      for (const sg of [-1, 1]) { const y = sg * (40 + f * (sg < 0 ? 300 : 150)); ctx.beginPath(); const n = 40; for (let i = 0; i <= n; i++) { const x = lerp(x0 + 60, segR - 40, i / n); ctx.lineTo(x, y + Math.sin(i * 1.7 + t * 18) * 9 * (1 - f * .5)); } ctx.stroke(); } } ctx.restore(); }
+  // cable
+  ctx.strokeStyle = ink; ctx.lineWidth = 50; ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x1, 0); ctx.stroke(); ctx.strokeStyle = '#3b3841'; ctx.lineWidth = 34; ctx.beginPath(); ctx.moveTo(x0, 0); ctx.lineTo(x1, 0); ctx.stroke();
+  ctx.strokeStyle = alphaCol('#ffffff', .2); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x0, -8); ctx.lineTo(x1, -8); ctx.stroke();
+  // plug
+  if (e.plug !== false) { ctx.fillStyle = '#e9e5ef'; ctx.strokeStyle = ink; ctx.lineWidth = 8; rr(x1 - 10, -48, 150, 96, 22); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#c9c4bd'; rr(x1 + 136, -28, 110, 56, 18); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#7d7882'; rr(x1 + 158, -10, 66, 20, 8); ctx.fill(); }
+  // charge dots
+  if (cur > .01) { ctx.save(); ctx.globalAlpha *= cur; ctx.fillStyle = '#2f9bff'; glow('rgba(47,155,255,.8)', 18); for (let i = 0; i < 9; i++) { const x = x0 + ((t * 180 + i * (x1 - x0) / 9) % (x1 - x0)); ctx.beginPath(); ctx.arc(x, 0, 12, 0, 7); ctx.fill(); } noGlow(); ctx.restore(); }
+  // noise squiggle
+  if (noi > .01) { ctx.save(); ctx.strokeStyle = '#ff3b3b'; ctx.lineWidth = 7; glow('rgba(255,59,59,.7)', 14); const stop = blk > .01 ? bx : x1; const head = lerp(x0, x1 + 200, (t * .45) % 1);
+    ctx.globalAlpha *= noi; ctx.beginPath(); const n = 160; for (let i = 0; i <= n; i++) { const x = lerp(x0, x1, i / n); let a = 18; if (x > stop - BW * .5) a *= clamp(1 - (x - (stop - BW * .5)) / (BW * .5)) * blk + (1 - blk); if (blk < .01 && x > head) a = 0;
+      ctx.lineTo(x, Math.sin(x * .22 + t * 40) * a); } ctx.stroke(); noGlow(); ctx.restore(); }
+  // bead
+  if (bead > .01) { const k = spring(bead, 10, 7), dy = (1 - easeOut(drop)) * -360; ctx.save(); ctx.translate(bx, dy); ctx.scale(k, k); ferriteBead(BW, BH, open, blk * (.6 + .4 * pu), t, ink);
+    if (e.hl && lt >= (e.hlAt || 0)) { const kk = clamp((lt - (e.hlAt || 0)) / .4); ctx.globalAlpha *= kk; ctx.strokeStyle = alphaCol('#ff5a1f', .55 + .45 * pu); ctx.lineWidth = 10; glow('rgba(255,90,31,.8)', 26); ctx.beginPath(); ctx.ellipse(0, -open * 80, BW * .8, BH * .9 + open * 110, 0, 0, 7); ctx.stroke(); noGlow(); }
+    ctx.restore(); }
+  if (sc > .01) { const k = easeOut(sc); ctx.save(); ctx.translate(bx + 40, lerp(-520, -150, k)); ctx.rotate(.4 + Math.sin(t * 10) * .12 * (1 - k)); ctx.strokeStyle = ink; ctx.lineWidth = 9; ctx.fillStyle = '#e0452b';
+    for (const sg of [-1, 1]) { ctx.save(); ctx.rotate(sg * .22); ctx.beginPath(); ctx.ellipse(sg * 40, -130, 36, 48, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#c9c4bd'; ctx.beginPath(); ctx.moveTo(sg * 10, -80); ctx.lineTo(sg * 4, 140); ctx.lineTo(-sg * 14, -80); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
+    ctx.restore(); if (sc > .85) dCross([bx, -150], 70); }
+  ctx.restore(); markBadge(e, lt, 330, -230);
+};
+
 window.DURATION = D.duration;
 window.filmReady = true;
 window.seek(Number(Q.get('t') || 0));
