@@ -3611,6 +3611,229 @@ V.ferrite = (e, lt, t) => { // light-theme ferrite bead on a charger cable. Valu
   ctx.restore(); markBadge(e, lt, 330, -230);
 };
 
+// ---------------------------------------------------------------- train + wrist (22.12.2026)
+function dial(x, y, r, val, max, unit, o = {}) { // round doodle gauge: needle 0..max over 270°, big number below centre. o: {red: 'low'|'high', dec: 1, col}
+  const ink = INKC(); ctx.save(); ctx.translate(x, y); ctx.lineCap = 'round';
+  ctx.fillStyle = '#fbf7ee'; ctx.strokeStyle = ink; ctx.lineWidth = 9; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); ctx.stroke();
+  const a0 = Math.PI * .75, span = Math.PI * 1.5, ang = (v) => a0 + span * clamp(v / max);
+  if (o.red) { ctx.strokeStyle = alphaCol('#e0452b', .75); ctx.lineWidth = r * .12; ctx.beginPath(); if (o.red === 'low') ctx.arc(0, 0, r * .8, ang(0), ang(max * .2)); else ctx.arc(0, 0, r * .8, ang(max * .8), ang(max)); ctx.stroke(); }
+  ctx.strokeStyle = ink; for (let i = 0; i <= 10; i++) { const a = ang(max * i / 10); ctx.lineWidth = i % 5 ? 4 : 8; ctx.beginPath(); ctx.moveTo(Math.cos(a) * r * .9, Math.sin(a) * r * .9); ctx.lineTo(Math.cos(a) * r * (i % 5 ? .8 : .72), Math.sin(a) * r * (i % 5 ? .8 : .72)); ctx.stroke(); }
+  const a = ang(val) + Math.sin(performance.now ? 0 : 0); ctx.strokeStyle = o.col || '#e0452b'; ctx.lineWidth = r * .07; ctx.beginPath(); ctx.moveTo(-Math.cos(a) * r * .12, -Math.sin(a) * r * .12); ctx.lineTo(Math.cos(a) * r * .74, Math.sin(a) * r * .74); ctx.stroke();
+  ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(0, 0, r * .09, 0, 7); ctx.fill();
+  const txt = (o.dec ? val.toFixed(o.dec).replace('.', ',') : String(Math.round(val)));
+  font('IDB', r * .42); ctx.textAlign = 'center'; ctx.fillStyle = o.red === 'low' && val < max * .2 ? '#e0452b' : ink; ctx.fillText(txt, 0, r * .62);
+  if (unit) { font('Hand', r * .26, 700); ctx.fillStyle = alphaCol(ink, .7); ctx.fillText(unit, 0, r * .9 + 6); }
+  ctx.restore();
+}
+function airPuff(x, y, k, t, dir = -1, col = '#9cc3ee') { // white-blue burst of escaping air, k 0..1 strength
+  if (k <= .02) return; ctx.save(); ctx.lineCap = 'round';
+  for (let i = 0; i < 7; i++) { const ph = (t * 2.4 + i / 7) % 1, a = -Math.PI / 2 + (i - 3) * .32 + (dir > 0 ? Math.PI : 0) * 0, len = 40 + 110 * ph;
+    ctx.strokeStyle = alphaCol(col, k * (1 - ph)); ctx.lineWidth = 12 * (1 - ph) + 3; const dx = Math.cos(a + (dir > 0 ? 0 : 0)), dy = Math.sin(a);
+    ctx.beginPath(); ctx.moveTo(x + dx * len * .4, y + dy * len * .4); ctx.lineTo(x + dx * len, y + dy * len); ctx.stroke(); }
+  ctx.fillStyle = alphaCol('#ffffff', .55 * k); for (let i = 0; i < 4; i++) { const ph = (t * 1.6 + i / 4) % 1; ctx.beginPath(); ctx.arc(x + (i - 1.5) * 26 * ph * 2, y - 40 - 120 * ph, 18 + 30 * ph, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+function brakeSparks(x, y, k, t, seed = 1) { if (k <= .02) return; ctx.save(); ctx.lineCap = 'round';
+  for (let i = 0; i < 9; i++) { const r = rng(hash(seed + ':' + i + ':' + Math.floor(t * 20))); const a = Math.PI + .25 + r() * .9, len = 30 + r() * 70 * k;
+    ctx.strokeStyle = r() > .5 ? '#ffb21a' : '#ff5a1f'; ctx.lineWidth = 5; ctx.globalAlpha = k; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len); ctx.stroke(); }
+  ctx.restore(); }
+const integ = (arr, d, lt) => { let s = 0; for (let x = 0; x < lt; x += .02) s += kfv(arr, d, x) * Math.min(.02, lt - x); return s; }; // ∫ value dt from element start
+function trainHead(x, y, lean, mood, t, sd) { // passenger head in a window, leans forward (right)
+  ctx.save(); ctx.translate(x, y + 40); ctx.rotate(lean * .45); ctx.translate(lean * 26, -40); ctx.strokeStyle = INKC(); ctx.lineWidth = 6;
+  ctx.fillStyle = '#ffd9b8'; ctx.beginPath(); ctx.arc(0, 0, 30, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = INKC();
+  if (mood === 'shock') { ctx.beginPath(); ctx.arc(6, -6, 6, 0, 7); ctx.arc(20, -6, 6, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(16, 14, 5, 7, 0, 0, 7); ctx.fill(); }
+  else { ctx.beginPath(); ctx.arc(8, -5, 4, 0, 7); ctx.arc(20, -5, 4, 0, 7); ctx.fill(); ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(14, 8, 8, .2, Math.PI - .2); ctx.stroke(); }
+  ctx.restore(); }
+function trainCar(x0, x1, top, bot, o, t) { // passenger car body from x0 to x1, o: {col, lean, mood, loco, brake, sparks, rot, sd}
+  const ink = INKC(), col = o.col || '#2f8a5a';
+  ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = ink; ctx.lineWidth = 8;
+  // bogies + wheels first (behind skirt)
+  const wr = 34, wy = bot + 40; const bog = o.loco ? [x0 + 90, x1 - 150] : [x0 + 95, x1 - 95];
+  for (const bx of bog) for (const dx of [-48, 48]) { const cx = bx + dx; ctx.save(); ctx.translate(cx, wy); ctx.rotate(o.rot || 0);
+      ctx.fillStyle = '#6d675c'; ctx.beginPath(); ctx.arc(0, 0, wr, 0, 7); ctx.fill(); ctx.stroke(); ctx.strokeStyle = '#fbf7ee'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-wr * .7, 0); ctx.lineTo(wr * .7, 0); ctx.moveTo(0, -wr * .7); ctx.lineTo(0, wr * .7); ctx.stroke(); ctx.restore();
+      const gap = (1 - clamp(o.brake || 0)) * 12, sx = cx + wr + 6 + gap; ctx.fillStyle = (o.brake || 0) > .5 ? '#e0452b' : '#3c3833'; ctx.strokeStyle = ink; ctx.lineWidth = 5; rr(sx, wy - 22, 14, 44, 4); ctx.fill(); ctx.stroke();
+      brakeSparks(cx + 10, wy + wr - 2, o.sparks || 0, t, cx); }
+  ctx.strokeStyle = ink; ctx.lineWidth = 8;
+  // body
+  ctx.fillStyle = col; if (o.loco) { ctx.beginPath(); ctx.moveTo(x0, top + 20); ctx.lineTo(x1 - 140, top + 20); ctx.quadraticCurveTo(x1 - 10, top + 30, x1, bot - 40); ctx.lineTo(x1, bot); ctx.lineTo(x0, bot); ctx.closePath(); }
+  else rr(x0, top, x1 - x0, bot - top, 26);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = alphaCol('#ffffff', .85); rr(x0 + 8, top + (bot - top) * .66, x1 - x0 - 16, 14, 7); ctx.fill(); // stripe
+  if (o.loco) { ctx.fillStyle = '#bfe0ff'; ctx.beginPath(); ctx.moveTo(x1 - 150, top + 44); ctx.lineTo(x1 - 70, top + 48); ctx.quadraticCurveTo(x1 - 30, top + 70, x1 - 22, top + 110); ctx.lineTo(x1 - 150, top + 110); ctx.closePath(); ctx.fill(); ctx.stroke();
+    trainHead(x1 - 100, top + 92, o.lean || 0, o.mood, t, 9); ctx.fillStyle = '#ffd34d'; ctx.beginPath(); ctx.arc(x1 - 16, bot - 30, 13, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#3c3833'; rr(x0 + 60, top - 16, 120, 30, 8); ctx.fill(); ctx.stroke(); }
+  else { const n = Math.max(2, Math.round((x1 - x0 - 60) / 130)), ww = 92, step = (x1 - x0 - 40) / n;
+    for (let i = 0; i < n; i++) { const wx = x0 + 20 + step * i + (step - ww) / 2; ctx.fillStyle = '#bfe0ff'; rr(wx, top + 30, ww, 82, 14); ctx.fill(); ctx.save(); ctx.beginPath(); ctx.roundRect(wx, top + 30, ww, 82, 14); ctx.clip();
+      if (i % 2 === 0 || i === n - 1) trainHead(wx + ww / 2 - 8, top + 92, o.lean || 0, o.mood, t, i); ctx.restore(); ctx.strokeStyle = ink; ctx.lineWidth = 7; rr(wx, top + 30, ww, 82, 14); ctx.stroke(); } }
+  ctx.restore();
+}
+V.train = (e, lt, t) => { // wordless stop-crane story (doodle). Values number or [[sec, v]] from element start. Put y 0.44, s 1.0, from none.
+  // mode side (default): loco + cars on rails, camera rides with the train; spd 0..1 (background scroll, ~80 km/h at 1), brake 0..1 (shoes press, red), lean 0..1 (heads lean forward),
+  //   mood happy|shock (or [[sec, mood]]), pipe: true (x-ray brake pipe under the cars, blue full → red empty by p), p 1 full (5 atm) .. 0, vent 0..1 (air burst at the handle in the first car),
+  //   split 0..1 (rear car pulls away, hose tears, air bursts at both ends), speedo: true (km/h dial top right, vmax 80), gauge: true (atm dial top left), cars (2).
+  // mode inside: car interior; spd (poles outside), pull 0..1 (red handle pulled down by a passenger's arm), vent, lean, mood, tea: true (glass slides on the table).
+  // mode brake: close-up of one wheel; p (pipe), res (reservoir 0..1, default 1), cyl 0..1 (brake cylinder fills, piston pushes the shoe), spin (wheel turns/sec), sparks auto, flow: true (dashed arrows reservoir → cylinder).
+  const ink = INKC(), mode = e.mode || 'side', pu = .5 + .5 * Math.sin(t * 6);
+  const spd = clamp(kfv(e.spd, 0, lt)), p = clamp(kfv(e.p, 1, lt)), lean = clamp(kfv(e.lean, 0, lt)), mood = kfv(e.mood, lean > .3 ? 'shock' : 'happy', lt), vent = clamp(kfv(e.vent, 0, lt));
+  const pos = integ(e.spd, 0, lt) * 900 + (e.pos0 || 0);
+  const pcol = hexMix('#e0452b', '#2f6fd6', p);
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (mode === 'brake') {
+    const cyl = clamp(kfv(e.cyl, 0, lt)), res = clamp(kfv(e.res, 1, lt)), spin = kfv(e.spin, 0, lt), rot = integ(e.spin, 0, lt) * 6.283;
+    // rail
+    ctx.fillStyle = '#b9ad98'; ctx.fillRect(-700, 370, 1400, 700);
+    ctx.fillStyle = '#8c857a'; ctx.strokeStyle = ink; ctx.lineWidth = 8; rr(-520, 330, 1040, 40, 6); ctx.fill(); ctx.stroke();
+    for (let i = -3; i <= 3; i++) { const x = ((i * 320 - pos * 1.2) % 1040 + 1560) % 1040 - 520; ctx.fillStyle = '#7a5a3c'; rr(x - 60, 372, 120, 30, 6); ctx.fill(); ctx.stroke(); }
+    // wheel
+    ctx.save(); ctx.translate(-110, 140); ctx.rotate(rot); ctx.fillStyle = '#6d675c'; ctx.beginPath(); ctx.arc(0, 0, 190, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#8c857a'; ctx.beginPath(); ctx.arc(0, 0, 150, 0, 7); ctx.fill(); ctx.stroke(); ctx.strokeStyle = '#fbf7ee'; ctx.lineWidth = 10;
+    for (let i = 0; i < 6; i++) { const a = i * 1.047; ctx.beginPath(); ctx.moveTo(Math.cos(a) * 40, Math.sin(a) * 40); ctx.lineTo(Math.cos(a) * 140, Math.sin(a) * 140); ctx.stroke(); }
+    ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(0, 0, 40, 0, 7); ctx.fill(); ctx.restore();
+    if (spin > .05) { ctx.strokeStyle = alphaCol(ink, .35); ctx.lineWidth = 6; for (const r of [205, 225]) { ctx.beginPath(); ctx.arc(-110, 140, r, -1.9 - (t * 4 % 1) * .3, -1.0 - (t * 4 % 1) * .3); ctx.stroke(); } }
+    // brake shoe + lever pushed by the piston
+    const push = cyl, shoeX = -110 + 190 + 14 + (1 - push) * 40; const hot = push > .6 && spin > .05;
+    ctx.fillStyle = hot ? '#e0452b' : '#3c3833'; ctx.strokeStyle = ink; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(shoeX, 20); ctx.quadraticCurveTo(shoeX + 30, 140, shoeX, 260); ctx.lineTo(shoeX + 50, 260); ctx.quadraticCurveTo(shoeX + 80, 140, shoeX + 50, 20); ctx.closePath(); ctx.fill(); ctx.stroke();
+    if (hot) { glow('rgba(255,120,30,.9)', 30); ctx.strokeStyle = alphaCol('#ffb21a', .5 + .5 * pu); ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(-110, 140, 196, -.7, .7); ctx.stroke(); noGlow(); brakeSparks(-110 + 120, 140 + 150, 1, t, 3); brakeSparks(shoeX, 260, .8, t, 5); }
+    ctx.strokeStyle = ink; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(shoeX + 50, 140); ctx.lineTo(300, 140); ctx.stroke();
+    // brake cylinder (right) with piston rod
+    ctx.fillStyle = '#fbf7ee'; ctx.lineWidth = 8; rr(280, 60, 210, 160, 24); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = alphaCol('#2f6fd6', .25 + .6 * cyl); rr(290 + (1 - cyl) * 0, 70, 10 + 180 * cyl, 140, 16); ctx.fill();
+    ctx.fillStyle = '#6d675c'; rr(290 + 180 * cyl - 6, 66, 22, 148, 6); ctx.fill(); ctx.stroke();
+    // reservoir (top right) and brake pipe (top)
+    ctx.fillStyle = '#fbf7ee'; rr(120, -330, 360, 150, 75); ctx.fill(); ctx.stroke(); ctx.save(); ctx.beginPath(); ctx.roundRect(120, -330, 360, 150, 75); ctx.clip();
+    ctx.fillStyle = alphaCol('#2f6fd6', .2 + .65 * res); ctx.fillRect(120, -330 + 150 * (1 - res), 360, 150 * res); ctx.restore(); ctx.strokeStyle = ink; rr(120, -330, 360, 150, 75); ctx.stroke();
+    // valve box (distributor)
+    ctx.fillStyle = '#f2c230'; rr(-60, -170, 130, 120, 16); ctx.fill(); ctx.stroke();
+    // pipe
+    ctx.strokeStyle = ink; ctx.lineWidth = 38; ctx.beginPath(); ctx.moveTo(-540, -400); ctx.lineTo(5, -400); ctx.lineTo(5, -170); ctx.stroke(); ctx.strokeStyle = pcol; ctx.lineWidth = 24; ctx.stroke();
+    // links valve→reservoir, valve→cylinder
+    ctx.strokeStyle = ink; ctx.lineWidth = 26; ctx.beginPath(); ctx.moveTo(70, -110); ctx.lineTo(160, -110); ctx.lineTo(160, -180); ctx.moveTo(30, -50); ctx.lineTo(30, 20); ctx.lineTo(385, 20); ctx.lineTo(385, 60); ctx.stroke();
+    ctx.strokeStyle = alphaCol('#2f6fd6', .35 + .5 * res); ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(70, -110); ctx.lineTo(160, -110); ctx.lineTo(160, -180); ctx.stroke();
+    ctx.strokeStyle = alphaCol('#2f6fd6', .2 + .7 * cyl); ctx.beginPath(); ctx.moveTo(30, -50); ctx.lineTo(30, 20); ctx.lineTo(385, 20); ctx.lineTo(385, 60); ctx.stroke();
+    if (e.flow && cyl > .02 && cyl < .98) { ctx.setLineDash([18, 22]); ctx.lineDashOffset = -t * 120; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(160, -180); ctx.lineTo(160, -110); ctx.lineTo(30, -110); ctx.lineTo(30, 20); ctx.lineTo(385, 20); ctx.lineTo(385, 60); ctx.stroke(); ctx.setLineDash([]); }
+    airPuff(-500, -440, vent, t);
+    if (e.gauge !== false) dial(-330, -200, 120, 5 * p, 6, 'атм', { red: 'low', dec: 1 });
+    ctx.restore(); markBadge(e, lt, 330, -330); return;
+  }
+  if (mode === 'inside') {
+    const pull = clamp(kfv(e.pull, 0, lt));
+    // window band with scenery
+    ctx.fillStyle = '#d6ecff'; ctx.strokeStyle = ink; ctx.lineWidth = 8; rr(-500, -470, 1000, 330, 24); ctx.fill(); ctx.save(); ctx.beginPath(); ctx.roundRect(-500, -470, 1000, 330, 24); ctx.clip();
+    ctx.fillStyle = '#9fd18a'; ctx.beginPath(); ctx.moveTo(-520, -200); for (let x = -520; x <= 520; x += 40) ctx.lineTo(x, -230 + 30 * Math.sin((x + pos * .15) / 140)); ctx.lineTo(520, -130); ctx.lineTo(-520, -130); ctx.fill();
+    for (let i = 0; i < 4; i++) { const x = ((i * 360 - pos) % 1440 + 1440 * 4) % 1440 - 720; ctx.strokeStyle = '#7a5a3c'; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(x, -470); ctx.lineTo(x, -150); ctx.stroke(); }
+    if (spd > .3) { ctx.strokeStyle = alphaCol('#ffffff', .7); ctx.lineWidth = 5; for (let i = 0; i < 5; i++) { const y = -440 + i * 60, x = ((t * 1800 * spd + i * 333) % 1300) - 650; ctx.beginPath(); ctx.moveTo(-x, y); ctx.lineTo(-x + 160 * spd, y); ctx.stroke(); } }
+    ctx.restore(); ctx.strokeStyle = ink; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(0, -470); ctx.lineTo(0, -140); ctx.stroke();
+    // wall + floor
+    ctx.fillStyle = '#efe0c4'; rr(-700, -140, 1400, 420, 0); ctx.fill(); ctx.fillStyle = '#c9a77c'; ctx.fillRect(-700, 280, 1400, 700); ctx.strokeStyle = alphaCol(ink, .2); ctx.lineWidth = 4; for (let y = 330; y < 900; y += 70) { ctx.beginPath(); ctx.moveTo(-700, y); ctx.lineTo(700, y); ctx.stroke(); } ctx.strokeStyle = alphaCol(ink, .5); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-520, 280); ctx.lineTo(520, 280); ctx.stroke();
+    // table with tea glass
+    const slide = lean * 120; ctx.strokeStyle = ink; ctx.lineWidth = 8; ctx.fillStyle = '#b07a4f'; rr(-120, 0, 240, 26, 8); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, 26); ctx.lineTo(0, 280); ctx.stroke();
+    if (e.tea) { const tx = -40 + slide, tip = clamp((slide - 110) / 30); ctx.save(); ctx.translate(tx, 0); ctx.rotate(tip * 1.2); ctx.fillStyle = alphaCol('#d47a1c', .8); ctx.strokeStyle = ink; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-26, -80); ctx.lineTo(26, -80); ctx.lineTo(20, 0); ctx.lineTo(-20, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#8c857a'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-30, -60); ctx.lineTo(30, -60); ctx.moveTo(-28, -20); ctx.lineTo(28, -20); ctx.stroke(); ctx.restore();
+      if (lean > .2) { ctx.fillStyle = alphaCol('#d47a1c', .7); ctx.beginPath(); ctx.ellipse(tx + 40, -4, 30 * lean, 8, 0, 0, 7); ctx.fill(); } }
+    // seated passengers facing right (behind table on the left) and one facing left (right side)
+    const seat = (x, face, pm) => { ctx.save(); ctx.translate(x, 150); ctx.fillStyle = '#2f6fd6'; ctx.strokeStyle = ink; ctx.lineWidth = 8; rr(-90 * face - (face > 0 ? 0 : 0), -150, 30 * face, 260, 10); ctx.fill(); ctx.stroke(); rr(face > 0 ? -90 : -60, 60, 150, 50, 10); ctx.fill(); ctx.stroke();
+      ctx.rotate(lean * .38 * face); ctx.translate(lean * 40 * face, 0); ctx.strokeStyle = ink; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(-20 * face, 40); ctx.lineTo(-10 * face, -90); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-14 * face, -50); ctx.lineTo(40 * face, -10 + lean * 30); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-20 * face, 40); ctx.lineTo(60 * face, 50); ctx.lineTo(60 * face, 130); ctx.stroke();
+      ctx.lineWidth = 7; dFace([-10 * face, -140], pm, t, x, face * .6); ctx.restore(); };
+    seat(-260, 1, mood); seat(260, -1, mood);
+    // stop handle on the right wall
+    const hx = 400, hy = -90; ctx.fillStyle = '#e0452b'; ctx.strokeStyle = ink; ctx.lineWidth = 8; rr(hx - 50, hy - 40, 100, 70, 10); ctx.fill(); ctx.stroke();
+    ctx.save(); ctx.translate(hx, hy + 20); ctx.rotate(lerp(-.15, 1.25, pull)); ctx.strokeStyle = ink; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 150); ctx.stroke(); ctx.strokeStyle = '#e0452b'; ctx.lineWidth = 10; ctx.stroke();
+    ctx.fillStyle = '#e0452b'; ctx.strokeStyle = ink; ctx.lineWidth = 7; rr(-40, 140, 80, 40, 14); ctx.fill(); ctx.stroke(); ctx.restore();
+    if (pull > 0 && pull < 1 || kfv(e.arm, 0, lt) > 0) { const ax = hx + Math.sin(lerp(-.15, 1.25, pull)) * -150, ay = hy + 20 + Math.cos(lerp(-.15, 1.25, pull)) * 160; ctx.strokeStyle = ink; ctx.lineWidth = 34; ctx.beginPath(); ctx.moveTo(560, 120); ctx.quadraticCurveTo(480, 120, ax, ay); ctx.stroke(); ctx.strokeStyle = '#f2c230'; ctx.lineWidth = 20; ctx.stroke(); ctx.fillStyle = '#ffd9b8'; ctx.strokeStyle = ink; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(ax, ay, 26, 0, 7); ctx.fill(); ctx.stroke(); }
+    if (pu > .5 && pull < .05 && e.blink) { ctx.strokeStyle = alphaCol('#e0452b', .8); ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(hx, hy + 120, 120, 0, 7); ctx.stroke(); }
+    airPuff(hx, hy - 50, vent, t);
+    ctx.restore(); markBadge(e, lt, 330, -330); return;
+  }
+  // ---- side
+  const brake = clamp(kfv(e.brake, 0, lt)), split = clamp(kfv(e.split, 0, lt)), gy = 250;
+  // far hills + poles
+  ctx.fillStyle = '#cfe3b8'; ctx.beginPath(); ctx.moveTo(-560, gy - 60); for (let x = -560; x <= 560; x += 40) ctx.lineTo(x, gy - 170 + 50 * Math.sin((x + pos * .12) / 170) + 20 * Math.sin((x + pos * .12) / 53)); ctx.lineTo(560, gy); ctx.lineTo(-560, gy); ctx.fill();
+  for (let i = 0; i < 4; i++) { const x = ((i * 420 - pos * .9) % 1680 + 1680 * 4) % 1680 - 840; ctx.strokeStyle = '#7a5a3c'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x, gy - 470); ctx.moveTo(x - 50, gy - 440); ctx.lineTo(x + 50, gy - 440); ctx.stroke(); }
+  ctx.strokeStyle = alphaCol(ink, .5); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-560, gy - 430); ctx.lineTo(560, gy - 430); ctx.stroke();
+  // embankment + grass down to the bottom of the frame
+  ctx.fillStyle = '#a8c98a'; ctx.fillRect(-700, gy + 60, 1400, 900); ctx.fillStyle = '#93b877'; for (let i = 0; i < 22; i++) { const x = ((i * 97 - pos * 1.4) % 1400 + 1400 * 4) % 1400 - 700, y = gy + 120 + (i * 53) % 700; ctx.beginPath(); ctx.ellipse(x, y, 40, 12, 0, 0, 7); ctx.fill(); }
+  // rails + sleepers
+  ctx.fillStyle = '#b9ad98'; ctx.fillRect(-560, gy + 8, 1120, 60); for (let i = 0; i < 16; i++) { const x = ((i * 80 - pos) % 1280 + 1280 * 4) % 1280 - 640; ctx.fillStyle = '#7a5a3c'; ctx.fillRect(x, gy + 10, 40, 22); }
+  ctx.strokeStyle = ink; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(-560, gy + 4); ctx.lineTo(560, gy + 4); ctx.stroke();
+  // train: loco on the right, cars to the left; rear car slides away by split
+  const top = gy - 300, bot = gy - 80, rot = pos / 34, sparks = brake > .5 && spd > .04 ? clamp(spd * 3) : 0, carL = 470;
+  const o = { lean, mood, brake, sparks, rot };
+  const sp = split * 300; ctx.save(); ctx.translate(e.tx ?? -170, 0);
+  if (e.pipe) { // brake pipe under the train (drawn under bodies, over wheels)
+    ctx.strokeStyle = ink; ctx.lineWidth = 26; ctx.beginPath(); ctx.moveTo(-1100 - sp, bot + 6); ctx.lineTo(-carL + 50 - sp, bot + 6); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-carL + 70, bot + 6); ctx.lineTo(500, bot + 6); ctx.stroke();
+    ctx.strokeStyle = pcol; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(-1100 - sp, bot + 6); ctx.lineTo(-carL + 50 - sp, bot + 6); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-carL + 70, bot + 6); ctx.lineTo(500, bot + 6); ctx.stroke();
+    if (p > .1) { ctx.setLineDash([14, 26]); ctx.lineDashOffset = -t * 60; ctx.strokeStyle = alphaCol('#ffffff', .8 * p); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-1100 - sp, bot + 6); ctx.lineTo(500, bot + 6); ctx.stroke(); ctx.setLineDash([]); } }
+  trainCar(-2 * carL + 40 - sp, -carL - 20 - sp, top, bot, { ...o, col: '#2f8a5a' }, t);
+  trainCar(-carL + 60, 40, top, bot, { ...o, col: '#2f8a5a' }, t);
+  trainCar(80, 560, top - 10, bot, { ...o, loco: true, col: '#e0452b' }, t);
+  // couplers / hoses
+  const hose = (x0, x1, torn) => { ctx.strokeStyle = ink; ctx.lineWidth = 12; ctx.beginPath(); if (!torn) { ctx.moveTo(x0, bot + 6); ctx.quadraticCurveTo((x0 + x1) / 2, bot + 50, x1, bot + 6); } else { ctx.moveTo(x0, bot + 6); ctx.lineTo(x0 + 22, bot + 44); ctx.moveTo(x1, bot + 6); ctx.lineTo(x1 - 22, bot + 44); } ctx.stroke();
+    ctx.fillStyle = '#3c3833'; rr(x0 - 4, bot - 40, (x1 - x0) / 2 + 4, 18, 4); ctx.fill(); rr((x0 + x1) / 2, bot - 40, (x1 - x0) / 2 + 4, 18, 4); ctx.fill(); };
+  hose(40, 80, false);
+  if (split < .02) hose(-carL - 20, -carL + 60, false); else { hose(-carL - 20 - sp, -carL + 60, true); airPuff(-carL - 2 - sp, bot + 50, clamp(p * 3) * (1 - clamp((lt - 99) / 1)), t); airPuff(-carL + 40, bot + 50, clamp(p * 3), t); }
+  airPuff(-carL + 330, top - 10, vent, t);
+  // speed lines
+  if (spd > .25) { ctx.strokeStyle = alphaCol(ink, .35 * spd); ctx.lineWidth = 6; for (let i = 0; i < 6; i++) { const y = top + 20 + i * 42, x = ((t * 2600 + i * 271) % 1400) - 700; ctx.beginPath(); ctx.moveTo(-x - 900, y); ctx.lineTo(-x - 900 + 200 * spd, y); ctx.stroke(); } }
+  ctx.restore(); ctx.restore();
+  if (e.speedo) dial(e.sx ?? 300, e.sy ?? -400, e.sr ?? 140, 80 * spd, 100, 'км/ч', { red: 'high' });
+  if (e.gauge) dial(e.gx ?? -300, e.gy ?? -400, e.gr ?? 140, 5 * p, 6, 'атм', { red: 'low', dec: 1, col: '#2f6fd6' });
+  markBadge(e, lt, 330, -330);
+};
+
+V.wrist = (e, lt, t) => { // doodle inner forearm and palm (palm up, fingers up, thumb on the viewer's right); ~560 x 1000 around (0,0), wrist crease at y 40.
+  // All values number or [[sec, v]]: pinch 0..1 (thumb and little finger touch, wrist bends a little), pl true|false (has the palmaris longus tendon; default true),
+  // pop 0..1 (how much the tendons stand out, default = pinch), hl 0..1 (orange glow on the middle tendon or on its empty place), xray 0..1 (skin fades, muscles and tendons show;
+  // missing PL = dashed outline), graft 0..1 (the PL tendon lifts out to the right, for surgeons), flip: true (left hand), mark + markAt, label (text under the arm).
+  const ink = INKC(), skin = '#ffd9b8', pinch = clamp(kfv(e.pinch, 0, lt)), pop = clamp(kfv(e.pop, pinch, lt)), hl = clamp(kfv(e.hl, 0, lt)), xr = clamp(kfv(e.xray, 0, lt)), graft = clamp(kfv(e.graft, 0, lt));
+  const hasPL = kfv(e.pl, true, lt) !== false, pu = .5 + .5 * Math.sin(t * 6);
+  ctx.save(); if (e.flip) ctx.scale(-1, 1); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = ink; ctx.lineWidth = 9;
+  // forearm (goes down off frame)
+  const arm = () => { ctx.beginPath(); ctx.moveTo(-135, 40); ctx.bezierCurveTo(-150, 250, -190, 420, -215, 600); ctx.lineTo(215, 600); ctx.bezierCurveTo(190, 420, 150, 250, 135, 40); ctx.closePath(); };
+  ctx.fillStyle = skin; arm(); ctx.fill(); ctx.stroke();
+  // palm
+  const bend = pinch * .12; ctx.save(); ctx.translate(0, 40); ctx.scale(1, 1 - bend); ctx.translate(0, -40);
+  ctx.fillStyle = skin; rr(-165, -270, 330, 330, 90); ctx.fill(); ctx.stroke();
+  // fingers: index..little from right to left (thumb on the right); little finger bends toward the thumb on pinch
+  const F = [[105, 250], [35, 285], [-35, 265], [-105, 205]];
+  F.forEach(([x, L], i) => { const curl = i === 3 ? pinch : pinch * .25; const len = L * (1 - .45 * curl); ctx.save(); ctx.translate(x, -250); ctx.rotate((i - 1.5) * .06 + (i === 3 ? .55 * pinch : 0));
+    ctx.fillStyle = skin; rr(-32, -len, 64, len + 40, 32); ctx.fill(); ctx.stroke(); ctx.lineWidth = 5; for (const k of [.36, .68]) { ctx.beginPath(); ctx.moveTo(-16, -len * k); ctx.quadraticCurveTo(0, -len * k + 8, 16, -len * k); ctx.stroke(); } ctx.restore(); ctx.lineWidth = 9; });
+  // palm lines
+  ctx.lineWidth = 5; ctx.strokeStyle = alphaCol(ink, .55); ctx.beginPath(); ctx.moveTo(-150, -150); ctx.quadraticCurveTo(-20, -110, 120, -170); ctx.moveTo(-150, -80); ctx.quadraticCurveTo(0, -60, 70, -120); ctx.moveTo(100, -40); ctx.quadraticCurveTo(40, -110, 60, -230); ctx.stroke();
+  // thumb from the lower right of the palm; on pinch swings over to the little finger
+  ctx.strokeStyle = ink; ctx.lineWidth = 9; ctx.save(); ctx.translate(140, -20); ctx.rotate(lerp(.5, -.7, pinch)); ctx.fillStyle = skin; rr(-36, -lerp(210, 345, pinch), 72, lerp(210, 345, pinch) + 30, 36); ctx.fill(); ctx.stroke(); ctx.restore();
+  if (pinch > .9) { ctx.fillStyle = alphaCol('#e0452b', .6 * pu); ctx.beginPath(); ctx.arc(-120, -300, 22, 0, 7); ctx.fill(); }
+  ctx.restore();
+  // wrist creases
+  ctx.strokeStyle = alphaCol(ink, .6); ctx.lineWidth = 5; for (const y of [60, 88]) { ctx.beginPath(); ctx.moveTo(-110, y); ctx.quadraticCurveTo(0, y + 10, 110, y); ctx.stroke(); }
+  // x-ray: muscles and tendons inside the forearm
+  if (xr > .02) { ctx.save(); arm(); ctx.clip(); ctx.globalAlpha = xr;
+    ctx.fillStyle = 'rgba(255,240,225,0.55)'; ctx.fillRect(-260, 40, 520, 600);
+    const mus = (x, y, w, h, col, dash) => { ctx.fillStyle = dash ? 'transparent' : col; ctx.strokeStyle = dash ? alphaCol('#e0452b', .8) : ink; ctx.lineWidth = 6; if (dash) ctx.setLineDash([16, 12]); ctx.beginPath(); ctx.ellipse(x, y, w, h, 0, 0, 7); if (!dash) ctx.fill(); ctx.stroke(); ctx.setLineDash([]); };
+    mus(-80, 470, 55, 150, '#e07a6a'); mus(80, 470, 55, 150, '#e07a6a');
+    ctx.strokeStyle = '#f2e3a0'; ctx.lineWidth = 16; for (const x of [-70, 70]) { ctx.beginPath(); ctx.moveTo(x, 330); ctx.quadraticCurveTo(x * .9, 160, x * .8, 40); ctx.stroke(); }
+    if (hasPL) { mus(0, 520, 40, 110, '#d9604c'); ctx.strokeStyle = '#ffd34d'; ctx.lineWidth = 18; ctx.beginPath(); ctx.moveTo(0, 410); ctx.lineTo(0, 20); ctx.stroke(); ctx.strokeStyle = ink; ctx.lineWidth = 4; ctx.stroke(); }
+    else { mus(0, 520, 40, 110, '', true); ctx.strokeStyle = alphaCol('#e0452b', .8); ctx.setLineDash([16, 12]); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, 410); ctx.lineTo(0, 40); ctx.stroke(); ctx.setLineDash([]); }
+    ctx.restore();
+    if (hasPL) { ctx.save(); ctx.globalAlpha = xr * .8; ctx.fillStyle = alphaCol('#ffd34d', .55); ctx.beginPath(); ctx.moveTo(0, 40); ctx.lineTo(-120, -220); ctx.lineTo(120, -220); ctx.closePath(); ctx.fill(); ctx.restore(); } }
+  // raised tendons on the wrist (skin view): FCR on the thumb side always, PL in the middle when present
+  const cord = (x, k, hot) => { if (k <= .02) return; const y0 = 70, y1 = 330; ctx.save(); ctx.globalAlpha = k * (1 - xr);
+    ctx.strokeStyle = alphaCol('#b07a5a', .8); ctx.lineWidth = 30; ctx.beginPath(); ctx.moveTo(x + 8, y0); ctx.quadraticCurveTo(x + 4, (y0 + y1) / 2, x + 6, y1); ctx.stroke();
+    ctx.strokeStyle = '#fff1e3'; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(x - 3, y0); ctx.quadraticCurveTo(x - 6, (y0 + y1) / 2, x - 4, y1); ctx.stroke();
+    if (hot > 0) { ctx.globalAlpha = hot; glow('rgba(255,90,31,.8)', 24); ctx.strokeStyle = alphaCol('#ff5a1f', .5 + .5 * pu); ctx.lineWidth = 8; rr(x - 40, y0 - 20, 80, y1 - y0 + 40, 40); ctx.stroke(); noGlow(); }
+    ctx.restore(); };
+  cord(62, pop * .8, 0);
+  if (hasPL && graft < .02) cord(0, pop, hl);
+  else if (!hasPL && hl > 0) { ctx.save(); ctx.globalAlpha = hl; ctx.strokeStyle = alphaCol('#ff5a1f', .5 + .5 * pu); ctx.lineWidth = 8; ctx.setLineDash([14, 12]); rr(-40, 50, 80, 300, 40); ctx.stroke(); ctx.setLineDash([]); font('Hand', 90, 700); ctx.fillStyle = '#e0452b'; ctx.textAlign = 'center'; ctx.fillText('?', 0, 230); ctx.restore(); }
+  if (hasPL && graft >= .02) { // tendon lifted out like a string
+    ctx.save(); ctx.strokeStyle = alphaCol('#e0452b', .7); ctx.setLineDash([12, 10]); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, 70); ctx.lineTo(0, 330); ctx.stroke(); ctx.setLineDash([]);
+    const dx = 330 * easeOut(graft), dy = -60 * graft; ctx.translate(dx, dy); ctx.rotate(.25 * graft); ctx.strokeStyle = ink; ctx.lineWidth = 26; ctx.beginPath(); ctx.moveTo(0, 60); ctx.bezierCurveTo(30, 150, -30, 250, 0, 340); ctx.stroke();
+    ctx.strokeStyle = '#ffd34d'; ctx.lineWidth = 14; ctx.stroke(); ctx.restore(); }
+  ctx.restore();
+  if (e.label) { font('IDB', 64); ctx.fillStyle = INKC(); ctx.textAlign = 'center'; ctx.fillText(e.label, 0, e.ly ?? 560); }
+  markBadge(e, lt, 260, -300);
+};
+
 window.DURATION = D.duration;
 window.filmReady = true;
 window.seek(Number(Q.get('t') || 0));

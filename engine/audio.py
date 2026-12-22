@@ -262,6 +262,18 @@ def _sfx_proc(kind, seed=0):
         x = np.sign(np.sin(2 * np.pi * 100 * t)) * 0.5 + np.sign(np.sin(2 * np.pi * 150 * t + 2 * np.sin(2 * np.pi * 9 * t))) * 0.3
         cr = rng.standard_normal(n) * (rng.random(n) > .985) * 3
         return 0.3 * np.tanh(x + cr) * np.clip(t / .01, 0, 1) * np.clip((t[-1] - t) / .3, 0, 1)
+    if kind == "hiss":  # compressed air venting from a brake pipe (1.8 s, loud start, long fade)
+        n = int(1.8 * SR); t = np.arange(n) / SR
+        x = rng.standard_normal(n); x = x - np.convolve(x, np.ones(4) / 4, "same")  # bright noise
+        return 0.42 * x * np.clip(t / .02, 0, 1) * np.exp(-t * 1.6)
+    if kind == "clack":  # steady wheel rhythm of a moving train, ta-tak ta-tak (2.4 s)
+        n = int(2.4 * SR); t = np.arange(n) / SR
+        out = 0.12 * np.convolve(rng.standard_normal(n), np.ones(150) / 150, "same") * 8
+        for k in range(4):
+            for d in (0.0, 0.12):
+                o = int((0.1 + k * 0.6 + d) * SR); m = min(n - o, int(0.06 * SR))
+                out[o:o + m] += 0.5 * rng.standard_normal(m) * np.exp(-np.arange(m) / (0.012 * SR))
+        return out * np.clip((t[-1] - t) / .2, 0, 1)
     if kind == "train":  # metro train arriving: rumble + wheel clacks (2.5 s, rising)
         n = int(2.5 * SR); t = np.arange(n) / SR
         rum = np.convolve(rng.standard_normal(n), np.ones(120) / 120, "same") * 10 + 0.4 * np.sin(2 * np.pi * 55 * t)
