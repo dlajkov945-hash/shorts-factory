@@ -1,7 +1,3 @@
-assets/voices/*.onnx
-assets/voices/*.json
-out/
+
 __pycache__/
-*.conv.wav
-kids/*/sprites/
-kids/fruits1/fruits1.mp4
+stories/*/tmp/
