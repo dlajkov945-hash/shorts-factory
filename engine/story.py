@@ -5,6 +5,9 @@ import skia, numpy as np, math, os, subprocess, sys, functools
 from PIL import Image, ImageFilter
 
 WW, WH = 1920, 1080
+def world(w, h):
+    """Размер мира. Для родных вертикальных Shorts: world(1080, 1920) ДО создания Film (фоны тогда рисовать 9:16)"""
+    global WW, WH; WW, WH = w, h
 FD = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'motion', 'fonts')
 LIN = skia.SamplingOptions(skia.FilterMode.kLinear)
 MIP = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)
@@ -31,8 +34,8 @@ class Assets:
     def __init__(s, bgdir, cutdir): s.b, s.c, s._ = bgdir, cutdir, {}
     def bg(s, n):
         if n not in s._:
-            im = Image.open(find(s.b, n)).convert('RGB').resize((2304,1296), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 70, 2))
-            a = np.dstack([np.array(im), np.full((1296,2304),255,np.uint8)]); s._[n] = skia.Image.fromarray(a, colorType=skia.kRGBA_8888_ColorType).withDefaultMipmaps()
+            im = Image.open(find(s.b, n)).convert('RGB').resize((WW*6//5, WH*6//5), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 70, 2))
+            a = np.dstack([np.array(im), np.full((WH*6//5, WW*6//5),255,np.uint8)]); s._[n] = skia.Image.fromarray(a, colorType=skia.kRGBA_8888_ColorType).withDefaultMipmaps()
         return s._[n]
     def cut(s, n):
         if n not in s._:
