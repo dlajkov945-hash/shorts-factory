@@ -31,7 +31,7 @@ def _caps():
         cur, t0 = [], 0
         for w, b, e in WJ[s]:
             if not (i-.06 <= b <= o): continue
-            if cur and (len(cur) == 3 or len(' '.join(cur+[w])) > 15): CAPS.append((t0, ' '.join(cur), s)); cur = []
+            if cur and (len(cur) == 4 or len(' '.join(cur+[w])) > 22): CAPS.append((t0, ' '.join(cur), s)); cur = []
             if not cur: t0 = max(0, t+b-i) if t > .1 else (0 if b < .5 else t+b-i)
             cur.append(w)
             if w[-1] in '.!?,': CAPS.append((t0, ' '.join(cur).rstrip('.,'), s)); cur = []
@@ -44,11 +44,10 @@ def caps(c, F, sh, lt, dur):
     if k is None: return
     t0, tx, s = CAPS[k]; stop = min([e for e in ENDS if e > t0] or [DUR])+.22
     if t > stop: return
-    g = s == 'g'; size = 122 if not g else 138; y = F.H*(.17 if t < 1.1 else .775 if sh.bg == 'yard' else .735)
-    if tx == 'Не моргай' and t < 1.2: size = 176; tx = 'НЕ МОРГАЙ'
-    while font('black', size).measureText(tx) > F.W*.86: size -= 5
+    g = s == 'g'; size = 58 if not g else 64; y = F.H*(.17 if t < 1.1 else .76)
+    if tx == 'Не моргай' and t < 1.2: size = 92; tx = 'НЕ МОРГАЙ'
+    while font('black', size).measureText(tx) > F.W*.7: size -= 3
     u = back((t-t0)/.16) if t0 > .1 else 1; c.save(); c.translate(F.W/2, y); c.scale(.8+.2*u, .8+.2*u); 
-    if g: c.rotate(-3)
     F.text(c, tx, 0, 0, size, 'black', '#ffd23a' if g else '#ffffff', stroke='#0a0c18', sw=size*.2, shadow=1); c.restore()
 S = []
 def ad(t, *p, **k): k['ui'] = list(k.get('ui', []))+[caps, lids]; S.append(Shot(t, *p, **k))
