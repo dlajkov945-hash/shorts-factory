@@ -1,4 +1,4 @@
-"""Сериал «Лишняя дочь», серия 1. film.py --sheet s.png | --still t f | --seg a b f | --mix f | --all out.mp4. Данные: EP=/папка с sh/ vo/ snd/"""
+"""Сериал «Бездомная миллионерша» (рабочее имя «Лишняя дочь»), серия 1. film.py --sheet s.png | --still t f | --seg a b f | --mix f | --all out.mp4. Данные: EP=/папка с sh/ vo/ snd/"""
 import sys, os, json, math; HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..'); sys.path.insert(0, os.path.join(ROOT, 'engine'))
 from film3d import *
 import mixer
@@ -64,7 +64,9 @@ e1 = say('d2', 1.28, 4.7, -.16); sh(e1-.1, 'd_happy', ((.5,.38,1.08),(.51,.36,1.
 e2 = say('d2', 4.7, 7.0, .15); sh(e2+.35, 'd_happy', ((.51,.36,1.3),(.51,.35,1.42)), head=hD, ui=[FLOUR, WARM])
 z4 = say('z', 8.95, 12.1, .3); sh(z4-.08, 'hug', ((.52,.32,1.05),(.52,.21,1.6)), ui=[FLOUR, WARM], sfx=[(0, 'swish', .3)])
 f1 = say('d2', 8.3, 9.92, .06); sh(f1-.12, 'd_dream', ((.52,.32,1.12),(.52,.28,1.25)), head=hW, ui=[FLOUR])
-f2 = say('d2', 10.32, 15.3, .3); sh(f2+.12, 'm_dream', ((.48,.36,1.1),(.47,.31,1.4)), poses=[(0, 0), (3.1, 1), (3.55, 2), (4.3, 3)], pd=.22, trans='glow', td=.45, head=(.47,.3), talk=False, blink=False, ui=[GOLD])
+f2 = say('d2', 10.32, 11.86, .0); f2b = say('d0', 10.72, 14.2, .1)
+sh(f2+.12, 'm_hide', ((.48,.36,1.08),(.47,.31,1.32)), poses=[(0, 0), (f2b-f2+1.2, 1), (f2b-f2+1.55, 2), (f2b-f2+2.3, 3), (f2b-f2+2.95, 2)], pd=.16, trans='glow', td=.45, head=(.47,.3), talk=False, blink=False, ui=[GOLD])
+MD = cur[0]-.1; sh(MD, 'm_dream', ((.47,.31,1.32),(.47,.31,1.42)), poses=[(0, 2), (.55, 3)], pd=.25, trans='glow', td=.35, head=(.47,.3), talk=False, blink=False, ui=[GOLD]); cur[0] = MD+1.5
 f3 = say('d2', 16.55, 21.0, .15); sh(f3-.1, 'boat', ((.55,.40,1.0),(.62,.24,1.5)), trans='glow', td=.45, ui=[GOLD], par=1.5)
 f4 = say('d2', 22.25, 25.78, .2); sh(f4-.12, 'd_dream', ((.52,.27,1.4),(.52,.24,1.65)), head=hW, trans='glow', td=.35, ui=[FLOUR])
 z5 = say('z', 12.88, 14.06, .5); sh(z5-.1, 'z_close', ((.54,.29,1.35),(.54,.28,1.42)), head=hZ, ui=[FLOUR])
@@ -92,9 +94,10 @@ R2 = cur[0]; cur[0] += 2.3; sh(R2, 'd_hurt', ((.37,.24,1.6),(.37,.23,1.85)), pos
 q2 = say('i', 5.95, 10.48, .1); sh(q2-.1, 'i_close', ((.55,.32,1.4),(.56,.30,1.65)), head=hI, ui=[DUSTR])
 j2 = say('j', 4.55, 9.5, .1); sh(j2-.1, 'j_close', ((.53,.26,1.45),(.58,.42,1.25)), head=hJ, ui=[DUSTR])
 m2 = say('m', 4.4, 9.3, .0); sh(m2-.1, 'm_laugh', ((.55,.42,1.05),(.57,.40,1.45)), head=hL, ui=[DUSTR])
+sh(m2+3.3, 'm_cover', ((.57,.40,1.45),(.57,.40,1.55)), poses=[(0, 0), (.4, 1), (.65, 2), (1.1, 3), (1.6, 2)], pd=.15, head=hL, talk=False, blink=False, ui=[DUSTR]); cur[0] += .6
 R3 = cur[0]; sh(R3-.1, 'd_hurt', ((.37,.23,1.75),(.37,.23,1.85)), poses=[(0, 2)], head=hU, talk=False, ui=[DUSTR]); cur[0] += .9
 n1 = say('d3', 5.4, 8.5, .5)
-sh(n1+1.45, 'm_laugh', ((.57,.40,1.5),(.57,.41,1.75)), poses=[(0, 0), (.4, 2), (.9, 1), (1.4, 2)], pd=.35, head=hL, talk=False, trans='fade', td=.3, ui=[DUSTR], grade=(.86, .84, .80), blink=False)
+sh(n1+1.45, 'm_cover', ((.57,.40,1.45),(.57,.41,1.7)), poses=[(0, 0), (.6, 1), (.95, 2), (1.4, 3)], pd=.3, head=hL, talk=False, trans='fade', td=.3, ui=[DUSTR], grade=(.86, .84, .80), blink=False)
 sh(n1+3.25, 'd_hurt', ((.37,.23,1.7),(.38,.25,1.4)), poses=[(0, 2), (.5, 3)], pd=.7, head=hU, talk=False, trans='fade', td=.35, ui=[DUSTR]); cur[0] += 1.4
 FI = cur[0]; sh(FI, 'fist', ((.48,.45,1.02),(.42,.47,1.6)), ui=[DUSTR], sfx=[(.6, 'heart', .9), (1.5, 'heart', .9)], par=1.4); cur[0] += 2.5
 # ================= СЦЕНА 4. ОНА ВХОДИТ
@@ -106,7 +109,7 @@ p2 = say('d3', 13.65, 14.95, .9); sh(p2-.3, 'd_enter', ((.53,.27,1.6),(.53,.26,1
 p3 = say('d3', 15.75, 18.24, .55); sh(p3-.75, 'd_final', ((.52,.42,1.05),(.53,.36,1.4)), head=hN, ui=[DUSTR], sfx=[(.05, 'heart', .9)])
 PA = cur[0]; sh(PA, 'm_shock', ((.48,.38,1.2),(.48,.36,1.45)), poses=[(0, 0), (.7, 2)], pd=.16, head=hS, talk=False, blink=False, ui=[DUSTR], sfx=[(.7, 'boom', .5)]); cur[0] += 1.8
 SV = cur[0]; sh(SV, 'serv', ((.56,.50,1.3),(.60,.52,2.0)), ui=[DUSTR], par=1.3, sfx=[(.1, 'icicle', .3)]); cur[0] += 1.7
-EN = cur[0]; sh(EN, 'd_final', ((.53,.35,1.5),(.53,.34,1.75)), head=hN, talk=False, ui=[DUSTR, dark(1.3, .8), text('Лишняя дочь', .455, 74, t0=2.1, d=.5), text('Продолжение следует', .505, 40, (214, 220, 235), t0=2.5, d=.5, font='InterDisplay-SemiBold.otf')], sfx=[(0, 'heart', 1.), (2.05, 'boom', .7)]); cur[0] += 4.4
+EN = cur[0]; sh(EN, 'd_final', ((.53,.35,1.5),(.53,.34,1.75)), head=hN, talk=False, ui=[DUSTR, dark(1.3, .8), text('Бездомная миллионерша', .455, 66, t0=2.1, d=.5), text('Продолжение следует', .53, 40, (214, 220, 235), t0=2.5, d=.5, font='InterDisplay-SemiBold.otf')], sfx=[(0, 'heart', 1.), (2.05, 'boom', .7)]); cur[0] += 4.4
 DUR = round(cur[0]*24)/24
 MO = mouth(WD, 0, DUR)
 def laugh(a, b, hz=4.6, lo=.55, hi=1.):
