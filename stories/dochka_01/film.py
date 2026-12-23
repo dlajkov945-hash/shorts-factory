@@ -109,7 +109,7 @@ p2 = say('d3', 13.65, 14.95, .9); sh(p2-.3, 'd_enter', ((.53,.27,1.6),(.53,.26,1
 p3 = say('d3', 15.75, 18.24, .55); sh(p3-.75, 'd_final', ((.52,.42,1.05),(.53,.36,1.4)), head=hN, ui=[DUSTR], sfx=[(.05, 'heart', .9)])
 PA = cur[0]; sh(PA, 'm_shock', ((.48,.38,1.2),(.48,.36,1.45)), poses=[(0, 0), (.7, 2)], pd=.16, head=hS, talk=False, blink=False, ui=[DUSTR], sfx=[(.7, 'boom', .5)]); cur[0] += 1.8
 SV = cur[0]; sh(SV, 'serv', ((.56,.50,1.3),(.60,.52,2.0)), ui=[DUSTR], par=1.3, sfx=[(.1, 'icicle', .3)]); cur[0] += 1.7
-EN = cur[0]; sh(EN, 'd_final', ((.53,.35,1.5),(.53,.34,1.75)), head=hN, talk=False, ui=[DUSTR, dark(1.3, .8), text('Бездомная миллионерша', .455, 66, t0=2.1, d=.5), text('Продолжение следует', .53, 40, (214, 220, 235), t0=2.5, d=.5, font='InterDisplay-SemiBold.otf')], sfx=[(0, 'heart', 1.), (2.05, 'boom', .7)]); cur[0] += 4.4
+EN = cur[0]; sh(EN, 'd_final', ((.53,.35,1.5),(.53,.34,1.75)), head=hN, talk=False, ui=[DUSTR, dark(1.3, .8), text('Бездомная миллионерша', .455, 66, t0=2.1, d=.5), text('Продолжение следует', .556, 40, (214, 220, 235), t0=2.5, d=.5, font='InterDisplay-SemiBold.otf')], sfx=[(0, 'heart', 1.), (2.05, 'boom', .7)]); cur[0] += 4.4
 DUR = round(cur[0]*24)/24
 MO = mouth(WD, 0, DUR)
 def laugh(a, b, hz=4.6, lo=.55, hi=1.):
