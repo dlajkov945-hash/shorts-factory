@@ -1,0 +1,491 @@
+{
+ "date": "2026-12-23",
+ "subs": 376,
+ "watch_hours_365": null,
+ "note": "11:57 Костанай, прошлый снимок 22.12 12:05. Студии и досмотра сегодня нет: Мак недоступен. Кредиты Firecrawl кончились: точные счётчики только у exact=true, у остальных стоит цифра 22.12 (или нижняя граница округлённого счётчика page). Прирост за сутки не меньше 3053. watch_hours_365 нет данных. Выходят сегодня после снимка: pinch 13:00, dec31 17:00, тизер 18:00, furhood 20:00, Лишняя дочь 21:00.",
+ "min_delta": 3053,
+ "videos": [
+  {
+   "id": "NW7_pgxNVtI",
+   "title": "Она выиграла 120 миллионов рублей, а дома услышала это | Бездомная миллионерша, серия 1",
+   "views": 201,
+   "kind": "short",
+   "exact": true,
+   "new": true,
+   "delta": 201
+  },
+  {
+   "id": "-JD37g6Kgcc",
+   "title": "Зачем у худи капюшон и карман кенгуру? 🧥",
+   "views": 1136,
+   "kind": "short",
+   "exact": true,
+   "new": true,
+   "delta": 1136
+  },
+  {
+   "id": "7KJfLQYGbuo",
+   "title": "Что будет, если каждый день засыпать с телефоном? 📱😴",
+   "views": 1038,
+   "kind": "short",
+   "exact": true,
+   "new": true,
+   "delta": 1038
+  },
+  {
+   "id": "E8FzFIfchEE",
+   "title": "Meow 🐱",
+   "kind": "short",
+   "views": 8,
+   "exact": true,
+   "delta": 6
+  },
+  {
+   "id": "a4FsdObVuH8",
+   "title": "Why do you leave the bottom button of a suit jacket undone? 🤵",
+   "kind": "short",
+   "views": 1640,
+   "exact": true,
+   "delta": 198
+  },
+  {
+   "id": "mV4M157dCGw",
+   "title": "Don't Blink! How Many Seconds Can You Last? 👁",
+   "kind": "short",
+   "views": 3173,
+   "exact": true,
+   "delta": 228
+  },
+  {
+   "id": "omH_dE4oTN0",
+   "title": "Why are buttons on the right for men and on the left for women? 👔",
+   "kind": "short",
+   "views": 1081,
+   "exact": true,
+   "delta": 1
+  },
+  {
+   "id": "KdVp4QZ0Hhw",
+   "title": "Clench and unclench your fist for 10 seconds. How many times can you do it? ✊",
+   "kind": "short",
+   "views": 7552,
+   "exact": true,
+   "delta": 232
+  },
+  {
+   "id": "FZyzNuBIBUg",
+   "title": "Why do hats have pom-poms? 🧶",
+   "kind": "short",
+   "views": 1082,
+   "exact": false,
+   "page": "1K"
+  },
+  {
+   "id": "2-TULHmsbNU",
+   "title": "What happens if you drink sugary soda every day? 🥤",
+   "kind": "short",
+   "views": 1072,
+   "exact": false,
+   "page": "1K"
+  },
+  {
+   "id": "IfaN1-oAGJY",
+   "title": "What Does the Square on a Toothpaste Tube Mean? 🪥",
+   "kind": "short",
+   "views": 1451,
+   "exact": false,
+   "page": "1.4K"
+  },
+  {
+   "id": "WMmkklWjZbw",
+   "title": "How Old Are Your Eyes? A 20-Second Test 👁️",
+   "kind": "short",
+   "views": 1900,
+   "exact": false,
+   "page": "1.9K"
+  },
+  {
+   "id": "xZohaB6lIuw",
+   "title": "What Happens If You Eat 7 Walnuts Every Day? 🌰",
+   "kind": "short",
+   "views": 1260,
+   "exact": false,
+   "page": "1.2K"
+  },
+  {
+   "id": "8tL3UEERiVQ",
+   "title": "Count your breaths in 30 seconds. What does this say about your lungs? 🫁",
+   "kind": "short",
+   "views": 12,
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "Uaa2zXdJt6w",
+   "title": "Why is there a hole in a pen cap? 🖊",
+   "kind": "short",
+   "views": 1438,
+   "exact": false,
+   "page": "1.4K"
+  },
+  {
+   "id": "ewoWuk_-evg",
+   "title": "What happens if you crack your knuckles every day? 🖐",
+   "kind": "short",
+   "views": 13,
+   "exact": true,
+   "delta": 1
+  },
+  {
+   "id": "k0RqDEK_Ci0",
+   "title": "Масло на сковороде загорелось. Что делать? 🔥🍳",
+   "kind": "short",
+   "views": 113,
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "38lutwOjmio",
+   "title": "Close your eyes and stand on one leg. How many seconds can you last?",
+   "kind": "short",
+   "views": 1461,
+   "exact": false,
+   "page": "1.4K"
+  },
+  {
+   "id": "GtQNU23_u1U",
+   "title": "What happens if you use your phone on the toilet every day? 🚽📱",
+   "kind": "short",
+   "views": 2700,
+   "exact": false,
+   "page": "2.7K"
+  },
+  {
+   "id": "Zab_YqtzWzU",
+   "title": "Hold your breath. How many seconds can you last? 🫁",
+   "kind": "short",
+   "views": 1515,
+   "exact": false,
+   "page": "1.5K"
+  },
+  {
+   "id": "TTbOrm2oZd0",
+   "title": "Clasp your fingers behind your back. Can you do it? 10-second test 🤚",
+   "kind": "short",
+   "views": 3653,
+   "exact": false,
+   "page": "3.6K"
+  },
+  {
+   "id": "0KdHJqjo3Q4",
+   "title": "What happens if you wear headphones every day? 🎧",
+   "kind": "short",
+   "views": 2370,
+   "exact": false,
+   "page": "2.3K"
+  },
+  {
+   "id": "ycsUvFmY590",
+   "title": "Why do jeans have that leather patch on the back? 👖",
+   "kind": "short",
+   "views": 4932,
+   "exact": false,
+   "page": "4.9K"
+  },
+  {
+   "id": "RIBfOElh9QU",
+   "title": "What happens if you drink 3 cups of coffee every day?",
+   "kind": "short",
+   "views": 3892,
+   "exact": false,
+   "page": "3.8K"
+  },
+  {
+   "id": "-d4IjrZd25w",
+   "title": "Why are there two buttons on a shirt cuff? 👔",
+   "kind": "short",
+   "views": 4316,
+   "exact": false,
+   "page": "4.3K"
+  },
+  {
+   "id": "LF10F56naPA",
+   "title": "What time do you go to bed? 10 PM, midnight, or 2 AM? 😴",
+   "kind": "short",
+   "views": 1282,
+   "exact": false,
+   "page": "1.2K"
+  },
+  {
+   "id": "vO1cVWWWpsc",
+   "title": "How old are your legs? Stand up from a chair in 30 seconds 🪑",
+   "kind": "short",
+   "views": 3993,
+   "exact": false,
+   "page": "3.9K"
+  },
+  {
+   "id": "MYuoRNHxc5Y",
+   "title": "Find your pulse and count it for 10 seconds. What does it tell you about your heart? ❤️",
+   "kind": "short",
+   "views": 6206,
+   "exact": false,
+   "page": "6.2K"
+  },
+  {
+   "id": "CNThFF5DUa8",
+   "title": "Why do shoelaces come untied on their own? 👟",
+   "kind": "short",
+   "views": 1509,
+   "exact": false,
+   "page": "1.5K"
+  },
+  {
+   "id": "OQbPX9LP-wg",
+   "title": "What happens if you take a cold shower every day? 🥶",
+   "kind": "short",
+   "views": 1774,
+   "exact": false,
+   "page": "1.7K"
+  },
+  {
+   "id": "rAOasjsh0cs",
+   "title": "Что будет, если месяц не пить алкоголь? 🍷",
+   "kind": "short",
+   "views": 76,
+   "exact": true,
+   "delta": 2
+  },
+  {
+   "id": "0vns2hn7hL8",
+   "title": "Wall sit challenge. How many seconds can you hold it? 🧱",
+   "kind": "short",
+   "views": 70,
+   "exact": true,
+   "delta": 2
+  },
+  {
+   "id": "0fWipxKS-Z0",
+   "title": "Тест за 5 секунд: дотянетесь до пальцев ног? Он расскажет о ваших сосудах",
+   "kind": "short",
+   "views": 14,
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "h_8eYxKtw-s",
+   "title": "Сядьте на пол и встаньте без рук. Сколько баллов из 10?",
+   "kind": "short",
+   "views": 1396,
+   "exact": false,
+   "page": "1.3K"
+  },
+  {
+   "id": "MtuBAWQxLTY",
+   "title": "Can you climb 4 flights of stairs in a minute? What happens if you take the stairs every day",
+   "kind": "short",
+   "views": 1721,
+   "exact": false,
+   "page": "1.7K"
+  },
+  {
+   "id": "TFObwZV_SXw",
+   "title": "What happens if you jump rope for 10 minutes every day?",
+   "kind": "short",
+   "views": 1891,
+   "exact": false,
+   "page": "1.8K"
+  },
+  {
+   "id": "BMjuE9n2ye4",
+   "title": "Что будет, если упасть на рельсы в метро? 🚇",
+   "kind": "short",
+   "views": 1096,
+   "exact": false,
+   "page": "1K"
+  },
+  {
+   "id": "inb9eGxgoXA",
+   "title": "What happens if you sit for 8 hours a day? 🪑",
+   "kind": "short",
+   "views": 3152,
+   "exact": false,
+   "page": "3.1K"
+  },
+  {
+   "id": "ITKZa4c0LvM",
+   "title": "Зачем на рубашке сзади эта петелька? 👔",
+   "kind": "short",
+   "views": 2095,
+   "exact": false,
+   "page": "2K"
+  },
+  {
+   "id": "acb94j3UPfQ",
+   "title": "What Happens If You Sleep 4 Hours? Or 6? Or 10? 😴",
+   "kind": "short",
+   "views": 2261,
+   "exact": false,
+   "page": "2.2K"
+  },
+  {
+   "id": "vXMfv9-JF68",
+   "title": "Что будет, если открыть дверь самолёта на высоте? ✈️",
+   "kind": "short",
+   "views": 443,
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "aYS4RVHnXmY",
+   "title": "Что будет, если 2 недели не сидеть в телефоне? 📵",
+   "kind": "short",
+   "views": 1101,
+   "exact": false,
+   "page": "1.1K"
+  },
+  {
+   "id": "oL2o4qifDzs",
+   "title": "Why do sneakers have that extra eyelet? 👟",
+   "kind": "short",
+   "views": 1194,
+   "exact": false,
+   "page": "1.1K"
+  },
+  {
+   "id": "oxW3vYAGW30",
+   "title": "What Happens If You Do 50 Push-Ups Every Day?",
+   "kind": "short",
+   "views": 1404,
+   "exact": false,
+   "page": "1.4K"
+  },
+  {
+   "id": "pEIYWFTxBek",
+   "title": "Что будет, если каждый день проходить 10 000 шагов? 🚶",
+   "kind": "short",
+   "views": 1167,
+   "exact": false,
+   "page": "1.1K"
+  },
+  {
+   "id": "jIm-7bBOT-g",
+   "title": "What happens if you do a 5-minute plank every day?",
+   "kind": "short",
+   "views": 1340,
+   "exact": false,
+   "page": "1.3K"
+  },
+  {
+   "id": "Kacy46w3qaU",
+   "title": "Что будет, если месяц не есть сахар? 🍬",
+   "kind": "short",
+   "views": 62,
+   "exact": true,
+   "delta": 2
+  },
+  {
+   "id": "R_IitoHioF8",
+   "title": "What Happens If You Do 100 Squats Every Day?",
+   "kind": "short",
+   "views": 5104,
+   "exact": false,
+   "page": "5.1K"
+  },
+  {
+   "id": "IfP2_GpljQ8",
+   "title": "Бессмертие, невидимость или телепорт? У каждой силы подвох. Какую нажмёте?",
+   "kind": "short",
+   "views": 415,
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "BNMiDdGF2og",
+   "title": "Что будет, если неделю ничего не есть? 🍽️",
+   "kind": "short",
+   "views": 739,
+   "exact": true,
+   "delta": 1
+  },
+  {
+   "id": "MwISGmHyCDA",
+   "title": "Что будет, если тебя накроет лавина? ❄️",
+   "kind": "short",
+   "views": 256,
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "Ty3uJ6AvX6Y",
+   "title": "The room is filling with smoke. And everyone is sitting calmly. Would you stand up? 💨",
+   "kind": "short",
+   "views": 237,
+   "exact": true,
+   "delta": 1
+  },
+  {
+   "id": "mHm4XQOEtLM",
+   "title": "Что будет, если у лифта лопнут все тросы? 🛗",
+   "kind": "short",
+   "views": 1254,
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "RFhhBD0_nSE",
+   "title": "Everyone around you is lying. Will you say what they say? 👀",
+   "kind": "short",
+   "views": 1075,
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "LJ9tSoDhjNU",
+   "title": "Age difference 😂",
+   "kind": "short",
+   "views": 21787,
+   "exact": false
+  },
+  {
+   "id": "piLij7T6G7s",
+   "title": "Что будет, если провалиться под лёд? 🧊",
+   "kind": "short",
+   "views": 865,
+   "exact": true,
+   "delta": 1
+  },
+  {
+   "id": "XgX0fpof9YM",
+   "title": "Как корабль поднимается по реке в гору? 🚢",
+   "kind": "short",
+   "views": 976,
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "g0QJ1p9Yisk",
+   "title": "Вам приказали бить человека током. Где вы остановитесь? ⚡",
+   "kind": "short",
+   "views": 884,
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "ySZ3lJSGQM4",
+   "title": "Зачем на джинсах этот маленький карман? 👖",
+   "kind": "short",
+   "views": 1430,
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "mBWDwX-RHgs",
+   "title": "Что будет, если завтра во всём мире пропадёт электричество? ⚡",
+   "kind": "short",
+   "views": 1446,
+   "exact": true,
+   "delta": 0
+  }
+ ]
+}
