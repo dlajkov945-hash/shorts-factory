@@ -1,0 +1,1 @@
+cd /home/claude/nemo && ./bin/paint go && (for f in seg/paint/c*.mp4 seg/paint/d.mp4; do echo "file '$(basename $f)'"; done) > seg/paint/l.txt && ffmpeg -y -loglevel error -f concat -safe 0 -i seg/paint/l.txt -i snd/paint.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart out/paint.mp4
