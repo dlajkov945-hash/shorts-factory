@@ -4,9 +4,9 @@
  "description": "В нашем дворе у каждого над головой лампочка. Соврал, погасла. У рыбака дяди Вити она не горит третий год, а у мамы гасла только вечером. Я думал, контакт отходит.\n\nА твоя сейчас горит?\n\n#shorts #мультик #мама #история #семья",
  "format": 15,
  "format_name": "мир с одним странным правилом",
- "len": "около 45 (точно после озвучки)",
+ "len": 47.6,
  "why_5m": "Правило понятно за три секунды, каждый сразу представляет свою лампочку, а маму узнает любой",
- "status": "картинка и звуки готовы, НЕТ ГОЛОСА: ElevenLabs не оплачен",
+ "status": "собран 29.12, голос записан",
  "voices": {
   "n рассказчик": "Nikolay 3EuKHIEZbSzrHGNmdYsx",
   "s продавщица": "Svetlana Bold and Witty AVpnFlveGjPhxZlQIqJG",
@@ -19,16 +19,7 @@
   "d": "[lazy, on the phone] Уже выхожу!",
   "m": "[tired, soft smile] Да не устала я. [long pause] [happy, rested] Выспалась."
  },
- "how_to_finish": [
-  "проверить оплату одной короткой репликой",
-  "4 вызова eleven_v4, generations_count 1 (около 350 кредитов)",
-  "mp3 в stories/lampa/vo/n.mp3 s.mp3 d.mp3 m.mp3, а media[].words в vo/words.json = {n:[],s:[],d:[],m:[]} (text,start,end)",
-  "python3 voice.py 1.1 (темп подобрать, чтобы ролик был 40-47 сек)",
-  "python3 film.py --info, --sheet s.png, посмотреть",
-  "python3 film.py --all ../../videos/lampa.mp4 (6 минут), звук около -14 LUFS",
-  "в data/queue.md поменять статус на «собран»"
- ],
- "cost": "0 кредитов ElevenLabs, 8 картинок Figma",
- "slot": "2026-12-30 19:00",
- "file": "videos/lampa.mp4 (появится после озвучки)"
+ "cost": "около 450 кредитов ElevenLabs, 8 картинок Figma",
+ "slot": "2027-01-01 19:00",
+ "file": "videos/lampa.mp4"
 }
