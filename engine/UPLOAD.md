@@ -69,3 +69,5 @@ window.__all=async(file,title,desc,day,hh)=>{const a=await window.__up(file,titl
 
 - 23.12.2026: у Shorts теперь можно ставить СВОЮ обложку 1080x1920: страница /video/ID/edit, `ytcp-thumbnail-uploader input[type=file]`, files + change, потом «Сохранить». Файл jpg до 2 МБ лежит в репо. Образец с текстом: stories/dochka_01/cover/cover.py (шрифт Oswald, название золотом и белым, красная плашка с номером серии, билет и лицо не закрывать). Делать обложку к каждой пробе.
 - Перенос даты: на той же странице кнопка «Параметры доступа», `#datepicker-trigger`, `span.calendar-day`, время из списка, ОК, «Сохранить».
+
+- 31.12.2026 (2 ролика, оба с первого раза): `__open` из JS не находит пункт «Добавить видео» (меню открывается, а поиск по innerText пустой). Работает локатор: `pg2.getByRole("button",{name:"Создать"}).click()`, затем `pg2.getByText("Добавить видео",{exact:true}).filter({visible:true}).first().click()`, ждать `ytcp-uploads-file-picker input[type=file]` (state attached), потом `__up` без `__open`. После `__done` адрес остаётся с `?d=ud`, и reload открывает пустой диалог загрузки: проверять список через goto на `/videos/short` без `d=ud`.
