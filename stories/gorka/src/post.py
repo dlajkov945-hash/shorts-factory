@@ -3,11 +3,13 @@ import sys,os,subprocess,numpy as np,cv2,glob
 from PIL import Image,ImageDraw,ImageFont
 HERE='/home/claude/gorka'; W,Hh=1080,1920
 HS=[3,6,12,25,50,100,200,400,800,1600]; HOLD=[.75,.35,.35,.4,.75,.9,1.0,1.2,1.5,2.5]; RIDE=[1.1,1.25,1.5,1.8,2.1,2.5,3.0,3.6,4.6,6.6]
-NF=[int(round((a+b)*30)) for a,b in zip(HOLD,RIDE)]+[99]; ST=np.cumsum([0]+NF); TOT=int(ST[-1])
+KM=np.r_[np.arange(0,75,1.25),np.arange(75,90),np.arange(90,165,1.8),np.arange(165,273)].round().astype(int)
+NF=[int(round((a+b)*30)) for a,b in zip(HOLD,RIDE)]+[99]; NF[9]=len(KM); RIDE[9]=(len(KM)-60)/30; HOLD[9]=2.0; ST=np.cumsum([0]+NF); TOT=int(ST[-1])
 INF={}
 def info(i):
     if i not in INF:
         p=HERE+'/fr/r%02d/info.npy'%i; INF[i]=np.load(p) if os.path.exists(p) else None
+        if i==9 and len(INF[i])==273: INF[i]=INF[i][KM]
     return INF[i]
 ss=lambda x,a,b:(lambda k:k*k*(3-2*k))(np.clip((x-a)/(b-a),0,1))
 F1='/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf'; F2='/usr/share/fonts/opentype/inter/InterDisplay-Medium.otf'; cache={}
@@ -15,7 +17,7 @@ def txt(s,f,z,col=(255,255,255)):
     k=(s,f,z,col)
     if k not in cache:
         ft=ImageFont.truetype(f,z); b=ft.getbbox(s); w,h=b[2]-b[0]+60,int(z*1.25)+60; sh=Image.new('L',(w,h),0); ImageDraw.Draw(sh).text((30-b[0],30),s,font=ft,fill=255); a=np.asarray(sh,np.float32)/255
-        cache[k]=(a,np.clip(cv2.GaussianBlur(a,(0,0),9)*1.0,0,1)*.42,col)
+        cache[k]=(a,np.clip(cv2.GaussianBlur(a,(0,0),9)*1.0,0,1)*.58,col)
     return cache[k]
 def put(im,s,f,z,cx,cy,al=1,sc=1.,col=(255,255,255),anchor='m'):
     a,sh,c=txt(s,f,z,col)
@@ -35,6 +37,7 @@ VG=(1-.20*np.clip((np.sqrt(((xx-540)/620)**2+((yy-960)/1120)**2)-.62)/.6,0,1)**1
 NP=520; PX=rs.uniform(-5,5,NP); PY=rs.uniform(-4.5,4,NP); PZ=rs.uniform(0,26,NP); PS=rs.uniform(.5,1.4,NP); ok=(np.hypot(PX,PY)>.75); PX,PY,PZ,PS=[q[ok] for q in (PX,PY,PZ,PS)]
 VV=[np.cumsum(58*info(i)[:,1]/(info(i)[:,1]+45)/30) if info(i) is not None else None for i in range(10)]
 def load(i,k):
+    if i==9: k=int(KM[min(k,len(KM)-1)])
     p=HERE+'/fr/r%02d/%04d.png'%(i,k)
     if not os.path.exists(p):
         q=sorted(glob.glob(HERE+'/fr/r%02d/[0-9]*.png'%i)); 
@@ -82,14 +85,14 @@ def frame(F):
         a=float(ss(k,62,70))
         if a>0: put(im,'3200 m',F1,104,540,300,al=a,sc=1+.25*(1-a)); put(im,'×2',F1,58,540+(txt('3200 m',F1,104)[0].shape[1]-60)/2+26,282,al=a,col=(255,214,92),anchor='l')
     put(im,'лайков',F2,34,1080-54,1500,al=.38,anchor='r')
-    r=np.random.default_rng(F); im=im+cv2.resize(r.normal(0,.011,(960,540)).astype(np.float32),(W,Hh),interpolation=cv2.INTER_LINEAR)[...,None]
+    r=np.random.default_rng(F); im=im+cv2.resize(r.normal(0,.005,(960,540)).astype(np.float32),(W,Hh),interpolation=cv2.INTER_LINEAR)[...,None]
     return (np.clip(im,0,1)*255+.5).astype(np.uint8)
 if __name__=='__main__':
     if len(sys.argv)>1:
         L=[int(x) for x in sys.argv[1].split(',')]; o=[cv2.resize(frame(f),(360,640),interpolation=cv2.INTER_AREA) for f in L]; cv2.imwrite('/tmp/p.jpg',cv2.cvtColor(np.hstack(o),cv2.COLOR_RGB2BGR),[1,92])
     else:
         from multiprocessing import Pool
-        p=subprocess.Popen('ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p -movflags +faststart %s/v.mp4'%HERE,shell=True,stdin=subprocess.PIPE); cv2.setNumThreads(1)
+        p=subprocess.Popen('ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -movflags +faststart %s/v.mp4'%HERE,shell=True,stdin=subprocess.PIPE); cv2.setNumThreads(1)
         with Pool(2) as P:
             for n,a in enumerate(P.imap(frame,range(TOT),chunksize=4)):
                 p.stdin.write(a.tobytes())
