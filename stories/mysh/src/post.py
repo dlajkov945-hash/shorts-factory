@@ -15,11 +15,14 @@ def frame(F):
     if not os.path.exists(p):
         qq=sorted(glob.glob(HERE+'/fr/%s/[0-9]*.png'%g)) or sorted(glob.glob(HERE+'/pv/%s_*.png'%g)); p=min(qq,key=lambda z:abs(int(z[-8:-4])-k))
     a=cv2.cvtColor(cv2.imread(p),cv2.COLOR_BGR2RGB).astype(np.float32)/255; a=cv2.resize(a,(W,H),interpolation=cv2.INTER_LANCZOS4); b=cv2.GaussianBlur(a,(0,0),2.2); im=np.clip(a+(a-b)*.5,0,1)
+    if g=='a': im=im**(1-.14*float(1-ss(t,1.7,2.6)))
+    if g=='f': e=float(ss(t,3.9,4.5)); im=im**(1-.34*e)*(1+.15*e)
+    if g=='g': e=float(1-ss(t,.0,.85)); im=im*(1-.62*e)
     hi=cv2.GaussianBlur(np.clip(cv2.resize(im,(270,480),interpolation=cv2.INTER_AREA)-.72,0,1),(0,0),9); im=im+cv2.resize(hi,(W,H))*.55
     im=np.clip(im,0,1); im=im*(1-.38)+(im*im*(3-2*im))*.38; g_=im.mean(2,keepdims=True); im=g_+(im-g_)*1.08; im=im*np.array((1.03,1.,.955),np.float32)*VG
     c=0
     for (m,u,d) in BL.get(g,[]): 
-        if g=='a': c=max(c,1-ss(t,.02,.50))
+        if g=='a': c=max(c,1-ss(t+.10,.0,.42))
         else: c=max(c,ss(t,m-u,m)*(1-ss(t,m,m+d)))
     if g=='h': c=max(c,.62*ss(t,9.15,9.6)*(1-ss(t,9.62,9.8))+ss(t,9.72,10.14))
     if c>0: im=im*lid(float(c))*(1-.25*c)
