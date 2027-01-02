@@ -1,0 +1,815 @@
+{
+ "date": "2027-01-02",
+ "subs": 688,
+ "watch_hours_365": null,
+ "min_delta": 4878,
+ "note": "Около 11:55 Костанай. Точно 29 роликов из 90 (Firecrawl), у остальных (exact false) стоит число за 01.01, прирост не замерен. Студии нет: Мак недоступен, поэтому нет часов, досмотра, «не смахнули», CTR.",
+ "videos": [
+  {
+   "id": "lEvMdZkbLLA",
+   "title": "В этом дворе у каждого лампочка. Соврал, погасла 💡",
+   "views": 15,
+   "kind": "short",
+   "exact": true,
+   "likes": 0,
+   "comments": 0,
+   "delta": 15,
+   "new": true
+  },
+  {
+   "id": "Wz_CfloVoFs",
+   "title": "31 декабря 2026 г.",
+   "views": 240,
+   "kind": "short",
+   "exact": true,
+   "likes": 11,
+   "comments": 0,
+   "delta": 200
+  },
+  {
+   "id": "wuS3cVQCQF0",
+   "title": "Что тяжелее: новогодние мандарины или Эйфелева башня? 🍊",
+   "views": 41,
+   "kind": "short",
+   "exact": true,
+   "likes": 1,
+   "comments": 0,
+   "delta": 14
+  },
+  {
+   "id": "eFrqjq3lQA4",
+   "title": "Сколько здесь маятников? Не один 👀",
+   "views": 1014,
+   "kind": "short",
+   "exact": true,
+   "likes": 16,
+   "comments": 0,
+   "delta": 377
+  },
+  {
+   "id": "xncDOjNOAh4",
+   "title": "Найди, кто без шапки. У тебя 10 секунд 🧢",
+   "views": 71,
+   "kind": "short",
+   "exact": true,
+   "likes": 3,
+   "comments": 0,
+   "delta": 5
+  },
+  {
+   "id": "4NLztlsYz_o",
+   "title": "Каждый удар кубика это нота. Узнаешь мелодию? 🎵",
+   "views": 1177,
+   "kind": "short",
+   "exact": true,
+   "likes": 8,
+   "delta": 17
+  },
+  {
+   "id": "MbHl7Gmx1do",
+   "title": "Девять снежинок. Какая твоя? ❄️",
+   "views": 24,
+   "kind": "short",
+   "exact": true,
+   "likes": 1,
+   "delta": 1
+  },
+  {
+   "id": "_I0EFm6i_iA",
+   "title": "Сколько квадратов в шоколадке? Не 16 🍫",
+   "views": 207040,
+   "kind": "short",
+   "exact": true,
+   "likes": 1219,
+   "comments": 1397,
+   "delta": 4195
+  },
+  {
+   "id": "Po0RcT-Ih0w",
+   "title": "Смотри на точку 15 секунд и увидишь лето ☀️",
+   "views": 1184,
+   "kind": "short",
+   "exact": true,
+   "likes": 12,
+   "delta": 36
+  },
+  {
+   "id": "jR0lixBD-xY",
+   "title": "Краска сама собирается в картину. Угадай, во что 🎨",
+   "views": 25,
+   "kind": "short",
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "GSPDmuMQpJU",
+   "title": "Эта бутылка взорвётся без десяти двенадцать 🍾",
+   "views": 1196,
+   "kind": "short",
+   "exact": true,
+   "likes": 14,
+   "delta": 8
+  },
+  {
+   "id": "c-F8Qd-UpGI",
+   "title": "Выбери шарик до старта. Чей придёт первым? 🎄",
+   "views": 1102,
+   "kind": "short",
+   "exact": true,
+   "likes": 14,
+   "delta": 1
+  },
+  {
+   "id": "bE_nfjfH4Mo",
+   "title": "Одна минута у чёрной дыры. Сколько пройдёт на Земле? 🕳",
+   "views": 11,
+   "kind": "short",
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "V0bAU0X2U2c",
+   "title": "Куда крутится ёлка? Влево или вправо? 🎄",
+   "views": 1544,
+   "kind": "short",
+   "exact": true,
+   "likes": 9,
+   "delta": 1
+  },
+  {
+   "id": "zVR_tq3Nti4",
+   "title": "Найди лису за 10 секунд 🦊",
+   "views": 1427,
+   "kind": "short",
+   "exact": true,
+   "likes": 8,
+   "delta": 0
+  },
+  {
+   "id": "e1n820WOYMk",
+   "title": "Он спрятал снеговика в морозилку. На 50 лет ☃️",
+   "views": 1159,
+   "kind": "short",
+   "exact": true,
+   "likes": 10,
+   "delta": 1
+  },
+  {
+   "id": "KRDwKFrbNNQ",
+   "title": "Побарабань пальцами 10 секунд. Сколько успеешь? 🖐",
+   "views": 21,
+   "kind": "short",
+   "exact": true,
+   "delta": 1
+  },
+  {
+   "id": "32mEXeQG7WU",
+   "title": "7600 шариков. Угадай, кто получится 🎅",
+   "views": 49,
+   "kind": "short",
+   "exact": true,
+   "delta": 1
+  },
+  {
+   "id": "sWWlXUECU-Y",
+   "title": "А если бы вместо Луны был Юпитер? 🪐",
+   "views": 23,
+   "kind": "short",
+   "exact": true,
+   "delta": 1
+  },
+  {
+   "id": "A6o8J8kP2BI",
+   "title": "Зачем на проводе этот бочонок? 🔌",
+   "views": 1373,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "gVzHKvaXWJI",
+   "title": "Дом построили. А кран как слезет? 🏗",
+   "views": 54,
+   "kind": "short",
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "SySvLofTjDk",
+   "title": "Нажмите на ноготь 5 секунд. Через сколько он порозовеет? 💅",
+   "views": 1276,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "0DmskIUpaFs",
+   "title": "Зачем пуховик в полосках и квадратиках? 🧥",
+   "views": 1201,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "jdP_DMcyD7g",
+   "title": "Она подходит, когда ты моргаешь 👁",
+   "views": 2748,
+   "kind": "short",
+   "exact": true,
+   "likes": 68,
+   "delta": 0
+  },
+  {
+   "id": "ivzwcMQj6ck",
+   "title": "Сколько лет вашим ушам? Тест слуха за 30 секунд 👂",
+   "views": 1542,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "y_J8IXFrlDA",
+   "title": "Она выиграла 120 миллионов, а дома услышала это | Лишняя дочь, серия 1",
+   "views": 67,
+   "kind": "short",
+   "exact": true,
+   "delta": 1
+  },
+  {
+   "id": "DMDrH6-zQTE",
+   "title": "Зачем на капюшоне мех? 🧥",
+   "views": 1372,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "lPTksaZJhRI",
+   "title": "Ты сбросил звонок отца 1000 раз подряд 📞",
+   "views": 1251,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "JVg1SfzJho8",
+   "title": "Ущипните кожу на руке. Через сколько секунд она разгладится? 🤏",
+   "views": 1441,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "NW7_pgxNVtI",
+   "title": "Она выиграла 120 миллионов рублей, а дома услышала это | Бездомная миллионерша, серия 1",
+   "views": 1622,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "-JD37g6Kgcc",
+   "title": "Зачем у худи капюшон и карман кенгуру? 🧥",
+   "views": 1194,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "7KJfLQYGbuo",
+   "title": "Что будет, если каждый день засыпать с телефоном? 📱😴",
+   "views": 1059,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "a4FsdObVuH8",
+   "title": "Почему нижнюю пуговицу пиджака не застёгивают? 🤵",
+   "views": 1715,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "mV4M157dCGw",
+   "title": "Не моргайте! Сколько секунд продержитесь? 👁",
+   "views": 3301,
+   "kind": "short",
+   "exact": true,
+   "likes": 57,
+   "delta": 2
+  },
+  {
+   "id": "omH_dE4oTN0",
+   "title": "Почему у мужчин пуговицы справа, а у женщин слева? 👔",
+   "views": 1097,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "KdVp4QZ0Hhw",
+   "title": "Сжимайте и разжимайте кулак 10 секунд. Сколько раз успеете? ✊",
+   "views": 8180,
+   "kind": "short",
+   "exact": true,
+   "likes": 139,
+   "delta": 1
+  },
+  {
+   "id": "FZyzNuBIBUg",
+   "title": "Зачем на шапке помпон? 🧶",
+   "views": 1110,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "2-TULHmsbNU",
+   "title": "Что будет, если каждый день пить сладкую газировку? 🥤",
+   "views": 1096,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "IfaN1-oAGJY",
+   "title": "Что значит квадратик на тюбике зубной пасты? 🪥",
+   "views": 1471,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "WMmkklWjZbw",
+   "title": "Сколько лет вашим глазам? Тест за 20 секунд 👁️",
+   "views": 1973,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "xZohaB6lIuw",
+   "title": "Что будет, если каждый день съедать 7 грецких орехов? 🌰",
+   "views": 1280,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "Uaa2zXdJt6w",
+   "title": "Зачем в колпачке ручки эта дырка? 🖊",
+   "views": 1448,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "38lutwOjmio",
+   "title": "Закройте глаза и встаньте на одну ногу. Сколько секунд простоите?",
+   "views": 1476,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "GtQNU23_u1U",
+   "title": "Что будет, если каждый день сидеть в телефоне в туалете? 🚽📱",
+   "views": 2746,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "Zab_YqtzWzU",
+   "title": "Задержите дыхание. Сколько секунд продержитесь? 🫁",
+   "views": 1535,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "TTbOrm2oZd0",
+   "title": "Сцепите пальцы за спиной. Получится? Тест за 10 секунд 🤚",
+   "views": 3669,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "0KdHJqjo3Q4",
+   "title": "Что будет, если каждый день ходить в наушниках? 🎧",
+   "views": 2398,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "ycsUvFmY590",
+   "title": "Зачем на джинсах сзади этот кусочек кожи? 👖",
+   "views": 4949,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "RIBfOElh9QU",
+   "title": "Что будет, если каждый день пить 3 чашки кофе? ☕",
+   "views": 3938,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "-d4IjrZd25w",
+   "title": "Зачем на манжете рубашки две пуговицы? 👔",
+   "views": 4325,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "LF10F56naPA",
+   "title": "Во сколько вы ложитесь? В 22, в 00 или в 2 ночи? 😴",
+   "views": 1283,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "vO1cVWWWpsc",
+   "title": "Сколько лет вашим ногам? Встаньте со стула за 30 секунд 🪑",
+   "views": 4008,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "MYuoRNHxc5Y",
+   "title": "Найдите пульс и считайте 10 секунд. Что он говорит о вашем сердце? ❤️",
+   "views": 6235,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "CNThFF5DUa8",
+   "title": "Почему шнурки развязываются сами? 👟",
+   "views": 1513,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "Tf3zwySe2FY",
+   "title": "Что, если бы 31 декабря повторялось каждый день?",
+   "views": 12,
+   "kind": "long",
+   "exact": true,
+   "likes": 0,
+   "delta": 0
+  },
+  {
+   "id": "E8FzFIfchEE",
+   "title": "Мяу 🐱",
+   "views": 36,
+   "kind": "short",
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "8tL3UEERiVQ",
+   "title": "Посчитайте свои вдохи за 30 секунд. Что это говорит о ваших лёгких? 🫁",
+   "views": 25,
+   "kind": "short",
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "ewoWuk_-evg",
+   "title": "Что будет, если каждый день хрустеть пальцами? 🖐",
+   "views": 19,
+   "kind": "short",
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "k0RqDEK_Ci0",
+   "title": "Масло на сковороде загорелось. Что делать? 🔥🍳",
+   "views": 117,
+   "kind": "short",
+   "exact": true,
+   "delta": 0
+  },
+  {
+   "id": "OQbPX9LP-wg",
+   "title": "Что будет, если каждый день принимать холодный душ? 🥶",
+   "views": 1802,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "rAOasjsh0cs",
+   "title": "Что будет, если месяц не пить алкоголь? 🍷",
+   "views": 86,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "LJ9tSoDhjNU",
+   "title": "Разница в возрасте 😂",
+   "views": 21790,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "h_8eYxKtw-s",
+   "title": "Сядьте на пол и встаньте без рук. Сколько баллов из 10?",
+   "views": 1400,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "MtuBAWQxLTY",
+   "title": "Поднимитесь на 4 этажа за минуту? Что будет, если каждый день ходить по лестнице",
+   "views": 1729,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "TFObwZV_SXw",
+   "title": "Что будет, если каждый день прыгать на скакалке 10 минут?",
+   "views": 1950,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "BMjuE9n2ye4",
+   "title": "Что будет, если упасть на рельсы в метро? 🚇",
+   "views": 1098,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "inb9eGxgoXA",
+   "title": "Что будет, если сидеть 8 часов в день? 🪑",
+   "views": 3155,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "ITKZa4c0LvM",
+   "title": "Зачем на рубашке сзади эта петелька? 👔",
+   "views": 2099,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "acb94j3UPfQ",
+   "title": "Что будет, если спать 4 часа? А 6? А 10? 😴",
+   "views": 2272,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "R_IitoHioF8",
+   "title": "Что будет, если приседать 100 раз каждый день?",
+   "views": 5152,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "0vns2hn7hL8",
+   "title": "Присядьте у стены. Сколько секунд простоите? 🧱",
+   "views": 85,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "0fWipxKS-Z0",
+   "title": "Тест за 5 секунд: дотянетесь до пальцев ног? Он расскажет о ваших сосудах",
+   "views": 14,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "vXMfv9-JF68",
+   "title": "Что будет, если открыть дверь самолёта на высоте? ✈️",
+   "views": 447,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "aYS4RVHnXmY",
+   "title": "Что будет, если 2 недели не сидеть в телефоне? 📵",
+   "views": 1108,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "oL2o4qifDzs",
+   "title": "Зачем на кроссовках эта лишняя дырка? 👟",
+   "views": 1195,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "oxW3vYAGW30",
+   "title": "Что будет, если каждый день делать 50 отжиманий?",
+   "views": 1415,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "pEIYWFTxBek",
+   "title": "Что будет, если каждый день проходить 10 000 шагов? 🚶",
+   "views": 1175,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "jIm-7bBOT-g",
+   "title": "Что будет, если каждый день стоять в планке 5 минут?",
+   "views": 1345,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "Kacy46w3qaU",
+   "title": "Что будет, если месяц не есть сахар? 🍬",
+   "views": 64,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "IfP2_GpljQ8",
+   "title": "Бессмертие, невидимость или телепорт? У каждой силы подвох. Какую нажмёте?",
+   "views": 415,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "BNMiDdGF2og",
+   "title": "Что будет, если неделю ничего не есть? 🍽️",
+   "views": 740,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "MwISGmHyCDA",
+   "title": "Что будет, если тебя накроет лавина? ❄️",
+   "views": 257,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "Ty3uJ6AvX6Y",
+   "title": "Комната наполняется дымом. А все сидят спокойно. Вы встанете? 💨",
+   "views": 237,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "mHm4XQOEtLM",
+   "title": "Что будет, если у лифта лопнут все тросы? 🛗",
+   "views": 1258,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "RFhhBD0_nSE",
+   "title": "Все вокруг говорят неправду. Вы скажете как все? 👀",
+   "views": 1075,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "piLij7T6G7s",
+   "title": "Что будет, если провалиться под лёд? 🧊",
+   "views": 866,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "XgX0fpof9YM",
+   "title": "Как корабль поднимается по реке в гору? 🚢",
+   "views": 976,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "g0QJ1p9Yisk",
+   "title": "Вам приказали бить человека током. Где вы остановитесь? ⚡",
+   "views": 884,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "ySZ3lJSGQM4",
+   "title": "Зачем на джинсах этот маленький карман? 👖",
+   "views": 1431,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  },
+  {
+   "id": "mBWDwX-RHgs",
+   "title": "Что будет, если завтра во всём мире пропадёт электричество? ⚡",
+   "views": 1446,
+   "kind": "short",
+   "exact": false,
+   "from": "2027-01-01",
+   "delta": null
+  }
+ ]
+}
