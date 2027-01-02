@@ -1,77 +1,75 @@
-"звук мышки: шаги, дыхание, часы, кот, сердце, тёплая музыка в гнезде"
+"звук мышки: только настоящие записи (CC0, freesound через ESC-50), без синтеза и без музыки"
 import numpy as np,subprocess,wave
-from scipy.signal import butter,sosfilt,fftconvolve
-SR=48000; A='/home/claude/sf-fresh/assets/'; S=dict(a=2.6,b=5.7,c=3.5,d=5.6,e=1.55,f=5.1,g=2.3,h=10.2); B={}; x0=0
+from scipy.signal import butter,sosfilt,sosfiltfilt,fftconvolve
+SR=48000; A='/home/claude/esc/audio/'; S=dict(a=2.4,b=5.0,c=2.7,d=6.2,e=1.6,f=5.5,g=3.3,h=9.2); B={}; x0=0
 for k in 'abcdefgh': B[k]=x0; x0+=S[k]
-END=x0; N=int((END+.6)*SR); M=np.zeros((N,2)); ti=np.arange(N)/SR
-T=lambda d:np.arange(int(d*SR))/SR; noise=lambda d,s=0:np.random.default_rng(s).standard_normal(int(d*SR))
-bp=lambda x,a,b:sosfilt(butter(2,[a,b],'band',fs=SR,output='sos'),x); lp=lambda x,a:sosfilt(butter(2,a,'low',fs=SR,output='sos'),x); hp=lambda x,a:sosfilt(butter(2,a,'high',fs=SR,output='sos'),x)
-def load(f,lufs=None): r=subprocess.run(['ffmpeg','-v','error','-i',f,'-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True).stdout; x=np.frombuffer(r,np.float32).reshape(-1,2).astype(float); return x/max(1e-6,np.abs(x).max())
-def put(x,t,k=1.,pan=0.):
-    if x.ndim==1: x=np.stack([x*min(1,1-pan),x*min(1,1+pan)],1)
-    i=int(t*SR); 
+END=x0; N=int((END+1)*SR); M=np.zeros((N,2)); WET=np.zeros((N,2)); R=np.random.default_rng(4)
+bp=lambda x,a,b:sosfilt(butter(2,[a,b],'band',fs=SR,output='sos'),x,axis=0); lp=lambda x,a:sosfilt(butter(2,a,'low',fs=SR,output='sos'),x,axis=0); hp=lambda x,a:sosfilt(butter(2,a,'high',fs=SR,output='sos'),x,axis=0)
+def rec(f,a=0,b=5,rate=1.,hpf=60):
+    "кусок записи a..b сек, rate>1 выше и быстрее"
+    r=subprocess.run(['ffmpeg','-v','error','-i',A+f+'.wav','-af','asetrate=%d,aresample=%d'%(44100*rate,SR),'-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout; x=np.frombuffer(r,np.float32).astype(float); x=x[int(a/rate*SR):int(b/rate*SR)]; x=hp(x,hpf); return x/max(1e-6,np.abs(x).max())
+def fade(x,a=.01,r=.05): x=x.copy(); a=max(1,int(a*SR)); r=max(1,int(r*SR)); x[:a]*=np.linspace(0,1,a)[:len(x[:a])]; x[-r:]*=np.linspace(1,0,r)[-len(x[-r:]):]; return x
+def put(x,t,k=1.,pan=0.,wet=.25):
+    x=np.stack([x*min(1,1-pan),x*min(1,1+pan)],1); i=int(t*SR)
     if i<0: x=x[-i:]; i=0
     n=min(len(x),N-i)
-    if n>0: M[i:i+n]+=x[:n]*k
-def env(n,a,r): a,r=int(a*SR),int(r*SR); e=np.ones(n); e[:a]=np.linspace(0,1,a); e[-r:]*=np.linspace(1,0,r)**1.5; return e
-R=np.random.default_rng(5)
-# комната: тихий фон, холодильник, часы на стене
-rm=np.stack([bp(noise(END+.6,1)[:N],120,900),bp(noise(END+.6,2)[:N],120,900)],1)*.010; fr=(np.sin(2*np.pi*50*ti)+.4*np.sin(2*np.pi*100*ti))*.010; out=np.interp(ti,[0,1.9,2.6,B['g']-.25,B['g']+.1,END],[.25,.5,1,1,.35,.22]); M+=rm*out[:,None]+(fr*out)[:,None]
-def tick(hi): t=T(.06); return (np.sin(2*np.pi*(2300 if hi else 1750)*t)*np.exp(-t*110)+bp(noise(.06,int(hi)),1500,6000)*np.exp(-t*190)*.6)
-t=.35; n=0
-while t<END-.2: put(tick(n%2),t,.075*float(np.interp(t,ti[::4800],out[::4800])),.35); t+=.5; n+=1
-# шаги лапок: два коротких цока, пол / ткань / стол
-def paw(kind,s):
-    t=T(.05); 
-    if kind=='w': return np.sin(2*np.pi*R.uniform(1500,2300)*t)*np.exp(-t*170)*.5+bp(noise(.05,s),1800,8000)*np.exp(-t*230)*.55+np.sin(2*np.pi*R.uniform(260,340)*t)*np.exp(-t*120)*.35
-    if kind=='c': return bp(noise(.09,s),900,6500)*np.hanning(int(.09*SR))*.7
-    return bp(noise(.06,s),500,3000)*np.exp(-T(.06)*90)*.5+np.sin(2*np.pi*200*T(.06))*np.exp(-T(.06)*90)*.4
-def run(a,b,f0,f1,kind,k):
+    if n>0: M[i:i+n]+=x[:n]*k; WET[i:i+n]+=x[:n]*k*wet
+def loop(x,d,cf=.35):
+    c=int(cf*SR); o=np.zeros(int(d*SR)+len(x)); i=0; y=x.copy(); y[:c]*=np.sqrt(np.linspace(0,1,c)); y[-c:]*=np.sqrt(np.linspace(1,0,c))
+    while i<int(d*SR): o[i:i+len(y)]+=y; i+=len(y)-c
+    return o[:int(d*SR)]
+ti=np.arange(N)/SR; b=B; cur=lambda P:np.interp(ti,[p[0] for p in P],[p[1] for p in P])
+def bed(x,P,pan=0.):
+    x=x[:N]*cur(P)[:len(x)]; M[:len(x)]+=np.stack([x*min(1,1-pan),x*min(1,1+pan)],1)
+# воздух комнаты (тихий фон живой записи) и часы на стене
+air=lp(loop(rec('4-198962-A-25',.15,.45),END+1,.1),900); air/=np.abs(air).max(); bed(air,[(0,.010),(2,.022),(b['g']-.4,.022),(b['g'],.010),(END,.008)])
+clk=loop(rec('3-170377-A-38',0,4.98,1,150),END+1,.02)
+bed(clk,[(0,.05),(1.8,.06),(2.5,.17),(b['c'],.13),(b['f']+.4,.20),(b['f']+1.5,.16),(b['g']-.5,.13),(b['g']-.1,.035),(END,.03)],.25)
+# отдельные касания из записи мягкой клавиатуры: лапки по дереву
+def taps(f,lo,hi,rate):
+    x=bp(rec(f,0,5,rate),lo,hi); e=np.sqrt(np.convolve(x**2,np.ones(240)/240,'same')); from scipy.signal import find_peaks; pk,_=find_peaks(e,height=np.percentile(e,70),distance=int(.075*SR)); o=[]
+    for i in pk: q=x[max(0,i-int(.012*SR)):i+int(.060*SR)]; o.append(fade(q/np.abs(q).max(),.003,.04)) if len(q)>int(.05*SR) else None
+    return o
+WD=taps('1-79711-A-32',500,7500,1.25); W2=taps('4-177243-A-32',300,5200,1.05); CL=[fade(x,.008,.05) for x in taps('5-234855-A-25',250,6000,1.9)]
+print('касаний',len(WD),len(W2),len(CL))
+def run(a,z,f0,f1,kind,k):
+    t=a; n=0; P=dict(w=WD,s=W2,c=CL)[kind]
+    while t<z:
+        q=(t-a)/(z-a); f=f0+(f1-f0)*q; v=.75+.25*np.sin(q*np.pi)
+        for j,dt in enumerate((0,.034)): x=P[R.integers(len(P))]; put(x*R.uniform(.55,1),t+dt+R.uniform(-.006,.006),k*v*(1,.65)[j],((-.22,.22)[(n+j)%2]),.3)
+        t+=1/f*R.uniform(.92,1.08); n+=1
+run(.75,2.3,3.5,5,'w',.30); run(b['b']+1.35,b['b']+4.75,6,11,'w',.42); run(b['c']+.1,b['c']+2.3,8,9,'c',.50); run(b['d']+.3,b['d']+2.3,7,8,'s',.34); run(b['d']+4.5,b['d']+6.1,7,10,'s',.34); run(b['f']+2.0,b['f']+4.9,10,13,'w',.46); run(b['g']+.15,b['g']+.5,5,4,'s',.16); run(b['h']+.3,b['h']+2.0,4,3.5,'s',.18)
+# кот спит: живой храп, ближе, когда выглядываем
+sn=bp(rec('5-234145-A-28',2.15,3.45,1.08,70),130,4200); sn/=np.abs(sn).max(); 
+for t,k in ((-.25,.20),(1.55,.34),(3.45,.48),(5.5,.30)): put(fade(sn,.25,.3),t,k,-.45,.35)
+# дыхание мышки: быстрое, тихое (запись испуганного дыхания, ускорена)
+br=hp(rec('3-112557-A-23',2.3,3.9,1.75,500),600); b2=hp(rec('3-166125-A-23',1.0,2.0,1.8,500),600)
+def breath(a,z,k,step=.95):
     t=a; n=0
-    while t<b: q=(t-a)/(b-a); f=f0+(f1-f0)*q; put(paw(kind,n%50),t,k*R.uniform(.7,1.1),(-.25,.25)[n%2]); put(paw(kind,(n+9)%50),t+.028,k*.6*R.uniform(.6,1),(.25,-.25)[n%2]); t+=1/f; n+=1
-b=B; run(.95,2.1,6,9,'w',.30); run(b['b']+.35,b['b']+.8,7,6,'w',.24); run(b['b']+2.45,b['b']+5.5,8,15,'w',.36); run(b['c']+.05,b['c']+1.4,11,12,'c',.11); run(b['c']+2.35,b['c']+3.35,11,12,'c',.11)
-run(b['d']+.35,b['d']+2.35,9,11,'s',.36); run(b['d']+4.35,b['d']+5.55,11,14,'s',.38); run(b['e']+.0,b['e']+.35,12,12,'s',.3); run(b['f']+.12,b['f']+.35,9,9,'w',.3); run(b['f']+1.3,b['f']+4.7,13,17,'w',.42); run(b['h']+.0,b['h']+1.8,7,6,'s',.22); run(b['h']+4.5,b['h']+5.1,5,5,'s',.14)
-# дыхание и принюхивание
-def sniff(s): d=.075; return bp(noise(d,s),1600,6500)*np.hanning(int(d*SR))
-def sn(a,n,f=9,k=.20):
-    for i in range(n): put(sniff(i+int(a*10)),a+i/f,k*(1-.35*(i%2)))
-sn(.25,4); sn(1.2+b['a'],3); sn(b['b']+1.35,3); sn(b['d']+.1,4); sn(b['d']+2.55,6,10,.26); sn(b['h']+2.1,4,8,.16); sn(b['h']+5.5,3,7,.13)
-def pant(a,z,f,k):
-    t=a; i=0
-    while t<z: d=.5/f; x=bp(noise(d,i+300),(900,600)[i%2],(3200,2200)[i%2])*np.hanning(int(d*SR)); put(x,t,k); t+=.5/f; i+=1
-pant(b['c']+.2,b['d']+.3,4,.055); pant(b['f']+.2,b['g']+.5,5,.085); pant(b['g']+1.55,b['h']+1.2,3.4,.075)
-# кот: тихий храп/мурлыканье вдали (b), пустота в f, шипение и рык в g
-def purr(d,s=0): t=T(d); return lp(noise(d,s)*(.5+.5*np.sin(2*np.pi*25*t))**3,420)*env(len(t),.25,.3)
-for i,(t0,d) in enumerate(((b['b']-.5,1.0),(b['b']+.85,.9),(b['b']+2.1,1.0),(b['b']+3.5,.9))): put(purr(d,i),t0,(.35,.55)[i>0],-.5)
-# вид вниз: свист высоты
-d=.35; put(bp(noise(d,40),300,2200)*np.hanning(int(d*SR)),b['c']+1.35,.20); put(bp(noise(d,41),300,2200)*np.hanning(int(d*SR)),b['c']+2.1,.20)
-for i in range(3): put(lp(np.sin(2*np.pi*(150-25*T(.3)/.3)*T(.3)),400)*np.exp(-T(.3)*9),b['c']+1.72+i*.19,.0)
-def boom(d,a,bb,q=6): t=T(d); f=bb+(a-bb)*np.exp(-t*14); return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*q)
-def heart(k=1): x=np.zeros(int(.5*SR)); a=boom(.25,72,50,16); x[:len(a)]+=a; c=boom(.2,66,46,18)*.75; j=int(.19*SR); x[j:j+len(c)]+=c; return lp(x,240)*k
-def beats(a,z,p0,p1,k0,k1):
-    t=a
-    while t<z: q=(t-a)/(z-a); put(heart(),t,k0+(k1-k0)*q); t+=p0+(p1-p0)*q
-beats(b['c']+1.6,b['c']+2.4,.34,.34,.5,.5); beats(b['f']+.6,b['g']+.2,.46,.27,.38,.72); beats(b['g']+.35,b['h']+.1,.28,.36,.72,.35)
-# сыр: взял, хрустнул
-def crunch(s,k=1): d=.16; x=np.zeros(int(d*SR)); r=np.random.default_rng(s); [x.__setitem__(slice(j,j+700),x[j:j+700]+bp(r.standard_normal(700),900,5000)*np.exp(-np.arange(700)/SR*260)) for j in r.integers(0,len(x)-700,9)]; return x*k
-put(paw('s',3),b['d']+3.15,.5); put(crunch(1),b['d']+4.0,.34); put(crunch(2),b['d']+4.12,.26)
-# прыжок и приземление
-put(bp(noise(.9,50),200,1500)*np.hanning(int(.9*SR)),b['e']+.55,.42); put(boom(.3,150,80,14),b['f']+.02,.8); put(paw('w',7),b['f']+.02,.9)
-# кота нет: удар и нарастание; тень
-st=load(A+'sfx/sting.mp3'); put(st[:int(1.6*SR)]*env(min(len(st),int(1.6*SR)),.004,.7)[:,None],b['f']+.52,.20)
-d=3.1; t=T(d); q=t/d; x=(np.sin(2*np.pi*np.cumsum(55*(1+.5*q))/SR)+.6*np.sin(2*np.pi*np.cumsum(58.3*(1+.5*q))/SR)+.35*np.sin(2*np.pi*np.cumsum(220*(1+.9*q*q))/SR)*q)*q**1.3; put(x,b['f']+1.5,.17)
-for i in range(7): t0=b['f']+1.9+i*.36; put(lp(boom(.22,90,55,15)+lp(noise(.22,i+80),300)*np.exp(-T(.22)*22),300),t0,.22+.09*i,(-.2,.2)[i%2])
-put(boom(.5,120,45,7),b['f']+4.62,.9); put(bp(noise(.35,61),300,2600)*np.exp(-T(.35)*13),b['f']+4.60,.55)   # удар лапы о стену
-for i in range(12): put(paw('w',i),b['f']+4.66+R.exponential(.18),.10,R.uniform(-.6,.6))
-# глаз: низкий рык, моргнул
-d=1.5; t=T(d); gr=lp(noise(d,90)*(.5+.5*np.sin(2*np.pi*np.cumsum(31+5*np.sin(t*4))/SR))**2,650)*env(len(t),.25,.4); put(gr,b['g']+.5,.85); put(bp(noise(.9,91),2500,9000)*env(int(.9*SR),.1,.6),b['g']+.75,.07); put(bp(noise(.10,92),500,2500)*np.hanning(int(.1*SR)),b['g']+1.42,.28)
-# гнездо: музыка, писк, сопение
-mu=load(A+'music/dreamy.mp3'); d=END-b['h']-1.0; mu=mu[:int((d+.5)*SR)]; mu=mu*np.interp(np.arange(len(mu))/SR,[0,1.6,7.4,d,d+.4],[0,.85,1,.55,0])[:,None]; put(mu,b['h']+1.0,.36)
-def squeak(s,k=1): r=np.random.default_rng(s); d=r.uniform(.07,.12); t=T(d); f=r.uniform(3000,3900)*(1+.16*np.sin(np.pi*t/d)); return np.sin(2*np.pi*np.cumsum(f)/SR)*np.hanning(len(t))*k
-for i,(t0,k) in enumerate(((1.9,.05),(2.05,.04),(6.5,.085),(6.68,.06),(7.5,.055),(7.62,.04))): put(squeak(i+2),b['h']+t0,k,(-.3,.25)[i%2])
-for i in range(7): d=.55; put(bp(noise(d,i+120),500,1900)*np.hanning(int(d*SR)),b['h']+2.6+i*1.05,.040)
-for t0,k in ((1.2,.18),(1.9,.14),(4.35,.24),(5.6,.10),(8.1,.12)): x=bp(noise(.32,int(t0*10)),1500,7000)*np.hanning(int(.32*SR))*(.4+.6*np.abs(lp(noise(.32,3),60)*8).clip(0,1)); put(x,b['h']+t0,k)
-put(paw('s',5),b['h']+4.5,.45)
-x=np.tanh(M*1.3)/1.3; x=x[:int(END*SR)]; x/=np.abs(x).max()/.9; x[-int(.15*SR):]*=np.linspace(1,0,int(.15*SR))[:,None]
-H='/home/claude/mysh'; w=wave.open(H+'/mix0.wav','wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype('<i2').tobytes()); w.close()
-subprocess.run("cd %s; ffmpeg -y -v error -i mix0.wav -af loudnorm=I=-15:TP=-1.5:LRA=12 -ar 48000 mixa.wav; G=$(ffmpeg -hide_banner -i mixa.wav -af ebur128 -f null - 2>&1 | grep 'I:' | tail -1 | awk '{print -15-$2}'); ffmpeg -y -v error -i mixa.wav -af volume=${G}dB,alimiter=limit=.87:level=0 mix.wav; ffmpeg -hide_banner -i mix.wav -af ebur128=peak=true -f null - 2>&1 | grep -E 'I:|Peak:|LRA:' | tail -3; ffmpeg -v error -y -i mix.wav -lavfi showspectrumpic=s=1400x420:legend=0:stop=9000 /tmp/sp.png; ffmpeg -v error -y -i mix.wav -lavfi showwavespic=s=1400x200 /tmp/wv.png; ffmpeg -v error -y -i /tmp/wv.png -i /tmp/sp.png -filter_complex vstack /tmp/s.png"%H,shell=True)
+    while t<z: put(fade((br,b2)[n%2],.05,.12),t,k,0,.1); t+=step; n+=1
+breath(.1,2.2,.050,1.1); breath(b['b']+.2,b['b']+1.3,.075,.85); breath(b['c']+.2,b['d']+.5,.07,.8); breath(b['f']+.5,b['f']+2.0,.12,.72); breath(b['g']+.1,b['h']+1.0,.11,.72); breath(b['h']+5.5,END-.6,.07,1.3)
+# сыр: шуршание и надкус
+eat=rec('5-204114-A-29',1.85,2.35,1.5,300); put(fade(eat,.01,.1),b['d']+2.95,.26); put(fade(rec('3-169907-A-29',1.95,2.5,1.6,300),.01,.12),b['d']+4.0,.30); put(fade(CL[0]),b['d']+3.1,.3)
+# прыжок: взмах ткани, приземление (деревянный стук)
+cloth=bp(rec('5-234855-A-25',3.85,4.35,1.3,150),200,5000); put(fade(cloth,.05,.2),b['e']+.50,.34)
+th=lp(rec('1-103995-A-30',0,.25,.75,50),1500); put(fade(th,.002,.15),b['f']+.02,.62); put(fade(WD[1]),b['f']+.03,.5); put(fade(WD[2]),b['f']+.07,.4)
+# кота нет: половицы скрипят под тяжёлыми лапами
+cr=rec('2-123712-A-33',0,.62,.72,90); cr2=rec('2-123712-A-33',3.6,4.25,.66,90); cr3=rec('2-123712-A-33',4.6,4.95,.7,90)
+put(fade(cr,.03,.25),b['f']+1.05,.34,-.6,.5); put(fade(cr2,.03,.25),b['f']+2.35,.46,-.35,.5); put(fade(cr3,.02,.2),b['f']+3.35,.50,-.1,.5); put(fade(cr,.02,.25),b['f']+4.1,.55,.1,.5)
+step=lp(rec('4-198962-A-25',2.45,2.8,.62,45),700)
+for i,(t,k) in enumerate(((1.75,.35),(2.45,.45),(3.05,.55),(3.6,.68),(4.1,.80),(4.5,.9))): put(fade(step,.004,.15),b['f']+t,k,-.3+.07*i,.4)
+put(fade(th,.002,.2),b['f']+4.86,.95,0,.4); put(fade(bp(rec('1-155858-A-25',3.95,4.5,.8,60),80,3500),.003,.3),b['f']+4.86,.75,0,.4)   # лапа бьёт в стену у самой норки
+# норка: кот сопит в дырку, глаз, шипение
+sf=rec('5-261464-A-23',0,2.3,1.0,120); put(fade(bp(sf,150,3800),.35,.5),b['g']+1.15,.42,.15,.2); hs=rec('3-146972-A-5',.05,1.5,.95,120); put(fade(bp(hs,200,8000),.06,.7),b['g']+2.28,.40,.1,.35)
+# гнездо: солома, сопение малышей
+st=bp(rec('1-17808-A-12',0,5,1.3,700),900,9000)
+for t,d,k in ((b['g']+2.9,1.1,.30),(b['h']+1.0,1.0,.36),(b['h']+2.5,.5,.14),(b['h']+3.7,.9,.36),(b['h']+5.0,.6,.22),(b['h']+7.2,.5,.14)): s=int(R.uniform(0,2)*SR); put(fade(st[s:s+int(d*SR)],.15,.35),t,k)
+pu=hp(rec('2-95567-A-23',0,2.4,2.1,700),800)
+for i in range(7): put(fade(pu,.12,.25),b['h']+1.6+i*1.08,.15*(1 if i<5 else .85),(-.3,.25)[i%2],.05)
+put(fade(CL[2]),b['h']+4.25,.35); put(fade(eat[:int(.12*SR)]),b['h']+4.3,.2)
+# живая комната: короткое отражение
+ir=R.standard_normal((int(.38*SR),2))*np.exp(-np.arange(int(.38*SR))/SR*15)[:,None]; ir=lp(ir,4200); ir/=np.sqrt((ir**2).sum(0)); W_=np.stack([fftconvolve(WET[:,c],ir[:,c])[:N] for c in (0,1)],1); x=M+W_*.9
+x=np.tanh(x*1.15)/1.15; x=x[:int(END*SR)]; x/=np.abs(x).max()/.9; x[-int(.25*SR):]*=np.linspace(1,0,int(.25*SR))[:,None]
+H='/home/claude/mysh2'; w=wave.open(H+'/mix0.wav','wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype('<i2').tobytes()); w.close()
+subprocess.run("cd %s; ffmpeg -y -v error -i mix0.wav -af loudnorm=I=-16:TP=-1.5:LRA=14 -ar 48000 mixa.wav; G=$(ffmpeg -hide_banner -i mixa.wav -af ebur128 -f null - 2>&1 | grep 'I:' | tail -1 | awk '{print -16-$2}'); ffmpeg -y -v error -i mixa.wav -af volume=${G}dB,alimiter=limit=.87:level=0 mix.wav; ffmpeg -hide_banner -i mix.wav -af ebur128=peak=true -f null - 2>&1 | grep -E 'I:|Peak:|LRA:' | tail -3; ffmpeg -v error -y -i mix.wav -lavfi showspectrumpic=s=1400x420:legend=0:stop=10000 /tmp/sp.png; ffmpeg -v error -y -i mix.wav -lavfi showwavespic=s=1400x200 /tmp/wv.png; ffmpeg -v error -y -i /tmp/wv.png -i /tmp/sp.png -filter_complex vstack /tmp/s.png"%H,shell=True)
+print({k:round(v,1) for k,v in B.items()},END)

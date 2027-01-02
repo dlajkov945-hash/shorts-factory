@@ -2,23 +2,23 @@
 from kit import *
 def paws(cam,cheese_in=True):
     "две передние лапы и усы в системе камеры: X вправо, Y вверх, -Z вперёд"
-    sk=N('kozha'); n=sk.noise(5,5,.65,sk.co('Object')); sk.set(col=sk.ramp(n,[(.3,(.46,.17,.13)),(.7,(.64,.31,.25))]),rough=.46,sss=.4,sssr=(1,.35,.2),sssc=.12,spec=.4); sk.bump(sk.noise(26,4,.7,sk.co('Object')),.35,.02); claw=pbr('kogot',(.80,.68,.55),.25,sss=.3,sssr=(.8,.5,.3),sssc=.05)
+    sk=N('kozha'); n=sk.noise(5,5,.65,sk.co('Object')); sk.set(col=sk.ramp(n,[(.3,(.60,.30,.25)),(.7,(.76,.47,.40))]),rough=.42,sss=.5,sssr=(1,.35,.22),sssc=.10,spec=.45); sk.bump(sk.noise(34,5,.75,sk.co('Object')),.55,.016); claw=pbr('kogot',(.88,.80,.72),.22,sss=.3,sssr=(.8,.5,.3),sssc=.05)
     under=pbr('podsh',(.07,.045,.03),.9); hm=hairmat('shub',(.075,.046,.027),(.26,.165,.10),.38); hw=hairmat('shubB',(.30,.23,.17),(.46,.38,.30),.4)
     A=[]
     for s in (-1,1):
-        e=empty('lapa%d'%s,(s*1.12,-1.95,-.15),cam); hand=empty('kist%d'%s,(-s*.16,.02,-2.35),e); hand.scale=(1.5,1.5,1.5)
-        arm=sweep('pred',[(s*.10,-.55,.9),(s*.06,-.18,.0),(0,.02,-.9),(-s*.10,.06,-1.75),(-s*.16,.03,-2.32)],[.66,.56,.42,.28,.185],under,22,1,.0,3+s,e,.92,8); vg=arm.vertex_groups.new(name='g'); vg.add(list(range(len(arm.data.vertices)-22*2)),1,'REPLACE')
+        e=empty('lapa%d'%s,(s*1.12,-1.95,-.15),cam); hand=empty('kist%d'%s,(-s*.16,.02,-2.35),e); hand.scale=(1.22,1.22,1.22)
+        arm=sweep('pred',[(s*.10,-.55,.9),(s*.06,-.18,.0),(0,.02,-.9),(-s*.10,.06,-1.75),(-s*.16,.03,-2.32)],[.58,.47,.33,.20,.125],under,22,1,.0,3+s,e,.92,8); vg=arm.vertex_groups.new(name='g'); vg.add(list(range(len(arm.data.vertices)-22*2)),1,'REPLACE')
         fuzz(arm,hm,30000,.30,.0050,3+s,.5,0,(0,0,-1.0),0,'g'); fuzz(arm,hw,1500,.36,.0035,13+s,.6,0,(0,0,-1.0),0,'g')
-        pb=[((0,0,-.10),.19,(1.15,.66,1.25)),((0,-.01,-.32),.20,(1.22,.55,1.)),((0,.01,.10),.17,(1,.8,1.3))]
+        pb=[((0,0,-.10),.125,(1.05,.70,1.7)),((0,-.01,-.34),.155,(1.25,.50,.95)),((0,.01,.12),.115,(1,.85,1.5)),((-.10,-.05,-.40),.07,(1,.7,1)),((.10,-.05,-.40),.07,(1,.7,1)),((0,-.06,-.30),.075,(1,.7,1))]
         tips=[]
-        for k,a in enumerate((-32,-11,11,32)):
-            a=R(a); L=(.50,.62,.62,.50)[k]; bx=math.sin(a)*.20
-            for j in range(9):
-                t=j/8; x=bx+math.sin(a)*L*t; z=-.40-math.cos(a)*L*t; y=.01+.085*math.sin(t*math.pi*.9)-.10*t*t; pb.append(((x,y,z),(.066-.012*t)*(1.18 if j in(3,7) else 1),(1,1,1)))
-            tips.append((bx+math.sin(a)*L*1.0,-.055,-.40-math.cos(a)*L,a))
-        h=blob('kist',pb,sk.m,.034,hand); q=h.modifiers.new('s','SUBSURF'); q.levels=q.render_levels=1
-        for x,y,z,a in tips: sweep('kog',[(x,y,z),(x+math.sin(a)*.09,y-.0,z-.09*math.cos(a)),(x+math.sin(a)*.17,y-.065,z-.16*math.cos(a))],[.042,.030,.004],claw,8,1,parent=hand)
-        fuzz(h,hw,700,.05,.0016,23+s,.4,0,(0,0,-.8)); A.append((e,hand))
+        for k,a in enumerate((-40,-13,12,37)):
+            a=R(a); L=(.52,.74,.76,.56)[k]; bx=math.sin(a)*.17
+            for j in range(15):
+                t=j/14; x=bx+math.sin(a)*L*t*(1-.10*t); z=-.42-math.cos(a)*L*t; y=.0+.10*math.sin(t*math.pi*.85)-.13*t**2.4; kn=math.exp(-((t-.42)/.07)**2)+math.exp(-((t-.74)/.06)**2); tip=math.exp(-((t-.95)/.09)**2); pb.append(((x,y,z),(.047-.016*t)*(1+.16*kn+.42*tip),(1,.92,1)))
+            tips.append((bx+math.sin(a)*L*.91,-.045,-.42-math.cos(a)*L*1.0,a))
+        h=blob('kist',pb,sk.m,.020,hand); q=h.modifiers.new('s','SUBSURF'); q.levels=q.render_levels=1
+        for x,y,z,a in tips: sweep('kog',[(x,y,z),(x+math.sin(a)*.06,y+.008,z-.065*math.cos(a)),(x+math.sin(a)*.115,y-.045,z-.125*math.cos(a))],[.024,.018,.002],claw,8,1,parent=hand)
+        fuzz(h,hw,1600,.055,.0010,23+s,.4,0,(0,0,-.8)); A.append((e,hand))
     wm=pbr('us',(.05,.04,.035),.3); us=empty('usy',(0,0,0),cam)
     for s in (-1,1):
         for k,(y,sp,up) in enumerate(((-1.5,2.0,.5),(-1.62,2.5,-.1),(-1.8,2.1,-.75),(-1.45,1.5,1.0))):
